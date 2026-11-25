@@ -22,15 +22,16 @@
   };
 
   environment.systemPackages = with pkgs; [
-    # difftastic # diff
+    docker
+    docker-compose
+    docker-buildx
+    docker-credential-helpers
 
     imagemagick # for nvim_snack.image
     pngpaste # for nvim_img-clip, nvim_obsidian
-
     lazygit
     bottom
     yazi
-
     antidote
     nixfmt
     delta
@@ -64,6 +65,8 @@
     # pipx
     # terraform
     # neovim-remote
+
+    ffmpeg
   ];
 
   fonts.packages = with pkgs; [
@@ -75,26 +78,28 @@
   homebrew = {
     enable = true;
     taps = [
+      "ShayanAbbas1/dbdelve"
       # "hashicorp/tap" # office
     ];
     brews = [
       "direnv"
       "zig"
       "tree-sitter-cli"
+      "neovim"
       # "anomalyco/tap/opencode"
       # "rtk"
-      "neovim"
       "typst"
       "volta"
       "lazydocker"
-      "cloudflare-wrangler"
+      "wrangler"
       # "mas"
 
       "neurosnap/tap/zmx"
       "flow-control"
       "tuicr"
       "pi-coding-agent"
-      "poppler"
+      "poppler" # pdf read, edit
+      "colima" # docker
     ];
     casks = [
       "tinycast"
@@ -108,12 +113,8 @@
       "slack"
 
       "obsidian"
-      # "orbStack"
-      # "visual-studio-code"
-      "dbeaver-community"
       "zed"
 
-      # "antigravity-cli"
       "codex"
       "claude-code"
 
@@ -125,7 +126,7 @@
 
       # "intellij-idea"
       "openusage"
-      "ShayanAbbas1/dbdelve/dbdelve"
+      "dbdelve"
     ];
     onActivation.cleanup = "zap";
     onActivation.autoUpdate = true;

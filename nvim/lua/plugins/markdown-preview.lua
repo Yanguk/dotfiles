@@ -4,5 +4,6 @@ return {
   ft = { "markdown" },
   opts = {
     browser = { "open", "-a", "Google Chrome" },
+    auto_close = false,
   },
 }
