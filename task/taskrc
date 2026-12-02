@@ -1,0 +1,5 @@
+data.location=/Users/yangukheo/.task
+news.version=3.6.0
+
+# 터미널(Catppuccin) ANSI 팔레트를 따르는 테마
+include ~/.config/task/catppuccin-16.theme

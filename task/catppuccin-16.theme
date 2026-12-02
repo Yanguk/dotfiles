@@ -1,0 +1,65 @@
+# 터미널(Ghostty Catppuccin Mocha/Latte) 팔레트를 그대로 따르는 ANSI 16색 테마
+# - 256색/RGB를 쓰지 않아 OS 다크/라이트 전환 시 자동으로 따라간다
+# - black/white 전경색은 라이트/다크 중 한쪽에서 안 보이므로 쓰지 않는다
+# - 배경색이 필요한 곳은 "inverse <color>"로 터미널 배경색을 글자색으로 쓴다
+
+rule.precedence.color=deleted,completed,active,keyword.,tag.,project.,overdue,scheduled,due.today,due,blocked,blocking,recurring,tagged,uda.
+
+# 일반
+color.label=
+color.label.sort=
+color.alternate=
+color.header=bold blue
+color.footnote=yellow
+color.warning=yellow
+color.error=bold red
+color.debug=cyan
+
+# 태스크 상태
+color.completed=green
+color.deleted=color8
+color.active=bold green
+color.recurring=magenta
+color.scheduled=cyan
+color.until=
+color.blocked=color8
+color.blocking=bold
+color.project.none=
+color.tag.next=bold magenta
+color.tag.none=
+color.tagged=
+color.due=yellow
+color.due.today=bold yellow
+color.overdue=bold red
+
+# 우선순위
+color.uda.priority.H=bold red
+color.uda.priority.M=
+color.uda.priority.L=color8
+
+# 리포트
+color.burndown.done=inverse green
+color.burndown.pending=inverse red
+color.burndown.started=inverse yellow
+color.history.add=inverse red
+color.history.delete=inverse yellow
+color.history.done=inverse green
+color.summary.background=
+color.summary.bar=inverse green
+
+# 캘린더
+color.calendar.due=inverse yellow
+color.calendar.due.today=bold inverse yellow
+color.calendar.holiday=inverse magenta
+color.calendar.overdue=bold inverse red
+color.calendar.scheduled=cyan
+color.calendar.today=bold inverse blue
+color.calendar.weekend=color8
+color.calendar.weeknumber=blue
+
+# sync / undo
+color.sync.added=green
+color.sync.changed=yellow
+color.sync.rejected=red
+color.undo.after=green
+color.undo.before=red

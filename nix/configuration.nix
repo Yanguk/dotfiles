@@ -100,6 +100,7 @@
       "pi-coding-agent"
       "poppler" # pdf read, edit
       "colima" # docker
+      "jrnl"
     ];
     casks = [
       "tinycast"

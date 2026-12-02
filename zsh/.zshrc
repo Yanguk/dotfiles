@@ -129,3 +129,14 @@ ghgrab() {
         "$HOME/Library/Application Support/ghgrab/theme.toml"
     command ghgrab "$@"
 }
+
+# jrnl을 TODO처럼: [ ] 항목 추가, ls 순번으로 [x] 체크
+function todo() {
+    local q=(-and @todo -contains '[ ]')
+    case $1 in
+        add)    shift; jrnl "@todo [ ] $*" ;;
+        # 미완료 항목만 --edit으로 열고, 에디터 대신 perl로 N번째 [ ]를 [x]로 바꾼다
+        done)   jrnl $q --edit --config-override editor "perl -i -pe 's/\[ \]/[x]/ if /\[ \]/ && ++\$c == $2'" 2>/dev/null ;;
+        ls|"")  jrnl $q --format short 2>/dev/null | cat -n ;;
+    esac
+}
