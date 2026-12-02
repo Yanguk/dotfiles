@@ -35,9 +35,12 @@ if [[ ! ${zsh_plugins}.zsh -nt ${zsh_plugins}.txt ]]; then
     antidote bundle <${zsh_plugins}.txt >|${zsh_plugins}.zsh
 fi
 
+# oh-my-zsh 플러그인(jj 등)이 completion 캐시 경로로 사용
+export ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+[[ -d $ZSH_CACHE_DIR/completions ]] || mkdir -p "$ZSH_CACHE_DIR/completions"
+
 # Source your static plugins file.
 source ${zsh_plugins}.zsh
-source <(jj util completion zsh)
 
 # 4. Aliases/functions (after essentials)
 alias lg="lazygit"

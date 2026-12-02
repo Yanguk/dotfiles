@@ -45,4 +45,12 @@ gcloud/
 gh-dash/theme.yml
 bat/themes
 agents/office.md
-colima
+
+# colima: 프로필 설정만 추적, VM 디스크·소켓·SSH 키·런타임 상태는 제외
+colima/*
+!colima/*/
+colima/*/*
+!colima/*/colima.yaml
+!colima/_templates/*.yaml
+colima/_lima/
+colima/_store/

@@ -4,9 +4,9 @@ return {
   opts = {
     cli = {
       mux = {
-        enabled = true,
-        -- enabled = false,
-        backend = "tmux",
+        enabled = false,
+        -- enabled = true,
+        -- backend = "zmx",
       },
     },
     nes = { enabled = false },
