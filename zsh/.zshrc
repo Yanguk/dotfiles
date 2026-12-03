@@ -130,13 +130,48 @@ ghgrab() {
     command ghgrab "$@"
 }
 
-# jrnl을 TODO처럼: [ ] 항목 추가, ls 순번으로 [x] 체크
+# jrnl을 TODO처럼 쓰기
+#   todo add 내용   @todo [ ] 항목 추가
+#   todo            미완료·보류 목록 (제목만)
+#   todo ls         미완료·보류 목록 (본문 포함)
+#   todo done N     N번째 항목 → [x] 완료
+#   todo hold N     N번째 항목 → [-] 보류
+#   todo unhold N   N번째 보류 항목 → [ ] 미완료
+# 순번 N은 @todo 항목 중 [x]를 뺀 [ ]·[-] 항목을 시간순으로 센 값
 function todo() {
-    local q=(-and @todo -contains '[ ]')
+    local listed='\[[ -]\]'   # 목록에 보이는 상태: [ ] 미완료, [-] 보류
+    local from to
+
     case $1 in
-        add)    shift; jrnl "@todo [ ] $*" ;;
-        # 미완료 항목만 --edit으로 열고, 에디터 대신 perl로 N번째 [ ]를 [x]로 바꾼다
-        done)   jrnl $q --edit --config-override editor "perl -i -pe 's/\[ \]/[x]/ if /\[ \]/ && ++\$c == $2'" 2>/dev/null ;;
-        ls|"")  jrnl $q --format short 2>/dev/null | cat -n ;;
+        add)
+            shift
+            jrnl "@todo [ ] $*"
+            return
+            ;;
+        "")
+            jrnl @todo --format short 2>/dev/null | grep -v '\[x\]' | cat -n
+            return
+            ;;
+        ls)
+            # 번호는 헤더(날짜로 시작하는 줄)에만 붙여 done/hold 순번과 맞춘다
+            jrnl @todo 2>/dev/null | awk '
+                { plain = $0; gsub(/\033\[[0-9;]*m/, "", plain) }   # 색 코드 뺀 텍스트로 판별
+                plain ~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] / {
+                    skip = (plain ~ /\[x\]/)                         # 완료 항목은 본문까지 건너뜀
+                    if (!skip) printf "%6d\t%s\n", ++n, $0
+                    next
+                }
+                !skip && plain != "" { printf "      \t%s\n", $0 }
+            '
+            return
+            ;;
+        done) from=$listed;  to='[x]' ;;
+        hold)   from='\[ \]';  to='[-]' ;;
+        unhold) from='\[-\]';  to='[ ]' ;;
+        *)      echo "usage: todo [add 내용 | ls | done N | hold N | unhold N]" >&2; return 1 ;;
     esac
+
+    # @todo 항목을 --edit으로 열고, 에디터 대신 perl이 목록 N번째 항목의 상태만 바꾼다
+    jrnl @todo --edit --config-override editor \
+        "perl -i -pe 's/$from/$to/ if /$listed/ && ++\$c == $2'" 2>/dev/null
 }
