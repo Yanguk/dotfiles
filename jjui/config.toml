@@ -7,7 +7,16 @@ if not file then
     return
 end
 
-exec_shell("$EDITOR $(realpath " .. file .. ")")
+-- nvim 터미널 안에서 실행 중이면($NVIM 존재) 새 nvim을 띄우지 않고 부모 nvim의 원래 창에서 연다.
+-- wincmd p로 이전 창으로 이동하면 jjui.nvim이 플로팅 창을 닫는다.
+-- jjui 프로세스도 종료해야 한다: 살아 있으면 다음 :JJUI 때 jjui.nvim이 옛 버퍼를 지우면서
+-- 옛 job의 on_exit가 새로 띄운 jjui 창을 닫아버린다.
+exec_shell(
+  'f=$(realpath "' .. file .. '"); '
+    .. 'if [ -n "$NVIM" ]; then '
+    .. [[nvim --server "$NVIM" --remote-send "<Cmd>lua local j = vim.b.terminal_job_id; vim.cmd.wincmd('p'); vim.fn.jobstop(j)<CR><Cmd>execute 'edit' fnameescape('$f')<CR>"; ]]
+    .. 'else $EDITOR "$f"; fi'
+)
 '''
 
 [[actions]]
