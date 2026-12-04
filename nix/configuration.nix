@@ -79,6 +79,10 @@
     enable = true;
     taps = [
       "ShayanAbbas1/dbdelve"
+      {
+        name = "fieldwork-ai/tap";
+        trusted = true;
+      }
       # "hashicorp/tap" # office
     ];
     brews = [
@@ -99,7 +103,7 @@
       "tuicr"
       "pi-coding-agent"
       "poppler" # pdf read, edit
-      "colima" # docker
+      "lighter" # docker
       "jrnl"
     ];
     casks = [
