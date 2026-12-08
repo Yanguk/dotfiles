@@ -12,8 +12,6 @@ fi
 
 # 2. Essential env and PATH first
 export LANG=en_US.UTF-8
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
 export XDG_CONFIG_HOME="$HOME/.config"
 export GPG_TTY=$TTY
 export EDITOR=nvim
@@ -106,6 +104,9 @@ function zvm_before_init() {
 
 export NODE_EXTRA_CA_CERTS="$HOME/.certs/daekyo-ca.pem"
 export PATH=/opt/homebrew/share/google-cloud-sdk/bin:"$PATH"
+
+# mise: node 등 런타임 버전 관리 (프롬프트마다 PATH 맨 앞에 mise 경로를 넣는다)
+(( ${+commands[mise]} )) && eval "$(mise activate zsh)"
 
 # alacritty
 if [[ "$ALACRITTY" == "true" ]]; then

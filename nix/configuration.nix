@@ -47,10 +47,8 @@
     ddgr
     zoxide
 
-    bun
     jujutsu
     jjui
-    uv
     pandoc
     # ghgrab
     # tmux
@@ -93,10 +91,10 @@
       # "anomalyco/tap/opencode"
       # "rtk"
       "typst"
-      "volta"
       "lazydocker"
       "wrangler"
       # "mas"
+      "mise"
 
       # "neurosnap/tap/zmx"
       # "flow-control"
