@@ -4,9 +4,8 @@
 
 ## TypeScript
 
-- MUST read and follow the `ts-convention` skill before creating, modifying, or reviewing any `.ts` or `.tsx` files.
-- MUST use the `ts-fp` skill when modeling fallible operations or optional values with `Result` or `Option`
-- MUST follow `ts-convention` rule 4 (braces), regardless of the surrounding repository style.
+- MUST read and follow the `ts-convention` and `ts-fp` skills before creating, modifying, or reviewing any `.ts`/`.tsx` files.
+- `ts-convention` rule 4 (braces) applies even if the repository style differs.
 
 ## Version Control
 

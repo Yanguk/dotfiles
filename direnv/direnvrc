@@ -1,0 +1,2 @@
+nix_direnv_rc=/run/current-system/sw/share/nix-direnv/direnvrc
+[[ -f $nix_direnv_rc ]] && source "$nix_direnv_rc"

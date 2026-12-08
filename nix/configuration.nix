@@ -21,6 +21,9 @@
     hostPlatform = "aarch64-darwin";
   };
 
+  # nix-direnv의 direnvrc를 /run/current-system/sw/share/nix-direnv 에 노출
+  environment.pathsToLink = [ "/share/nix-direnv" ];
+
   environment.systemPackages = with pkgs; [
     docker
     docker-compose
