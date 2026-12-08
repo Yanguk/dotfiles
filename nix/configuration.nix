@@ -52,7 +52,7 @@
     jjui
     uv
     pandoc
-    ghgrab
+    # ghgrab
     # tmux
     # zellij
     # stu # aws s3 tui
@@ -98,9 +98,9 @@
       "wrangler"
       # "mas"
 
-      "neurosnap/tap/zmx"
-      "flow-control"
-      "tuicr"
+      # "neurosnap/tap/zmx"
+      # "flow-control"
+      # "tuicr"
       "pi-coding-agent"
       "poppler" # pdf read, edit
       "lighter" # docker
@@ -114,7 +114,7 @@
 
       "figma"
       "google-chrome"
-      "duckduckgo"
+      # "duckduckgo"
       "slack"
 
       "obsidian"
