@@ -132,6 +132,8 @@
       # "intellij-idea"
       "openusage"
       "dbdelve"
+
+      "codingnoye/tap/gksdud"
     ];
     onActivation.cleanup = "zap";
     onActivation.autoUpdate = true;

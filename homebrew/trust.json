@@ -1,5 +1,6 @@
 {
   "trustedcasks": [
+    "codingnoye/tap/gksdud",
     "open-tap/casks/alacritty",
     "shayanabbas1/dbdelve/dbdelve"
   ],
