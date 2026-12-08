@@ -42,6 +42,8 @@ export ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
 # Source your static plugins file.
 source ${zsh_plugins}.zsh
 
+setopt HIST_IGNORE_SPACE
+
 # 4. Aliases/functions (after essentials)
 alias lg="lazygit"
 alias ld="lazydocker"
@@ -64,6 +66,7 @@ alias bss="bun run \$(cat package.json | jq -r '.scripts | keys[]' | fzf)"
 
 alias pandoc='pandoc --defaults ~/.config/pandoc/defaults.yaml'
 alias switchTheme='osascript -e '\''tell application "System Events" to tell appearance preferences to set dark mode to not dark mode'\'''
+alias jrnl=" jrnl"
 
 function gccr() {
     local out="a_$(date +%s)"
@@ -71,7 +74,6 @@ function gccr() {
     rm -f "$out"
 }
 
-setopt HIST_IGNORE_SPACE
 
 function yz() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd

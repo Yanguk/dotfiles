@@ -11,7 +11,11 @@ highlight: true
 indent_character: '|'
 journals:
   default:
+    encrypt: false
     journal: /Users/yangukheo/.local/share/jrnl/journal.txt
+  secret:
+    encrypt: true
+    journal: /Users/yangukheo/.local/share/jrnl/secret.txt
 linewrap: 79
 tagsymbols: '#@'
 template: false
