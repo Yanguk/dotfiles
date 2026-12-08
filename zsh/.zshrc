@@ -104,8 +104,6 @@ function zvm_before_init() {
 
 [[ ! -f ~/.config/zsh/.p10k.jujutsu.zsh ]] || source ~/.config/zsh/.p10k.jujutsu.zsh
 
-# office
-alias runMoffice="/Users/Shared/.JNESS/Apps/MacMOffice.app/Contents/MacOS/MacMOffice"
 export NODE_EXTRA_CA_CERTS="$HOME/.certs/daekyo-ca.pem"
 export PATH=/opt/homebrew/share/google-cloud-sdk/bin:"$PATH"
 
@@ -176,6 +174,29 @@ function todo() {
     # @todo 항목을 --edit으로 열고, 에디터 대신 perl이 목록 N번째 항목의 상태만 바꾼다
     jrnl @todo --edit --config-override editor \
         "perl -i -pe 's/$from/$to/ if /$listed/ && ++\$c == $2'" 2>/dev/null
+}
+
+## office
+# MacMOffice 경로
+export MOFFICE="/Users/Shared/.JNESS/Apps/MacMOffice.app/Contents/MacOS/MacMOffice"
+
+moffice() {
+    case "$1" in
+        run)
+            nohup "$MOFFICE" >/dev/null 2>&1 &
+            echo "MacMOffice started in background (PID: $!)"
+            ;;
+        kill)
+            pkill -f "$MOFFICE"
+            echo "MacMOffice stopped"
+            ;;
+        status)
+            pgrep -af "$MOFFICE" || echo "MacMOffice is not running"
+            ;;
+        *)
+            echo "Usage: moffice {run|kill|status}"
+            ;;
+    esac
 }
 
 # lighter VM에 대교 CA를 넣는다 (lighter upgrade 후 x509 에러가 다시 나면 실행)
