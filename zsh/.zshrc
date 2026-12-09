@@ -212,4 +212,5 @@ function lighter-trust-ca() {
         < "$pem" && lighter restart
 }
 
-
+# 개인 AI 스킬(~/.config/agents/skills)을 Claude Code·Codex 스킬 디렉터리에 링크
+[[ -x ~/.config/agents/sync-skills.sh ]] && ~/.config/agents/sync-skills.sh

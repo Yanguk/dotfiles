@@ -2,6 +2,8 @@
 
 # Development Guidelines
 
+> 이 파일(`AGENT.md`)과 `office.md`가 충돌하면 이 파일이 우선한다.
+
 ## TypeScript
 
 - MUST read and follow the `ts-convention` and `ts-fp` skills before creating, modifying, or reviewing any `.ts`/`.tsx` files.
