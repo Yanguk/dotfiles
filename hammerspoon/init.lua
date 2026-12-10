@@ -1,38 +1,38 @@
 hs.loadSpoon("EmmyLua")
 
--- 1. Configuration: Input Source IDs
-local INPUT_SOURCE = {
-    ENGLISH = "org.sil.ukelele.keyboardlayout.canary.canary",
-    KOREAN  = "org.youknowone.inputmethod.Gureum.han3shin-p2"
-}
+local ENGLISH = "org.sil.ukelele.keyboardlayout.canary.canary"
+local KEY_ESC = hs.keycodes.map.escape
+local KEY_LBRACKET = 33 -- 물리 '[' 키 (커스텀 레이아웃이라 keycode로 고정)
 
--- 2. State Management
-local escBind = nil
-
--- 3. Core Logic
 local function switchToEnglish()
-    local current = hs.keycodes.currentSourceID()
-    if current ~= INPUT_SOURCE.ENGLISH then
-        -- Optional: Send a 'right' stroke if needed (kept from original logic)
-        hs.eventtap.keyStroke({}, "right")
-        hs.keycodes.currentSourceID(INPUT_SOURCE.ENGLISH)
-    end
+  if hs.keycodes.currentSourceID() ~= ENGLISH then
+    hs.keycodes.currentSourceID(ENGLISH)
+  end
 end
 
-local function handleEscapeAndSwitch()
-    -- First, switch input source to English
+-- 전역에 둬야 GC로 tap이 정지되지 않음
+EscTap = hs.eventtap.new({ hs.eventtap.event.types.keyDown }, function(e)
+  local code = e:getKeyCode()
+
+  -- ESC: 입력기만 영어로 바꾸고 원래 이벤트는 그대로 통과
+  if code == KEY_ESC then
     switchToEnglish()
+    return false
+  end
 
-    -- Then, send the actual Escape key stroke
-    -- We disable the binding temporarily to avoid recursion
-    if escBind then escBind:disable() end
-    hs.eventtap.keyStroke({}, "escape")
-    if escBind then escBind:enable() end
-end
+  -- Ctrl+[: 영어 전환 후 ESC로 치환
+  if code == KEY_LBRACKET and e:getFlags():containExactly({ "ctrl" }) then
+    switchToEnglish()
+    return true, {
+      hs.eventtap.event.newKeyEvent({}, "escape", true),
+      hs.eventtap.event.newKeyEvent({}, "escape", false),
+    }
+  end
 
--- 4. Key Bindings
--- Global Escape key binding
-escBind = hs.hotkey.new({}, "escape", handleEscapeAndSwitch):enable()
+  return false
+end):start()
 
--- Control + [ (Specific mapping from original config)
-hs.hotkey.bind({ "control" }, 33, handleEscapeAndSwitch)
+-- Control + Space -> 한/영 전환
+hs.hotkey.bind({ "control" }, "space", function()
+  hs.eventtap.keyStroke({ "fn" }, "F19", 0)
+end)

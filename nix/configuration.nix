@@ -197,6 +197,34 @@
         "org.hammerspoon.Hammerspoon" = {
           MJConfigFile = "~/.config/hammerspoon/init.lua";
         };
+
+        # macOS 키보드 단축키 설정
+        "com.apple.symbolichotkeys" = {
+          AppleSymbolicHotKeys = {
+            # Select the previous input source
+            # 입력 소스를 이전 항목으로 전환하는 단축키
+            "60" = {
+              # 단축키 활성화
+              enabled = true;
+
+              value = {
+                # macOS 표준 키보드 단축키 형식
+                type = "standard";
+
+                parameters = [
+                  65535 # 키보드 장치 ID (기본값)
+                  80 # F19의 macOS Virtual Key Code
+                  0 # Modifier 없음 (Fn, Control, Option 등)
+                ];
+              };
+            };
+            # Spotlight 검색 단축키 (Cmd + Space) 비활성화
+            # tinycast로 대체하여 사용
+            "64" = {
+              enabled = false;
+            };
+          };
+        };
       };
 
       # dock = {
