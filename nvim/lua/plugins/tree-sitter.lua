@@ -28,7 +28,7 @@ local function enable_treesitter(bufnr, lang)
   -- 폴딩: treesitter (그 외 버퍼는 options.lua 의 indent 폴딩)
   for _, win in ipairs(vim.fn.win_findbuf(bufnr)) do
     vim.wo[win][0].foldmethod = "expr"
-    vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    vim.wo[win][0].foldexpr = vim.treesitter.foldexpr
   end
 end
 

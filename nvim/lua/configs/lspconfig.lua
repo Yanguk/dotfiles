@@ -1,10 +1,7 @@
 local default_config = {
-  on_init = function(client)
-    client.server_capabilities.semanticTokensProvider = nil
-  end,
   on_attach = function(client, bufnr)
     local function opts(desc)
-      return { buffer = bufnr, desc = desc }
+      return { buf = bufnr, desc = desc }
     end
 
     if client.server_capabilities.inlayHintProvider then

@@ -75,4 +75,7 @@ autocmd("VimResized", {
 
 -- vim.diagnostic.config({ virtual_text = true })
 
+-- LSP semantic tokens 전역 비활성화 (나중에 붙는 클라이언트 포함)
+vim.lsp.semantic_tokens.enable(false)
+
 vim.env.ZDOTDIR = vim.fn.expand("$HOME/.config/zsh")
