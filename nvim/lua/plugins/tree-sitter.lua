@@ -1,9 +1,18 @@
-local treesitter = require("nvim-treesitter")
 local installing_languages = {}
-local available_languages = {}
 
-for _, lang in ipairs(treesitter.get_available()) do
-  available_languages[lang] = true
+-- 스펙 import 시점엔 nvim-treesitter 가 rtp 에 없으므로 처음 쓸 때 require
+local available_languages = nil
+
+local function get_available_languages()
+  if not available_languages then
+    available_languages = {}
+
+    for _, lang in ipairs(require("nvim-treesitter").get_available()) do
+      available_languages[lang] = true
+    end
+  end
+
+  return available_languages
 end
 
 local function enable_treesitter(bufnr, lang)
@@ -31,10 +40,11 @@ local function install_parser(bufnr, filetype, opts)
   opts = opts or {}
 
   local lang = vim.treesitter.language.get_lang(filetype) or filetype
-  if not available_languages[lang] then
+  if not get_available_languages()[lang] then
     return
   end
 
+  local treesitter = require("nvim-treesitter")
   local installed = treesitter.get_installed()
 
   if vim.tbl_contains(installed, lang) then
