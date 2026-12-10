@@ -1,26 +1,5 @@
 local M = {}
 
--- 프로젝트 루트를 찾기 위해 rootMarker를 찾는 함수
----@param dir string
----@param rootMarker string
----@return string?
-M.find_project_root = function(dir, rootMarker)
-  local function search_up(path)
-    local package_json = path .. "/" .. rootMarker
-    if vim.fn.filereadable(package_json) == 1 then
-      return path
-    end
-
-    local parent = vim.fn.fnamemodify(path, ":h")
-    if parent == path then
-      return nil
-    end
-
-    return search_up(parent)
-  end
-  return search_up(dir)
-end
-
 -- 프로젝트별 prettier 설정 캐시
 local prettier_config_cache = {}
 
@@ -48,10 +27,8 @@ M.has_prettier_config = function(bufnr)
     return false
   end
 
-  local current_dir = vim.fn.fnamemodify(current_file, ":h")
-
   -- 프로젝트 루트 찾기
-  local project_root = M.find_project_root(current_dir, "package.json")
+  local project_root = vim.fs.root(bufnr, "package.json")
 
   if not project_root then
     return false
@@ -124,10 +101,8 @@ M.has_biome = function(bufnr)
     return false
   end
 
-  local current_dir = vim.fn.fnamemodify(current_file, ":h")
-
   -- 프로젝트 루트 찾기
-  local project_root = M.find_project_root(current_dir, "package.json")
+  local project_root = vim.fs.root(bufnr, "package.json")
 
   if not project_root then
     return false
