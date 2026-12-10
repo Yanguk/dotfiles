@@ -55,9 +55,9 @@ return {
         filetypes = { "sh", "zsh", "bash" },
       },
       clangd = {
-        capabilities = vim.tbl_deep_extend("force", default_config.capabilities, {
+        capabilities = {
           offsetEncoding = "utf-16",
-        }),
+        },
       },
       -- volar = {
       --   filetypes = { "vue" },

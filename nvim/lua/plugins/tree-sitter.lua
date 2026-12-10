@@ -7,8 +7,20 @@ for _, lang in ipairs(treesitter.get_available()) do
 end
 
 local function enable_treesitter(bufnr, lang)
-  pcall(vim.treesitter.start, bufnr, lang)
-  vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  if not pcall(vim.treesitter.start, bufnr, lang) then
+    return
+  end
+
+  -- 0.13: expr 옵션에 Lua 함수를 직접 지정 가능
+  vim.bo[bufnr].indentexpr = function()
+    return require("nvim-treesitter").indentexpr()
+  end
+
+  -- 폴딩: treesitter (그 외 버퍼는 options.lua 의 indent 폴딩)
+  for _, win in ipairs(vim.fn.win_findbuf(bufnr)) do
+    vim.wo[win][0].foldmethod = "expr"
+    vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+  end
 end
 
 local function install_parser(bufnr, filetype, opts)

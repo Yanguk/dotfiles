@@ -20,7 +20,15 @@ o.smartindent = true
 o.tabstop = 2
 o.softtabstop = 2
 
-opt.fillchars = { eob = " " }
+opt.fillchars = { eob = " ", fold = " " }
+
+-- Folding (기본은 indent, treesitter 버퍼는 plugins/tree-sitter.lua 에서 expr 로 전환)
+o.foldmethod = "indent"
+o.foldtext = "" -- 접힌 첫 줄을 구문 강조 그대로 표시
+o.foldcolumn = "1"
+o.foldlevel = 99
+o.foldlevelstart = 99
+o.foldenable = true
 o.ignorecase = true
 o.smartcase = true
 o.mouse = "a"

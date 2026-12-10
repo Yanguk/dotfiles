@@ -1,13 +1,4 @@
 local default_config = {
-  capabilities = {
-    textDocument = {
-      -- nvim-ufo (ts 에서 배열을 폴드할려면 lsp로 해야함)
-      foldingRange = {
-        dynamicRegistration = false,
-        lineFoldingOnly = true,
-      },
-    },
-  },
   on_init = function(client)
     client.server_capabilities.semanticTokensProvider = nil
   end,
