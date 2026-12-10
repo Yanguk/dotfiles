@@ -75,8 +75,6 @@ return {
         },
       },
     },
-    -- 입력 중 시그니처 자동 표시 (noice 가 하던 역할)
-    signature = { enabled = true },
     completion = {
       menu = {
         draw = {
