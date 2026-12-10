@@ -31,6 +31,11 @@ sudo darwin-rebuild switch --flake ~/.config/nix#yanguk
 ```bash
 echo '@~/.config/agents/AGENT.md' > ~/.codex/AGENTS.md
 echo '@~/.config/agents/AGENT.md' > ~/.claude/CLAUDE.md
+
+
+# or
+ln -sf ~/.config/agents/AGENT.md ~/.codex/AGENTS.md
+ln -sf ~/.config/agents/AGENT.md ~/.claude/CLAUDE.md
 ```
 
 # 에이전트 스킬
