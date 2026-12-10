@@ -1,6 +1,6 @@
 return {
   "pwntester/octo.nvim",
-  requires = {
+  dependencies = {
     "nvim-lua/plenary.nvim",
   },
   cmd = "Octo",

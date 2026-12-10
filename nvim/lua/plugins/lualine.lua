@@ -1,9 +1,7 @@
 return {
   "nvim-lualine/lualine.nvim",
-  opts = {},
   config = function()
     require("lualine").setup({
-      theme = "catppuccin",
       sections = {
         lualine_c = { { "filename", path = 2 } },
         lualine_x = {

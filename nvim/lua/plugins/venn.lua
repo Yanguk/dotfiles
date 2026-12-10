@@ -33,20 +33,18 @@ local pausers = {
 
   -- markdown 렌더링 (현재 버퍼만)
   function()
-    local state = package.loaded["markview.state"]
+    if not package.loaded["render-markdown"] then
+      return nil
+    end
+    local api = require("render-markdown.api")
     local buf = vim.api.nvim_get_current_buf()
-    if not (state and state.buf_attached(buf)) then
+    if not api.get(buf) then
       return nil
     end
-    local buf_state = state.get_buffer_state(buf, false)
-    if not (buf_state and buf_state.enable) then
-      return nil
-    end
-    local actions = require("markview.actions")
-    actions.disable(buf)
+    api.buf_disable()
     return function()
       if vim.api.nvim_buf_is_valid(buf) then
-        actions.enable(buf)
+        vim.api.nvim_buf_call(buf, api.buf_enable)
       end
     end
   end,

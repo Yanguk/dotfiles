@@ -4,7 +4,6 @@ return {
     version = "*",
     opts = {
       extension = {
-        ["mdx"] = { glyph = "", hl = "MiniIconsOrange" },
       },
     },
     lazy = true,

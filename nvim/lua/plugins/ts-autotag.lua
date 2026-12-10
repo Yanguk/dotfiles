@@ -1,5 +1,5 @@
 return {
   "windwp/nvim-ts-autotag",
-  ft = { "typescript", "javascript", "javascriptreact", "typescriptreact", "html", "mdx", "markdown" },
+  ft = { "typescript", "javascript", "javascriptreact", "typescriptreact", "html", "markdown" },
   opts = {},
 }

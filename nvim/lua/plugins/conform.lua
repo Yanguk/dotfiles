@@ -28,7 +28,6 @@ return {
       javascriptreact = jsTsFormatter,
       typescriptreact = jsTsFormatter,
       markdown = { "prettier" },
-      mdx = { "prettier" },
       html = { "prettier" },
       json = { "prettier" },
       jsonc = { "prettier" },
@@ -78,7 +77,7 @@ return {
     },
   },
   dependencies = {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
   },
   config = function(_, opts)
     command("FormatDisable", function(args)
