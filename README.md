@@ -33,8 +33,6 @@ echo '@~/.config/agents/AGENT.md' > ~/.codex/AGENTS.md
 echo '@~/.config/agents/AGENT.md' > ~/.claude/CLAUDE.md
 ```
 
-Codex의 `AGENTS.md`는 `@office.md`를 포함하므로 두 파일을 모두 `~/.codex`에서 찾을 수 있어야 한다.
-
 # 에이전트 스킬
 
 직접 작성한 스킬만 `agents/skills/`에서 관리한다. 외부 스킬은 `npx skills add -g`로 `~/.agents/skills`에 따로 설치한다.
@@ -42,7 +40,6 @@ Codex의 `AGENTS.md`는 `@office.md`를 포함하므로 두 파일을 모두 `~/
 ```text
 agents/
 ├── AGENT.md
-├── office.md
 └── skills/
     └── <name>/
         └── SKILL.md

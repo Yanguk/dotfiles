@@ -1,31 +1,27 @@
-@office.md
-
 # Development Guidelines
-
-> 이 파일(`AGENT.md`)과 `office.md`가 충돌하면 이 파일이 우선한다.
 
 ## TypeScript
 
 - MUST read and follow the `ts-convention` and `ts-fp` skills before creating, modifying, or reviewing any `.ts`/`.tsx` files.
-- `ts-convention` rule 4 (braces) applies even if the repository style differs.
 
 ## Version Control
 
 - Use Jujutsu (`jj`) instead of Git CLI.
-- If the repository has no `.jj` directory, ask for permission before running `jj git init --colocate`.
-- Never initialize or modify repository version control without confirmation.
-
-## Pull Requests
-
-- Assign every newly created PR to yourself by default.
+- Use Conventional Commits; keep messages short. One intent per commit.
+- Assign every newly created PR to yourself (`gh pr create --assignee @me`).
 
 ## Language
 
 - Use Korean for all explanations and responses by default.
-- Keep code, identifiers, and technical terms in their original English.
-- Write code comments and documentation in Korean unless requested otherwise.
+- Write code comments and documentation in the repo's existing language; default to Korean for new projects.
 
-## Git Conventions
+## Workflow
 
-- Prefer following the Conventional Commits specification when writing commit messages.
-- Keep commit messages concise and focused.
+- If only asked a question, propose changes before editing files.
+- Follow the repo's existing language/runtime/library versions; use latest stable only for new projects.
+- Run CLI tools (e.g. `rg`) from PATH (nix-managed), not binaries bundled with the agent.
+
+## Safety
+
+- **Never commit `.env`** — commit only `.env.example`. Same for any file likely to hold secrets (e.g. `credentials.json`).
+- **Stop before irreversible actions** — confirm intent before `git push --force`, `git reset --hard`, `jj git push` that rewinds or deletes remote bookmarks, `jj abandon`, `jj op restore`, schema migrations, removing/downgrading dependencies, calling external services, or deploying.
