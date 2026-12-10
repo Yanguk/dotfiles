@@ -67,9 +67,9 @@ return {
     },
     {
       "<leader>fm",
-      "<cmd>'<,'>Format<cr>",
-      desc = "Format buffer",
-      mode = { "v" },
+      ":Format<cr>",
+      desc = "Format selection",
+      mode = { "x" },
     },
     {
       "<leader>tf",

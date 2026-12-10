@@ -49,7 +49,7 @@ return {
       desc = "LSP Implementations (Trouble)",
     },
     {
-      "grD",
+      "grt",
       "<cmd>Trouble lsp_type_definition toggle focus=true auto_refresh=false<cr>",
       desc = "LSP Type Definitions (Trouble)",
     },
