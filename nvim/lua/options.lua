@@ -66,9 +66,8 @@ vim.filetype.add({
   },
 })
 
--- Auto resize panes when resizing nvim window, except for leetcode
+-- Auto resize panes when resizing nvim window
 autocmd("VimResized", {
-  pattern = "*",
   callback = function()
     vim.cmd("wincmd =")
   end,

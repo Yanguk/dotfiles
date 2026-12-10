@@ -12,12 +12,10 @@ return {
   },
   opts = {
     ensure_installed = {
-      "copilot-language-server",
       "clangd",
       "zls",
       "beautysh",
       "bash-language-server",
-      "copilot-language-server",
       "docker-compose-language-service",
       "dockerfile-language-server",
       "eslint-lsp",
