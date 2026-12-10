@@ -75,6 +75,14 @@ autocmd("VimResized", {
 
 -- vim.diagnostic.config({ virtual_text = true })
 
+-- 기본 메시지/cmdline UI (:h ui2, 실험적 기능). cmdheight=0 이면 메시지는 우측 하단 msg 창에 표시
+o.cmdheight = 0
+require("vim._core.ui2").enable({
+  msg = {
+    targets = "msg",
+  },
+})
+
 -- LSP semantic tokens 전역 비활성화 (나중에 붙는 클라이언트 포함)
 vim.lsp.semantic_tokens.enable(false)
 

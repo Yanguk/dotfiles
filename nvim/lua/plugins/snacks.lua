@@ -71,7 +71,21 @@ return {
         },
       },
     },
-    notifier = { enabled = true },
+    notifier = {
+      enabled = true,
+      -- 불필요한 알림 숨김
+      filter = function(notif)
+        local skip = { "No information available", "Content is not an image.", "Invalid buffer name!" }
+
+        for _, pattern in ipairs(skip) do
+          if notif.msg:find(pattern, 1, true) then
+            return false
+          end
+        end
+
+        return true
+      end,
+    },
     quickfile = { enabled = true },
     scroll = { enabled = false },
     statuscolumn = { enabled = true },
