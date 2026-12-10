@@ -3,7 +3,33 @@ return {
   "neovim/nvim-lspconfig",
   lazy = false,
   config = function()
-    local default_config = require("configs.lspconfig")
+    -- 모든 LSP 클라이언트 공통 (typescript-tools, rustaceanvim 포함)
+    vim.api.nvim_create_autocmd("LspAttach", {
+      group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),
+      callback = function(args)
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if not client then
+          return
+        end
+
+        local bufnr = args.buf
+
+        if client:supports_method("textDocument/inlayHint") then
+          vim.keymap.set("n", "<leader>ih", function()
+            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
+          end, { buf = bufnr, desc = "toggle [I]nlay [H]ints" })
+        end
+
+        if client:supports_method("textDocument/documentSymbol") then
+          local navic_ok, navic = pcall(require, "nvim-navic")
+
+          if navic_ok then
+            navic.attach(client, bufnr)
+          end
+        end
+      end,
+    })
+
     local eslint_base_on_attach = vim.lsp.config.eslint.on_attach
 
     -- set server config
@@ -36,8 +62,6 @@ return {
       kotlin_lsp = {},
       eslint = {
         on_attach = function(client, bufnr)
-          default_config.on_attach(client, bufnr)
-
           if eslint_base_on_attach then
             local group = vim.api.nvim_create_augroup("eslint_auto_fix", { clear = true })
 
@@ -80,8 +104,6 @@ return {
     }
 
     -- setup lsp
-    vim.lsp.config("*", default_config)
-
     for name, opts in pairs(server_configs) do
       vim.lsp.config(name, opts)
       vim.lsp.enable(name)

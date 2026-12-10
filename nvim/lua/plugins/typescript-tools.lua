@@ -1,11 +1,8 @@
-local default_config = require("configs.lspconfig")
-
 return {
   "pmizio/typescript-tools.nvim",
   dependencies = { "nvim-lua/plenary.nvim" },
   ft = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
   opts = {
-    on_attach = default_config.on_attach,
     settings = {
       tsserver_file_preferences = {
         includeInlayParameterNameHints = "all",
