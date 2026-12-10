@@ -53,19 +53,12 @@
     jujutsu
     jjui
     pandoc
-    # ghgrab
-    # tmux
-    # zellij
     # stu # aws s3 tui
-    # deno
 
     # rustup
     # git
 
-    # codecrafters-cli
-    # pipx
     # terraform
-    # neovim-remote
 
     ffmpeg
   ];
@@ -91,17 +84,12 @@
       "zig"
       "tree-sitter-cli"
       "neovim"
-      # "anomalyco/tap/opencode"
-      # "rtk"
       "typst"
       "lazydocker"
       "wrangler"
-      # "mas"
       "mise"
 
-      # "neurosnap/tap/zmx"
-      # "flow-control"
-      # "tuicr"
+      "neurosnap/tap/zmx"
       "pi-coding-agent"
       "poppler" # pdf read, edit
       "lighter" # docker
@@ -124,17 +112,13 @@
       "codex"
       "claude-code"
 
-      # office
-      # "hashicorp-boundary-desktop"
-      "openvpn-connect"
-      "bruno"
-      "gcloud-cli"
-
-      # "intellij-idea"
       "openusage"
       "dbdelve"
 
-      "codingnoye/tap/gksdud"
+      # office
+      "openvpn-connect"
+      "bruno"
+      "gcloud-cli"
     ];
     onActivation.cleanup = "zap";
     onActivation.autoUpdate = true;

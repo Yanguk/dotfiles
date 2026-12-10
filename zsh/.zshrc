@@ -19,8 +19,6 @@ export EDITOR=nvim
 HISTSIZE=10000
 SAVEHIST=10000
 
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
 # 3. Plugins (antidote) - static bundle, manual update only!
 zsh_plugins=${ZDOTDIR}/.zsh_plugins
 
@@ -52,7 +50,6 @@ alias tzR="sudo ln -sf /usr/share/zoneinfo/Asia/Seoul /etc/localtime"
 alias awspf='export AWS_PROFILE=$(sed -n -E "s/\[(profile )?([^][]+)\]?\s*$/\2/p" ~/.aws/credentials ~/.aws/config | sort -rg | uniq | fzf)'
 alias nixUpdate="sudo nix flake update --flake ~/.config/nix"
 alias nixSwitch="sudo darwin-rebuild switch --flake ~/.config/nix#yanguk"
-# alias nixUpgrade="sudo determinate-nixd upgrade"
 alias nixClean="nix-collect-garbage -d"
 
 alias python3="uv run python3"
@@ -62,16 +59,10 @@ alias nss="npm run \$(cat package.json | jq -r '.scripts | keys[]' | fzf)"
 alias yss="yarn run \$(cat package.json | jq -r '.scripts | keys[]' | fzf)"
 alias bss="bun run \$(cat package.json | jq -r '.scripts | keys[]' | fzf)"
 
+# md -> pdf 전환시 사용
 alias pandoc='pandoc --defaults ~/.config/pandoc/defaults.yaml'
 alias switchTheme='osascript -e '\''tell application "System Events" to tell appearance preferences to set dark mode to not dark mode'\'''
 alias jrnl=" jrnl"
-
-function gccr() {
-    local out="a_$(date +%s)"
-    gcc -Wall -Wextra "$@" -o "$out" && ./"$out"
-    rm -f "$out"
-}
-
 
 function yz() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
@@ -97,9 +88,6 @@ function zvm_before_init() {
     zvm_bindkey vicmd '^[[B' history-beginning-search-forward-end
 }
 
-# To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
-# [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
-
 [[ ! -f ~/.config/zsh/.p10k.jujutsu.zsh ]] || source ~/.config/zsh/.p10k.jujutsu.zsh
 
 export NODE_EXTRA_CA_CERTS="$HOME/.certs/daekyo-ca.pem"
@@ -107,29 +95,6 @@ export PATH=/opt/homebrew/share/google-cloud-sdk/bin:"$PATH"
 
 # mise: node 등 런타임 버전 관리 (프롬프트마다 PATH 맨 앞에 mise 경로를 넣는다)
 (( ${+commands[mise]} )) && eval "$(mise activate zsh)"
-
-# alacritty
-if [[ "$ALACRITTY" == "true" ]]; then
-    ALA_HOME="$HOME/.config/alacritty/themes"
-
-    if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == "Dark" ]]; then
-        ln -sf "$ALA_HOME/themes/catppuccin_mocha.toml" "$ALA_HOME/active.toml"
-    else
-        ln -sf "$ALA_HOME/themes/catppuccin_latte.toml" "$ALA_HOME/active.toml"
-    fi
-fi
-
-# ghgrab: OS 다크/라이트 모드에 맞춰 catppuccin 테마 적용
-# macOS에서 ghgrab은 ~/Library/Application Support/ghgrab/theme.toml 을 읽는다
-ghgrab() {
-    local flavor=latte
-    if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == "Dark" ]]; then
-        flavor=mocha
-    fi
-    ln -sf "$HOME/.config/ghgrab/catppuccin-$flavor.toml" \
-        "$HOME/Library/Application Support/ghgrab/theme.toml"
-    command ghgrab "$@"
-}
 
 # jrnl을 TODO처럼 쓰기
 #   todo add 내용   @todo [ ] 항목 추가

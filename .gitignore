@@ -1,18 +1,6 @@
-simple-update-notifier
-wireshark
-iterm2
-ghc
-fish
-plugin
 .DS_Store
-yarn
 node_modules
-coc
 lazygit/state.yml
-ngrok
-github-copilot
-tmux/plugins
-alacritty/themes
 
 zed/*
 !zed/keymap.json
@@ -20,12 +8,7 @@ zed/*
 !zed/tasks.json
 
 # nvim
-raycast
-neofetch
 hammerspoon/Spoons/EmmyLua.spoon/annotations
-
-config.kdl.bak*
-configstore
 
 # zsh
 zsh/.zsh_plugins.zsh
@@ -37,20 +20,9 @@ zsh/.zcompdump
 jj/repos/
 
 swiftpm/
-opencode
 gcloud/
 .wrangler
 
-# gh-dash theme symlink selected by macOS appearance
-gh-dash/theme.yml
 bat/themes
 agents/office.md
 
-# colima: 프로필 설정만 추적, VM 디스크·소켓·SSH 키·런타임 상태는 제외
-colima/*
-!colima/*/
-colima/*/*
-!colima/*/colima.yaml
-!colima/_templates/*.yaml
-colima/_lima/
-colima/_store/

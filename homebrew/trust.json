@@ -1,12 +1,9 @@
 {
   "trustedcasks": [
     "codingnoye/tap/gksdud",
-    "open-tap/casks/alacritty",
     "shayanabbas1/dbdelve/dbdelve"
   ],
-  "trustedtaps": [
-    "open-tap/casks"
-  ],
+  "trustedtaps": [],
   "trustedformulae": [
     "fieldwork-ai/tap/lighter",
     "neurosnap/tap/zmx"
