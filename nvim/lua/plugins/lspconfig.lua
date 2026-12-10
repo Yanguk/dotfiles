@@ -63,7 +63,9 @@ return {
       eslint = {
         on_attach = function(client, bufnr)
           if eslint_base_on_attach then
-            local group = vim.api.nvim_create_augroup("eslint_auto_fix", { clear = true })
+            -- 그룹은 유지하고 이 버퍼의 autocmd 만 교체 (clear=true 면 다른 버퍼의 자동 수정이 사라짐)
+            local group = vim.api.nvim_create_augroup("eslint_auto_fix", { clear = false })
+            vim.api.nvim_clear_autocmds({ group = group, buf = bufnr })
 
             eslint_base_on_attach(client, bufnr)
 
