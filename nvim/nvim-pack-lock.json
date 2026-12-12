@@ -31,10 +31,6 @@
       "src": "https://github.com/andrewferrier/debugprint.nvim",
       "version": ">=0.0.0"
     },
-    "difft.nvim": {
-      "rev": "cabc1d56e8ce9647973039c65c71608583f700a0",
-      "src": "https://github.com/ahkohd/difft.nvim"
-    },
     "excalidraw.nvim": {
       "rev": "0d1babd50e6dd3e41359df03946d0e4d1c7f1f5f",
       "src": "https://github.com/marcocofano/excalidraw.nvim"
@@ -102,14 +98,6 @@
     "lz.n": {
       "rev": "6b91a64fa5ea67a2f13b5123a0b8871b8ea7f284",
       "src": "https://github.com/lumen-oss/lz.n"
-    },
-    "mason-tool-installer.nvim": {
-      "rev": "443f1ef8b5e6bf47045cb2217b6f748a223cf7dc",
-      "src": "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim"
-    },
-    "mason.nvim": {
-      "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
-      "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.icons": {
       "rev": "e56797f90192d81f1fda02e662fc3e8e3d775027",
