@@ -14,7 +14,7 @@ vim.g.loaded_nvim_zip_plugin = 1
 require("options")
 
 -- 플러그인 (vim.pack + lz.n)
-require("configs.pack")
+require("pack")
 
 vim.schedule(function()
   require("mappings")

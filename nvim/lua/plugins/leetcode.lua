@@ -1,4 +1,5 @@
-local leetcode_config = require("configs.leetcode")
+-- `nvim leetcode.nvim` 으로 실행하면 leetcode 모드로 시작
+local leet_arg = "leetcode.nvim"
 
 return {
   "leetcode.nvim",
@@ -8,10 +9,10 @@ return {
     require("nvim-treesitter").install({ "html" })
   end,
   cmd = "Leet",
-  lazy = not leetcode_config.is_leetcode(),
+  lazy = vim.fn.argv(0, -1) ~= leet_arg,
   after = function()
     require("leetcode").setup({
-      arg = leetcode_config.get_leet_arg(),
+      arg = leet_arg,
       -- image_support = true, 활성화시 문제 wrap이 비활성화됨.
       lang = "typescript",
       -- lang = "javascript",

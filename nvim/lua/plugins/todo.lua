@@ -1,7 +1,7 @@
 return {
   "todo-comments.nvim",
   src = "https://github.com/folke/todo-comments.nvim",
-  lazy = false,
+  event = "DeferredUIEnter",
   after = function()
     require("todo-comments").setup({})
   end,

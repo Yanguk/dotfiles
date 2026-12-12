@@ -1,15 +1,15 @@
-local util = require("configs.util")
-
 local command = vim.api.nvim_create_user_command
 
+-- 가장 가까운 package.json 옆에 biome 설정이 있으면 biome, 없으면 prettier
 local function jsTsFormatter(bufnr)
-  if util.has_biome(bufnr) then
-    return { "biome-check" }
-  else
-    return { "prettier" }
-  end
-end
+  local root = vim.fs.root(bufnr, "package.json")
 
+  if root and (vim.uv.fs_stat(root .. "/biome.json") or vim.uv.fs_stat(root .. "/biome.jsonc")) then
+    return { "biome-check" }
+  end
+
+  return { "prettier" }
+end
 
 return {
   "conform.nvim",
@@ -17,9 +17,9 @@ return {
   event = "BufWritePre",
   cmd = { "ConformInfo", "Format", "FormatDisable", "FormatEnable", "FormatToggle" },
   keys = {
-  { "<leader>fm", "<cmd>Format<cr>", desc = "Format buffer" },
-  { "<leader>fm", ":Format<cr>", desc = "Format selection", mode = { "x" } },
-  { "<leader>tf", "<cmd>FormatToggle<cr>", desc = "Toggle autoformat" },
+    { "<leader>fm", "<cmd>Format<cr>", desc = "Format buffer" },
+    { "<leader>fm", ":Format<cr>", desc = "Format selection", mode = { "x" } },
+    { "<leader>tf", "<cmd>FormatToggle<cr>", desc = "Toggle autoformat" },
   },
   after = function()
     command("FormatDisable", function(args)

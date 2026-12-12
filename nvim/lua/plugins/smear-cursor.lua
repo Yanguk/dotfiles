@@ -1,7 +1,7 @@
 return {
   "smear-cursor.nvim",
   src = "https://github.com/sphamba/smear-cursor.nvim",
-  lazy = false,
+  event = "DeferredUIEnter",
   after = function()
     require("smear_cursor").setup({ -- Default  Range
       -- faster config

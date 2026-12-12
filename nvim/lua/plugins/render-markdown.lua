@@ -1,7 +1,7 @@
 return {
   "render-markdown.nvim",
   src = "https://github.com/MeanderingProgrammer/render-markdown.nvim",
-  lazy = false,
+  ft = "markdown",
   after = function()
     require("render-markdown").setup({
       completions = { blink = { enabled = true } },
