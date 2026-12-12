@@ -3,7 +3,7 @@ return {
   "neovim/nvim-lspconfig",
   lazy = false,
   config = function()
-    -- 모든 LSP 클라이언트 공통 (typescript-tools, rustaceanvim 포함)
+    -- 모든 LSP 클라이언트 공통 (rustaceanvim 포함)
     vim.api.nvim_create_autocmd("LspAttach", {
       group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),
       callback = function(args)
@@ -59,6 +59,19 @@ return {
       },
       codebook = {},
       biome = {},
+      -- TypeScript 7 네이티브 LSP (tsc --lsp)
+      tsc = {
+        settings = {
+          ["js/ts"] = {
+            inlayHints = {
+              parameterNames = { enabled = "all" },
+            },
+            preferences = {
+              importModuleSpecifier = "non-relative",
+            },
+          },
+        },
+      },
       kotlin_lsp = {},
       eslint = {
         on_attach = function(client, bufnr)

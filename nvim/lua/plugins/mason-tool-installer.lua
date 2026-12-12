@@ -32,6 +32,7 @@ return {
       "taplo",
       "terraform-ls",
       "typescript-language-server",
+      "tsc",
       "yaml-language-server",
       "yamlfmt",
       "tinymist"
