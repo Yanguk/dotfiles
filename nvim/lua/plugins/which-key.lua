@@ -16,11 +16,6 @@ return {
 
     require("which-key").add({
       { "<leader>f", group = "Find / Format", mode = { "n", "x" } },
-      { "<leader>ei", group = "Emoji insert", icon = "😊" },
-      { "<leader>eit", icon = "👍" },
-      { "<leader>eic", icon = "💥" },
-      { "<leader>eir", icon = "🚀" },
-      { "<leader>ca", icon = "📝" },
     })
   end,
 }
