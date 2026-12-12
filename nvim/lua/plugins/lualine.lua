@@ -1,6 +1,12 @@
 return {
-  "nvim-lualine/lualine.nvim",
-  config = function()
+  "lualine.nvim",
+  src = "https://github.com/nvim-lualine/lualine.nvim",
+  lazy = false,
+  before = function()
+    -- 모드 표시에 noice 상태를 쓰므로 먼저 로드
+    require("lz.n").trigger_load("noice.nvim")
+  end,
+  after = function()
     require("lualine").setup({
       sections = {
         lualine_c = { { "filename", path = 2 } },

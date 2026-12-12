@@ -67,10 +67,10 @@ local function resume_plugins()
 end
 
 return {
-  "jbyuki/venn.nvim",
-  dependencies = { "nvimtools/hydra.nvim" },
+  "venn.nvim",
+  src = "https://github.com/jbyuki/venn.nvim",
   cmd = "Venn",
-  config = function()
+  after = function()
     local venn = require("hydra")({
       name = "Draw Diagram",
       hint = HINT,

@@ -1,10 +1,10 @@
 return {
-  "pwntester/octo.nvim",
-  dependencies = {
-    "nvim-lua/plenary.nvim",
-  },
+  "octo.nvim",
+  src = "https://github.com/pwntester/octo.nvim",
   cmd = "Octo",
-  opts = {
-    picker = "snacks",
-  },
+  after = function()
+    require("octo").setup({
+      picker = "snacks",
+    })
+  end,
 }

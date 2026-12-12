@@ -1,8 +1,11 @@
 return {
-  "chomosuke/typst-preview.nvim",
+  "typst-preview.nvim",
+  src = "https://github.com/chomosuke/typst-preview.nvim",
+  version = vim.version.range("1.*"),
   ft = "typst",
-  version = "1.*",
-  opts = {
-    open_cmd = 'open -a "Google Chrome" %s',
-  },
+  after = function()
+    require("typst-preview").setup({
+      open_cmd = 'open -a "Google Chrome" %s',
+    })
+  end,
 }

@@ -1,8 +1,28 @@
 return {
-  "akinsho/bufferline.nvim",
+  "bufferline.nvim",
+  src = "https://github.com/akinsho/bufferline.nvim",
+  version = vim.version.range("*"),
   lazy = false,
-  version = "*",
-  config = function()
+  keys = {
+    { "<Tab>", "<Cmd>BufferLineCycleNext<CR>", desc = "Move to next buffer" },
+    { "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>", desc = "Move to previous buffer" },
+    {
+      "<leader>bs",
+      function()
+        local bufferline = require("bufferline")
+
+        for _, e in ipairs(bufferline.get_elements().elements) do
+          vim.schedule(function()
+            vim.api.nvim_buf_call(e.id, function()
+              vim.cmd("w!")
+            end)
+          end)
+        end
+      end,
+      desc = "Buffer all force save",
+    },
+  },
+  after = function()
     require("bufferline").setup({
       highlights = require("catppuccin.special.bufferline").get_theme(),
       options = {
@@ -25,31 +45,9 @@ return {
     })
 
     for i = 1, 9 do
-      vim.keymap.set(
-        "n",
-        string.format("<A-%d>", i),
-        string.format('<cmd>lua require("bufferline").go_to_buffer(%d, true)<cr>', i),
-        { silent = true }
-      )
+      vim.keymap.set("n", string.format("<A-%d>", i), function()
+        require("bufferline").go_to_buffer(i, true)
+      end, { silent = true })
     end
   end,
-  keys = {
-    { "<Tab>", "<Cmd>BufferLineCycleNext<CR>", desc = "Move to next buffer" },
-    { "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>", desc = "Move to previous buffer" },
-    {
-      "<leader>bs",
-      function()
-        local bufferline = require("bufferline")
-
-        for _, e in ipairs(bufferline.get_elements().elements) do
-          vim.schedule(function()
-            vim.api.nvim_buf_call(e.id, function()
-              vim.cmd("w!")
-            end)
-          end)
-        end
-      end,
-      desc = "Buffer all force save",
-    },
-  },
 }

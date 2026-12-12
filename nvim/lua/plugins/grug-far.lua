@@ -1,5 +1,6 @@
 return {
-  "MagicDuck/grug-far.nvim",
+  "grug-far.nvim",
+  src = "https://github.com/MagicDuck/grug-far.nvim",
   keys = {
     { "<leader>S", "<cmd>lua require('grug-far').open({ transient = true })<CR>", desc = "open Grug" },
     {
@@ -19,5 +20,7 @@ return {
       desc = "Search on current file",
     },
   },
-  opts = {},
+  after = function()
+    require("grug-far").setup({})
+  end,
 }

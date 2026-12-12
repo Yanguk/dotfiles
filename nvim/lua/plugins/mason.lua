@@ -1,14 +1,17 @@
 return {
-  "mason-org/mason.nvim",
+  "mason.nvim",
+  src = "https://github.com/mason-org/mason.nvim",
   lazy = false,
-  opts = {
-    ui = {
-      border = "rounded",
-      icons = {
-        package_installed = "✓",
-        package_pending = "➜",
-        package_uninstalled = "✗",
+  after = function()
+    require("mason").setup({
+      ui = {
+        border = "rounded",
+        icons = {
+          package_installed = "✓",
+          package_pending = "➜",
+          package_uninstalled = "✗",
+        },
       },
-    },
-  },
+    })
+  end,
 }

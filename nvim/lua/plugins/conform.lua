@@ -10,76 +10,18 @@ local function jsTsFormatter(bufnr)
   end
 end
 
+
 return {
-  "stevearc/conform.nvim",
-  opts = {
-    formatters = {
-      kulala = {
-        command = "kulala-fmt",
-        args = { "format", "$FILENAME" },
-        stdin = false,
-      },
-    },
-    formatters_by_ft = {
-      http = { "kulala" },
-      lua = { "stylua" },
-      javascript = jsTsFormatter,
-      typescript = jsTsFormatter,
-      javascriptreact = jsTsFormatter,
-      typescriptreact = jsTsFormatter,
-      markdown = { "prettier" },
-      html = { "prettier" },
-      json = { "prettier" },
-      jsonc = { "prettier" },
-      css = { "prettier" },
-      kdl = { "kdlfmt" },
-
-      -- racket = { "raco" },
-      sh = { "shfmt" },
-      zsh = { "beautysh" },
-      -- rust = { "rustfmt" }, @deprecated
-      -- c = { "clang_format" },
-
-      toml = { "taplo" },
-      yaml = { "yamlfmt" },
-      zig = { "zigfmt" },
-      nix = { "nixfmt" },
-      terraform = { "terraform_fmt" },
-      kotlin = { "ktfmt" },
-    },
-    format_on_save = function(bufnr)
-      -- Disable with a global or buffer-local variable
-      if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
-        return
-      end
-
-      return { timeout_ms = 1000, lsp_format = "fallback" }
-    end,
-  },
-  event = { "BufWritePre" },
-  cmd = { "ConformInfo", "Format" },
+  "conform.nvim",
+  src = "https://github.com/stevearc/conform.nvim",
+  event = "BufWritePre",
+  cmd = { "ConformInfo", "Format", "FormatDisable", "FormatEnable", "FormatToggle" },
   keys = {
-    {
-      "<leader>fm",
-      "<cmd>Format<cr>",
-      desc = "Format buffer",
-    },
-    {
-      "<leader>fm",
-      ":Format<cr>",
-      desc = "Format selection",
-      mode = { "x" },
-    },
-    {
-      "<leader>tf",
-      "<cmd>FormatToggle<cr>", -- Added this line
-      desc = "Toggle autoformat", -- Added description
-    },
+  { "<leader>fm", "<cmd>Format<cr>", desc = "Format buffer" },
+  { "<leader>fm", ":Format<cr>", desc = "Format selection", mode = { "x" } },
+  { "<leader>tf", "<cmd>FormatToggle<cr>", desc = "Toggle autoformat" },
   },
-  dependencies = {
-    "mason-org/mason.nvim",
-  },
-  config = function(_, opts)
+  after = function()
     command("FormatDisable", function(args)
       if args.bang then
         -- FormatDisable! will disable formatting just for this buffer
@@ -127,7 +69,50 @@ return {
       require("conform").format({ async = true, lsp_format = "fallback", range = range })
     end, { range = true })
 
-    require("conform").setup(opts)
+    require("conform").setup({
+      formatters = {
+        kulala = {
+          command = "kulala-fmt",
+          args = { "format", "$FILENAME" },
+          stdin = false,
+        },
+      },
+      formatters_by_ft = {
+        http = { "kulala" },
+        lua = { "stylua" },
+        javascript = jsTsFormatter,
+        typescript = jsTsFormatter,
+        javascriptreact = jsTsFormatter,
+        typescriptreact = jsTsFormatter,
+        markdown = { "prettier" },
+        html = { "prettier" },
+        json = { "prettier" },
+        jsonc = { "prettier" },
+        css = { "prettier" },
+        kdl = { "kdlfmt" },
+
+        -- racket = { "raco" },
+        sh = { "shfmt" },
+        zsh = { "beautysh" },
+        -- rust = { "rustfmt" }, @deprecated
+        -- c = { "clang_format" },
+
+        toml = { "taplo" },
+        yaml = { "yamlfmt" },
+        zig = { "zigfmt" },
+        nix = { "nixfmt" },
+        terraform = { "terraform_fmt" },
+        kotlin = { "ktfmt" },
+      },
+      format_on_save = function(bufnr)
+        -- Disable with a global or buffer-local variable
+        if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+          return
+        end
+
+        return { timeout_ms = 1000, lsp_format = "fallback" }
+      end,
+    })
 
     vim.cmd("FormatDisable")
   end,

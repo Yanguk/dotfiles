@@ -1,6 +1,8 @@
 return {
-  "rachartier/tiny-inline-diagnostic.nvim",
-  event = "VeryLazy",
-  priority = 1000,
-  opts = {},
+  "tiny-inline-diagnostic.nvim",
+  src = "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
+  event = "DeferredUIEnter",
+  after = function()
+    require("tiny-inline-diagnostic").setup({})
+  end,
 }

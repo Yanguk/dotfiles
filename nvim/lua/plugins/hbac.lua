@@ -1,4 +1,8 @@
 return {
-  "axkirillov/hbac.nvim",
-  config = true,
+  "hbac.nvim",
+  src = "https://github.com/axkirillov/hbac.nvim",
+  lazy = false,
+  after = function()
+    require("hbac").setup()
+  end,
 }

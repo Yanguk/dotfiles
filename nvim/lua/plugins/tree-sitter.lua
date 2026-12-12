@@ -1,6 +1,7 @@
+
 local installing_languages = {}
 
--- 스펙 import 시점엔 nvim-treesitter 가 rtp 에 없으므로 처음 쓸 때 require
+-- 처음 쓸 때 require (사용 가능한 언어 목록 계산 비용을 뒤로 미룸)
 local available_languages = nil
 
 local function get_available_languages()
@@ -104,11 +105,14 @@ local function auto_install_parser(bufnr, filetype)
 end
 
 return {
-  "nvim-treesitter/nvim-treesitter",
+  "nvim-treesitter",
+  src = "https://github.com/nvim-treesitter/nvim-treesitter",
+  version = "main",
+  build = function()
+    vim.cmd("TSUpdate")
+  end,
   lazy = false,
-  branch = "main",
-  build = ":TSUpdate",
-  init = function()
+  after = function()
     local group = vim.api.nvim_create_augroup("user_treesitter_install_prompt", { clear = true })
 
     vim.api.nvim_create_autocmd("FileType", {

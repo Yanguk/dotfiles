@@ -1,7 +1,10 @@
 return {
-  "SmiteshP/nvim-navic",
+  "nvim-navic",
+  src = "https://github.com/SmiteshP/nvim-navic",
   event = "LspAttach",
-  opts = {
-    highlight = true,
-  },
+  after = function()
+    require("nvim-navic").setup({
+      highlight = true,
+    })
+  end,
 }

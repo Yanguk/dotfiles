@@ -1,15 +1,10 @@
 return {
-  "dmtrKovalenko/fff.nvim",
+  "fff.nvim",
+  src = "https://github.com/dmtrKovalenko/fff.nvim",
   build = function()
     require("fff.download").download_or_build_binary()
   end,
   lazy = false,
-  opts = {
-    layout = {
-      prompt_position = "top",
-    },
-  },
-  -- stylua: ignore
   keys = {
     {
       "ff",
@@ -41,4 +36,11 @@ return {
       desc = "Search current word / selection",
     },
   },
+  after = function()
+    require("fff").setup({
+      layout = {
+        prompt_position = "top",
+      },
+    })
+  end,
 }

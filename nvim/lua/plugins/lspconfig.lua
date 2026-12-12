@@ -1,8 +1,10 @@
 -- cSpell:disable
+
 return {
-  "neovim/nvim-lspconfig",
+  "nvim-lspconfig",
+  src = "https://github.com/neovim/nvim-lspconfig",
   lazy = false,
-  config = function()
+  after = function()
     -- 모든 LSP 클라이언트 공통 (rustaceanvim 포함)
     vim.api.nvim_create_autocmd("LspAttach", {
       group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),
@@ -21,6 +23,7 @@ return {
         end
 
         if client:supports_method("textDocument/documentSymbol") then
+          require("lz.n").trigger_load("nvim-navic")
           local navic_ok, navic = pcall(require, "nvim-navic")
 
           if navic_ok then

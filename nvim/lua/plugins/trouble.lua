@@ -1,6 +1,6 @@
 return {
-  "folke/trouble.nvim",
-  opts = {}, -- for default options, refer to the configuration section for custom setup.
+  "trouble.nvim",
+  src = "https://github.com/folke/trouble.nvim",
   cmd = "Trouble",
   keys = {
     {
@@ -54,4 +54,7 @@ return {
       desc = "LSP Type Definitions (Trouble)",
     },
   },
+  after = function()
+    require("trouble").setup({}) -- for default options, refer to the configuration section for custom setup.
+  end,
 }

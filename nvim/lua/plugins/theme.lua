@@ -1,27 +1,27 @@
 return {
-  "catppuccin/nvim",
-  name = "catppuccin",
+  "catppuccin",
+  src = "https://github.com/catppuccin/nvim",
+  lazy = false,
   priority = 1100,
-  opts = {
-    flavour = "auto",
-    background = { -- :h background
-      light = "latte",
-      dark = "mocha",
-    },
-    -- transparent_background = true,
-    auto_integrations = true,
-    lsp_styles = {
-      underlines = {
-        errors = { "undercurl" },
-        warnings = { "undercurl" },
-        hints = { "undercurl" },
-        information = { "undercurl" },
-        ok = { "undercurl" },
+  after = function()
+    require("catppuccin").setup({
+      flavour = "auto",
+      background = { -- :h background
+        light = "latte",
+        dark = "mocha",
       },
-    },
-  },
-  config = function(_, opts)
-    require("catppuccin").setup(opts)
+      -- transparent_background = true,
+      auto_integrations = true,
+      lsp_styles = {
+        underlines = {
+          errors = { "undercurl" },
+          warnings = { "undercurl" },
+          hints = { "undercurl" },
+          information = { "undercurl" },
+          ok = { "undercurl" },
+        },
+      },
+    })
 
     vim.cmd.colorscheme("catppuccin-nvim")
   end,

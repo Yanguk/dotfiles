@@ -1,7 +1,8 @@
 return {
-  "lewis6991/gitsigns.nvim",
+  "gitsigns.nvim",
+  src = "https://github.com/lewis6991/gitsigns.nvim",
   event = "BufReadPre",
-  config = function()
+  after = function()
     require("gitsigns").setup({
       current_line_blame_opts = {
         delay = 200,

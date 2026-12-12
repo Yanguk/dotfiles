@@ -1,9 +1,9 @@
 return {
-  "eero-lehtinen/oklch-color-picker.nvim",
-  event = "VeryLazy",
-  version = "*",
+  "oklch-color-picker.nvim",
+  src = "https://github.com/eero-lehtinen/oklch-color-picker.nvim",
+  version = vim.version.range("*"),
+  event = "DeferredUIEnter",
   keys = {
-    -- One handed keymap recommended, you will be using the mouse
     {
       "<leader>cv",
       function()
@@ -26,10 +26,16 @@ return {
       desc = "Toggle highlight",
     },
   },
-  ---@type oklch.Opts
-  opts = {
-    highlight = {
-      enabled = false,
-    },
-  },
+  after = function()
+    ---@type oklch.Opts
+    local opts = {
+      highlight = {
+        enabled = false,
+      },
+    }
+
+    require("oklch-color-picker").setup(opts)
+
+    -- One handed keymap recommended, you will be using the mouse
+  end,
 }

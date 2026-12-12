@@ -1,16 +1,6 @@
 return {
-  "folke/sidekick.nvim",
-  -- enabled = false,
-  opts = {
-    cli = {
-      mux = {
-        enabled = false,
-        -- enabled = true,
-        -- backend = "zmx",
-      },
-    },
-    nes = { enabled = false },
-  },
+  "sidekick.nvim",
+  src = "https://github.com/folke/sidekick.nvim",
   keys = {
     {
       "<c-.>",
@@ -82,4 +72,16 @@ return {
       desc = "Sidekick Focus",
     }
   },
+  after = function()
+    require("sidekick").setup({
+      cli = {
+        mux = {
+          enabled = false,
+          -- enabled = true,
+          -- backend = "zmx",
+        },
+      },
+      nes = { enabled = false },
+    })
+  end,
 }
