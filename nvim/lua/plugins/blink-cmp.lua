@@ -5,13 +5,6 @@ return {
   dependencies = {
     "rafamadriz/friendly-snippets",
     -- "fang2hou/blink-copilot",
-    {
-      "L3MON4D3/LuaSnip",
-      version = "v2.*",
-      config = function()
-        require("luasnip.loaders.from_vscode").lazy_load()
-      end,
-    },
     -- {
     --   "saghen/blink.compat",
     --   config = function()
@@ -45,9 +38,6 @@ return {
       -- ["<S-Tab>"] = { "snippet_backward", "fallback" },
       -- ["<Up>"] = { "select_prev", "fallback" },
       -- ["<Down>"] = { "select_next", "fallback" },
-    },
-    snippets = {
-      preset = "luasnip",
     },
     sources = {
       per_filetype = {
