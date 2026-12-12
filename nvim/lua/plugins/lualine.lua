@@ -5,6 +5,8 @@ return {
   before = function()
     -- 모드 표시에 noice 상태를 쓰므로 먼저 로드
     require("lz.n").trigger_load("noice.nvim")
+    -- winbar 의 navic 컴포넌트는 setup 시점에 로드되고, 실패하면 다시 시도하지 않으므로 먼저 로드
+    require("lz.n").trigger_load("nvim-navic")
   end,
   after = function()
     require("lualine").setup({
@@ -16,22 +18,6 @@ return {
             cond = require("noice").api.status.mode.has,
             color = { fg = "#ff9e64" },
           },
-          -- {
-          --   function()
-          --     return " "
-          --   end,
-          --   color = function()
-          --     local status = require("sidekick.status").get()
-          --
-          --     if status then
-          --       return status.kind == "Error" and "DiagnosticError" or status.busy and "DiagnosticWarn" or "Special"
-          --     end
-          --   end,
-          --   cond = function()
-          --     local status = require("sidekick.status")
-          --     return status.get() ~= nil
-          --   end,
-          -- },
           "encoding",
           "fileformat",
           "filetype",

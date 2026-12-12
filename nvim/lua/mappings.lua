@@ -34,28 +34,10 @@ map("n", "<A-=>", ":vertical resize +5<CR>", { silent = true }) -- make the wind
 map("n", "<A-->", ":vertical resize -5<CR>", { silent = true }) -- make the window smaller vertically
 map("n", "<A-+>", ":resize +2<CR>", { silent = true }) -- make the window bigger horizontally by pressing shift and =
 map("n", "<A-_>", ":resize -2<CR>", { silent = true }) -- make the window smaller horizontally by pressing shift and -
--- map("n", "<S-A-Up>", ":resize +2<CR>", { silent = true })
--- map("n", "<S-A-Down>", ":resize -2<CR>", { silent = true })
--- map("n", "<S-A-Right>", ":vertical resize +5<CR>", { silent = true })
--- map("n", "<S-A-Left>", ":vertical resize -5<CR>", { silent = true })
-
--- emoji
-map("n", "<leader>eit", function()
-  vim.api.nvim_put({ "👍" }, "c", true, true)
-end, { desc = "Insert Thumbs Up Emoji" })
-
-map("n", "<leader>eir", function()
-  vim.api.nvim_put({ "🚀" }, "c", true, true)
-end, { desc = "Insert Rocket Emoji" })
-
-map("n", "<leader>eic", function()
-  vim.api.nvim_put({ "💥" }, "c", true, true)
-end, { desc = "Insert Explosion Emoji" })
-
-map("n", "<C-h>", "<C-w>h", { desc = "switch window left" })
 
 -- 기본 멀티커서(Q, zq)가 있으면 커서 해제(:h mcursor-clear), 없으면 오른쪽 창 이동
 local mcursor_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+
 map("n", "<C-l>", function()
   local has_cursors = #vim.api.nvim_buf_get_extmarks(0, mcursor_ns, 0, -1, { limit = 1 }) > 0
 
@@ -65,7 +47,7 @@ map("n", "<C-l>", function()
     vim.cmd.wincmd("l")
   end
 end, { desc = "clear multicursors or switch window right" })
-
+map("n", "<C-h>", "<C-w>h", { desc = "switch window left" })
 map("n", "<C-j>", "<C-w>j", { desc = "switch window down" })
 map("n", "<C-k>", "<C-w>k", { desc = "switch window up" })
 

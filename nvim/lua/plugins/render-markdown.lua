@@ -2,12 +2,17 @@ return {
   "render-markdown.nvim",
   src = "https://github.com/MeanderingProgrammer/render-markdown.nvim",
   ft = "markdown",
-  after = function()
-    require("render-markdown").setup({
+  before = function()
+    -- plugin/ 이 packadd 시점에 g:render_markdown_config 로 setup 하고 현재 버퍼에 바로 attach 하므로,
+    -- after 에서 setup 하면 첫 버퍼는 기본 설정으로 붙는다. 설정은 여기서 넘긴다
+    vim.g.render_markdown_config = {
       completions = { blink = { enabled = true } },
       anti_conceal = {
         enabled = false,
       },
-    })
+    }
+
+    -- blink 소스 등록은 첫 attach 때 한 번만 시도하므로 blink 를 먼저 로드
+    require("lz.n").trigger_load("blink.cmp")
   end,
 }

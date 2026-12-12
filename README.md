@@ -18,6 +18,20 @@ sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/.config/nix#ya
 sudo darwin-rebuild switch --flake ~/.config/nix#yanguk
 ```
 
+# mise
+
+런타임(node, bun, pnpm, uv)과 nvim 용 LSP 서버·포매터를 `mise/config.toml`에서 관리한다. mise 자체는 nix-darwin(homebrew brews)으로 설치되고, `zsh/.zshrc`의 `mise activate zsh`로 PATH 에 올라간다.
+
+- 설치·업데이트
+
+```bash
+mise install    # config.toml 의 도구 설치
+mise upgrade    # latest 로 지정된 도구 최신화
+```
+
+- LSP 서버나 포매터를 추가할 때는 `mise/config.toml`에 넣고 `nvim/lua/plugins/lspconfig.lua`(또는 `conform.lua`)에 등록한다.
+- mise 에 없는 것: `nil`, `nixfmt`는 nix(`nix/configuration.nix`), `clangd`는 Xcode.
+
 # keyboard layout
 
 [gurem](https://github.com/gureum/gureum)
