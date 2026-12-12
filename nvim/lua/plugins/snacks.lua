@@ -108,6 +108,13 @@ return {
       desc = "Recent",
     },
     {
+      "<leader>dv",
+      function()
+        Snacks.picker.git_log_file()
+      end,
+      desc = "Git Log (current file)",
+    },
+    {
       "<leader>gs",
       function()
         Snacks.picker.git_status()
