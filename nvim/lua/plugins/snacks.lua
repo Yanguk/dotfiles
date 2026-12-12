@@ -101,39 +101,11 @@ return {
     },
     -- picker
     {
-      "<leader>fs",
-      function()
-        Snacks.picker.smart()
-      end,
-      desc = "Smart Find Files",
-    },
-    {
-      "<leader>ff",
-      function()
-        Snacks.picker.files()
-      end,
-      desc = "Find Files",
-    },
-    {
-      "<leader>fg",
-      function()
-        Snacks.picker.git_files()
-      end,
-      desc = "Find Git Files",
-    },
-    {
       "<leader>fr",
       function()
         Snacks.picker.recent()
       end,
       desc = "Recent",
-    },
-    {
-      "<leader>fw",
-      function()
-        Snacks.picker.grep()
-      end,
-      desc = "Grep",
     },
     {
       "<leader>gs",
