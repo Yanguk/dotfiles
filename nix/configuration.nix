@@ -38,7 +38,7 @@
     antidote
     nixfmt
     nil # nix LSP (nvim)
-    ktfmt # kotlin 포매터 (nvim conform)
+    # ktfmt # kotlin 포매터 (nvim conform)
     delta
     bat
     # direnv

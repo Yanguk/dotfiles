@@ -89,7 +89,6 @@ return {
         json = { "prettier" },
         jsonc = { "prettier" },
         css = { "prettier" },
-        kdl = { "kdlfmt" },
 
         -- racket = { "raco" },
         sh = { "shfmt" },
@@ -101,8 +100,6 @@ return {
         yaml = { "yamlfmt" },
         zig = { "zigfmt" },
         nix = { "nixfmt" },
-        terraform = { "terraform_fmt" },
-        kotlin = { "ktfmt" },
       },
       format_on_save = function(bufnr)
         -- Disable with a global or buffer-local variable

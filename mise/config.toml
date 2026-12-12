@@ -5,33 +5,30 @@ pnpm = "latest"
 uv = "latest"
 
 # --- nvim: LSP 서버 (lua/plugins/lspconfig.lua, rustaceanvim) ---
-lua-language-server = "latest"
-zls = "latest"
-rust-analyzer = "latest"
-terraform-ls = "latest"
-tinymist = "latest"
-kotlin-lsp = "latest"
-biome = "latest" # LSP 겸 포매터
-"github:blopker/codebook" = "latest"
-"npm:typescript" = "latest" # tsc --lsp (TypeScript 7)
-"npm:vscode-langservers-extracted" = "latest" # eslint
-"npm:@tailwindcss/language-server" = "latest"
-"npm:bash-language-server" = "latest"
-"npm:yaml-language-server" = "latest"
-"npm:dockerfile-language-server-nodejs" = "latest"
-"npm:@microsoft/compose-language-service" = "latest"
-"npm:@prisma/language-server" = "latest"
-"npm:pyright" = "latest"
+lua-language-server = "latest" # Lua (lua_ls)
+zls = "latest" # Zig
+rust-analyzer = "latest" # Rust (rustaceanvim)
+tinymist = "latest" # Typst (포매터 typstyle 내장)
+biome = "latest" # JS/TS/JSON 린트·포맷 (LSP 겸 포매터)
+"github:blopker/codebook" = "latest" # 맞춤법 검사 (모든 파일, codebook-lsp)
+"npm:typescript" = "latest" # TypeScript/JavaScript (tsc --lsp, TypeScript 7)
+"npm:vscode-langservers-extracted" = "latest" # ESLint (vscode-eslint-language-server)
+"npm:@tailwindcss/language-server" = "latest" # Tailwind CSS 클래스 자동완성
+"npm:bash-language-server" = "latest" # sh/bash/zsh (bashls)
+"npm:yaml-language-server" = "latest" # YAML (yamlls)
+"npm:dockerfile-language-server-nodejs" = "latest" # Dockerfile (dockerls)
+"npm:@microsoft/compose-language-service" = "latest" # docker-compose.yml
+"npm:@prisma/language-server" = "latest" # Prisma 스키마 (prismals)
+"npm:pyright" = "latest" # Python
 
 # --- nvim: 포매터 (lua/plugins/conform.lua) ---
-stylua = "latest"
-prettier = "latest"
-shfmt = "latest"
-taplo = "latest"
-yamlfmt = "latest"
-"github:hougesen/kdlfmt" = "latest"
-"pipx:beautysh" = "latest"
-# nil, nixfmt, ktfmt 는 nix (nix/configuration.nix), clangd 는 Xcode
+stylua = "latest" # Lua
+prettier = "latest" # JS/TS/JSON/CSS/HTML/Markdown (biome 설정 없는 프로젝트)
+shfmt = "latest" # sh/bash
+taplo = "latest" # TOML
+yamlfmt = "latest" # YAML
+"pipx:beautysh" = "latest" # zsh
+# nil, nixfmt 는 nix (nix/configuration.nix), clangd 는 Xcode
 # kulala-fmt 는 npm 다운로드 수가 적어 mise 안전장치에 막힘 (allow_low_downloads 로 허용 가능)
 
 [settings]

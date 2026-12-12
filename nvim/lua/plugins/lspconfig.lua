@@ -45,7 +45,6 @@ return {
       docker_compose_language_service = {},
       dockerls = {},
       nil_ls = {},
-      terraformls = {},
       pyright = {
         before_init = function(_, config)
           local python_path = vim.fn.trim(vim.fn.system("uv python find 2>/dev/null"))
@@ -75,7 +74,6 @@ return {
           },
         },
       },
-      kotlin_lsp = {},
       eslint = {
         on_attach = function(client, bufnr)
           if eslint_base_on_attach then
