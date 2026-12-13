@@ -1,7 +1,7 @@
 return {
   "hunk.nvim",
   src = "https://github.com/julienvincent/hunk.nvim",
-  cmd = "DiffEditor",
+  cmd = { "HunkDiffView", "HunkDiffEditor" },
   after = function()
     require("hunk").setup({})
   end,
