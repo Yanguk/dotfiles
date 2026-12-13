@@ -6,14 +6,6 @@ return {
   lazy = false,
   priority = 1000,
   keys = {
-    -- lazygit
-    {
-      "<leader>lg",
-      function()
-        Snacks.lazygit()
-      end,
-      desc = "Lazygit",
-    },
     -- picker
     {
       "<leader>dv",
@@ -185,14 +177,6 @@ return {
         relative = "cursor",
       },
       picker = { enabled = true },
-      lazygit = {
-        enabled = true,
-        config = {
-          os = {
-            edit = '[ -z ""$NVIM"" ] && (nvim -- {{filename}}) || (nvim --server ""$NVIM"" --remote-send ""q"" && nvim --server ""$NVIM"" --remote {{filename}})',
-          },
-        },
-      },
       notifier = { enabled = true },
       quickfile = { enabled = true },
       scroll = { enabled = false },
@@ -204,7 +188,6 @@ return {
         --   dim = false,
         -- },
       },
-      -- words = { enabled = true },
       styles = {
         input = {
           relative = "cursor",

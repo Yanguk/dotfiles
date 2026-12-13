@@ -1,7 +1,8 @@
-local function noice_mode()
-  local noice = package.loaded.noice -- DeferredUIEnter 에 로드되므로 그 전엔 비워 둔다
+-- cmdheight=0 이라 매크로 녹화 표시가 보이지 않으므로 statusline 에 띄운다
+local function recording()
+  local reg = vim.fn.reg_recording()
 
-  return noice and noice.api.status.mode.has() and noice.api.status.mode.get() or ""
+  return reg ~= "" and "recording @" .. reg or ""
 end
 
 return {
@@ -41,7 +42,7 @@ return {
     after = function()
       local statusline = require("mini.statusline")
 
-      vim.api.nvim_set_hl(0, "MiniStatuslineNoiceMode", { fg = "#ff9e64", default = true })
+      vim.api.nvim_set_hl(0, "MiniStatuslineRecording", { fg = "#ff9e64", default = true })
 
       statusline.setup({
         content = {
@@ -53,7 +54,6 @@ return {
               {
                 hl = "MiniStatuslineDevinfo",
                 strings = {
-                  statusline.section_git({ trunc_width = 40 }),
                   statusline.section_diff({ trunc_width = 75 }),
                   statusline.section_diagnostics({ trunc_width = 75 }),
                   statusline.section_lsp({ trunc_width = 75 }),
@@ -62,7 +62,8 @@ return {
               "%<",
               { hl = "MiniStatuslineFilename", strings = { statusline.section_filename({ trunc_width = 140 }) } },
               "%=",
-              { hl = "MiniStatuslineNoiceMode", strings = { noice_mode() } },
+              { hl = "MiniStatuslineRecording", strings = { recording() } },
+              { hl = "MiniStatuslineFileinfo", strings = { "%S" } }, -- showcmd
               { hl = "MiniStatuslineFileinfo", strings = { statusline.section_fileinfo({ trunc_width = 120 }) } },
               {
                 hl = mode_hl,
