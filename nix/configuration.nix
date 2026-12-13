@@ -1,17 +1,18 @@
 { pkgs, username, ... }:
 {
-  security.pki.installCACerts = true;
+  security.pki = {
+    installCACerts = true;
+    certificateFiles = [
+      ./certs/daekyo-ca.pem # 대교 공개키
+    ];
+  };
 
-  # 2. 인증서 파일 경로 추가
-  security.pki.certificateFiles = [
-    ./certs/daekyo-ca.pem # 대교 공개키
-  ];
-
+  # Lix 설치 프로그램으로 깔고 Nix 관리는 nix-darwin 이 맡는다 (nix-darwin README 권장)
+  # Lix 버전은 nixpkgs 를 따라가므로 flake update → darwin-rebuild 로 함께 올라간다
   nix = {
-    enable = false;
-    settings = {
-      experimental-features = "nix-command flakes";
-    };
+    package = pkgs.lix;
+    channel.enable = false; # 채널 안 씀, flake 만 사용
+    settings.experimental-features = "nix-command flakes";
   };
 
   nixpkgs = {

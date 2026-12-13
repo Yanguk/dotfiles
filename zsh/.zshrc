@@ -1,4 +1,3 @@
-# eval "$(zellij setup --generate-auto-start zsh)"
 ZVM_SYSTEM_CLIPBOARD_ENABLED=true
 
 # # 1. Fastest prompts and lightweight sources early
@@ -51,6 +50,30 @@ alias awspf='export AWS_PROFILE=$(sed -n -E "s/\[(profile )?([^][]+)\]?\s*$/\2/p
 alias nixUpdate="sudo nix flake update --flake ~/.config/nix"
 alias nixSwitch="sudo darwin-rebuild switch --flake ~/.config/nix#yanguk"
 alias nixClean="nix-collect-garbage -d"
+
+# 내 의존성 전부 업데이트: flake → darwin-rebuild(Lix 포함) → mise 글로벌 → antidote
+# Lix 는 nix-darwin 의 nix.package 로 관리되므로 rebuild 때 함께 올라간다
+# 한 단계라도 실패하면 거기서 멈춘다
+function depsUpdate() {
+    emulate -L zsh
+    setopt err_return
+
+    _deps_step() { print -P "\n%F{blue}==> $1%f" }
+
+    _deps_step "nix flake 업데이트"
+    sudo nix flake update --flake ~/.config/nix
+
+    _deps_step "nix-darwin rebuild"
+    sudo darwin-rebuild switch --flake ~/.config/nix#yanguk
+
+    _deps_step "mise 글로벌 도구 업그레이드"
+    (cd ~ && mise upgrade --yes)
+
+    _deps_step "antidote 플러그인 업데이트"
+    antidote update
+
+    print -P "\n%F{green}✔ 모두 업데이트 완료%f (새 셸을 열어 반영)"
+}
 
 alias python3="uv run python3"
 
