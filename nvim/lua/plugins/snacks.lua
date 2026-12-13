@@ -1,20 +1,5 @@
 ---@diagnostic disable: undefined-global
 
--- 설정에서 빠진 플러그인 삭제 (:packdel ++all). 지울 게 없으면 E5809 대신 알림만 띄운다
-local function pack_clean()
-  local ok, err = pcall(vim.cmd, "packdel ++all")
-
-  if not ok then
-    vim.notify((tostring(err):match("E5809: .*") or tostring(err)), vim.log.levels.INFO)
-  end
-end
-
--- lazy.nvim 의 Sync 처럼: 정리 후 업데이트 (설치는 시작할 때 자동으로 됨)
-local function pack_sync()
-  pack_clean()
-  vim.cmd("packupdate")
-end
-
 return {
   "snacks.nvim",
   src = "https://github.com/folke/snacks.nvim",
@@ -147,8 +132,24 @@ return {
               end,
             },
             { icon = "󰚰 ", key = "U", desc = "Pack Update", action = ":packupdate" },
-            { icon = "󰃢 ", key = "C", desc = "Pack Clean", action = pack_clean },
-            { icon = "󰓦 ", key = "S", desc = "Pack Sync", action = pack_sync },
+            {
+              icon = "󰃢 ",
+              key = "C",
+              desc = "Pack Clean",
+              action = function()
+                -- 지울 게 없으면 :packdel 이 E5809 를 던지므로 알림으로 바꾼다
+                local ok, err = pcall(vim.cmd, "packdel ++all")
+
+                if ok then
+                  return
+                end
+                if tostring(err):find("E5809") then
+                  vim.notify("정리할 플러그인 없음", vim.log.levels.INFO)
+                  return
+                end
+                error(err, 0)
+              end,
+            },
             { icon = " ", key = "q", desc = "Quit", action = ":qa" },
           },
         },
