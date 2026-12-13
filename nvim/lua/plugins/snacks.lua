@@ -16,13 +16,6 @@ return {
     },
     -- picker
     {
-      "<leader>fr",
-      function()
-        Snacks.picker.recent()
-      end,
-      desc = "Recent",
-    },
-    {
       "<leader>dv",
       function()
         Snacks.picker.git_log_file()

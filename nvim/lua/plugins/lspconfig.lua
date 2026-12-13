@@ -5,6 +5,27 @@ return {
   src = "https://github.com/neovim/nvim-lspconfig",
   event = { "BufReadPre", "BufNewFile" },
   after = function()
+    -- winbar: navic 이 붙은 버퍼를 보여주는 창에만 표시 (다른 플러그인이 정한 winbar 는 건드리지 않음)
+    local navic_winbar = " %{%v:lua.require'nvim-navic'.get_location()%}"
+
+    local function update_winbar(win)
+      local navic = package.loaded["nvim-navic"]
+      local wo = vim.wo[win][0]
+
+      if navic and navic.is_available(vim.api.nvim_win_get_buf(win)) then
+        wo.winbar = navic_winbar
+      elseif wo.winbar == navic_winbar then
+        wo.winbar = ""
+      end
+    end
+
+    vim.api.nvim_create_autocmd("BufWinEnter", {
+      group = vim.api.nvim_create_augroup("user_navic_winbar", { clear = true }),
+      callback = function()
+        update_winbar(vim.api.nvim_get_current_win())
+      end,
+    })
+
     -- LSP semantic tokens 전역 비활성화 (나중에 붙는 클라이언트 포함)
     vim.lsp.semantic_tokens.enable(false)
 
@@ -31,6 +52,10 @@ return {
 
           if navic_ok then
             navic.attach(client, bufnr)
+
+            for _, win in ipairs(vim.fn.win_findbuf(bufnr)) do
+              update_winbar(win)
+            end
           end
         end
       end,
