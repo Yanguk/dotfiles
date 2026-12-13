@@ -3,8 +3,11 @@
 return {
   "nvim-lspconfig",
   src = "https://github.com/neovim/nvim-lspconfig",
-  lazy = false,
+  event = { "BufReadPre", "BufNewFile" },
   after = function()
+    -- LSP semantic tokens 전역 비활성화 (나중에 붙는 클라이언트 포함)
+    vim.lsp.semantic_tokens.enable(false)
+
     -- 모든 LSP 클라이언트 공통 (rustaceanvim 포함)
     vim.api.nvim_create_autocmd("LspAttach", {
       group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),

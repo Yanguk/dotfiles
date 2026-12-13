@@ -70,6 +70,9 @@ return {
   "venn.nvim",
   src = "https://github.com/jbyuki/venn.nvim",
   cmd = "Venn",
+  before = function()
+    require("lz.n").trigger_load("hydra.nvim")
+  end,
   after = function()
     local venn = require("hydra")({
       name = "Draw Diagram",

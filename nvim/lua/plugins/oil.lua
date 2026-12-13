@@ -45,7 +45,20 @@ local detail = false
 return {
   "oil.nvim",
   src = "https://github.com/stevearc/oil.nvim",
-  lazy = false,
+  -- `nvim <디렉터리>` 일 때만 바로 로드. 그 외엔 `-` 키나 디렉터리 버퍼에 들어갈 때 로드
+  lazy = vim.fn.isdirectory(vim.fn.argv(0, -1)) == 0,
+  beforeAll = function()
+    vim.api.nvim_create_autocmd("BufEnter", {
+      group = vim.api.nvim_create_augroup("user_oil_lazy", { clear = true }),
+      callback = function(args)
+        if vim.fn.isdirectory(args.file) == 1 then
+          -- setup 이 현재 디렉터리 버퍼를 oil 로 연다. 이후엔 oil 이 직접 처리
+          require("lz.n").trigger_load("oil.nvim")
+          return true
+        end
+      end,
+    })
+  end,
   keys = {
     { "-", "<CMD>Oil<CR>", desc = "Open parent directory" },
   },

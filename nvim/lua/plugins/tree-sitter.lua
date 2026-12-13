@@ -111,7 +111,8 @@ return {
   build = function()
     vim.cmd("TSUpdate")
   end,
-  lazy = false,
+  -- 첫 FileType 에 로드 (lz.n 이 로드 후 같은 이벤트를 다시 발생시켜 아래 autocmd 도 실행됨)
+  event = "FileType",
   after = function()
     local group = vim.api.nvim_create_augroup("user_treesitter_install_prompt", { clear = true })
 
