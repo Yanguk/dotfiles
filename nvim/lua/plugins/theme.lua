@@ -16,8 +16,8 @@ return {
       integrations = {
         aerial = true,
         blink_cmp = { enabled = true },
-        flash = true,
         gitsigns = true,
+        leap = true,
         grug_far = true,
         lsp_trouble = true,
         mini = { enabled = true },

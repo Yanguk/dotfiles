@@ -27,7 +27,13 @@ vim.api.nvim_create_autocmd("PackChanged", {
         vim.cmd.packadd(ev.data.spec.name)
       end
 
-      build(ev.data.path)
+      -- vim.pack 은 PackChanged 를 pcall 없이 실행하므로 여기서 에러가 나면
+      -- 나머지 플러그인 build 와 lockfile 기록까지 중단된다. 실패는 알리기만 하고 넘어간다
+      local ok, err = pcall(build, ev.data.path)
+
+      if not ok then
+        vim.notify(("build 실패: %s\n%s"):format(ev.data.spec.name, err), vim.log.levels.ERROR)
+      end
     end
   end,
 })
