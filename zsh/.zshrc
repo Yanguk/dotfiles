@@ -1,13 +1,13 @@
 ZVM_SYSTEM_CLIPBOARD_ENABLED=true
 
 # # 1. Fastest prompts and lightweight sources early
-(( ${+commands[direnv]} )) && emulate zsh -c "$(direnv export zsh)"
+((${+commands[direnv]})) && emulate zsh -c "$(direnv export zsh)"
 
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
     source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-(( ${+commands[direnv]} )) && emulate zsh -c "$(direnv hook zsh)"
+((${+commands[direnv]})) && emulate zsh -c "$(direnv hook zsh)"
 
 # 2. Essential env and PATH first
 export LANG=en_US.UTF-8
@@ -58,7 +58,7 @@ function depsUpdate() {
     emulate -L zsh
     setopt err_return
 
-    _deps_step() { print -P "\n%F{blue}==> $1%f" }
+    _deps_step() { print -P "\n%F{blue}==> $1%f"; }
 
     _deps_step "nix flake 업데이트"
     sudo nix flake update --flake ~/.config/nix
@@ -69,10 +69,16 @@ function depsUpdate() {
     _deps_step "mise 글로벌 도구 업그레이드"
     (cd ~ && mise upgrade --yes)
 
+    _deps_step "mise 미사용 버전 정리"
+    mise prune --yes
+
     _deps_step "antidote 플러그인 업데이트"
     antidote update
 
-    print -P "\n%F{green}✔ 모두 업데이트 완료%f (새 셸을 열어 반영)"
+    print -P "\n%F{green}✔ 모두 업데이트 완료%f"
+    print -P "%F{yellow}셸 설정 다시 로드 중...%f"
+
+    exec zsh -l
 }
 
 alias python3="uv run python3"
@@ -128,7 +134,7 @@ export NODE_EXTRA_CA_CERTS="$HOME/.certs/daekyo-ca.pem"
 export PATH=/opt/homebrew/share/google-cloud-sdk/bin:"$PATH"
 
 # mise: node 등 런타임 버전 관리 (프롬프트마다 PATH 맨 앞에 mise 경로를 넣는다)
-(( ${+commands[mise]} )) && eval "$(mise activate zsh)"
+((${+commands[mise]})) && eval "$(mise activate zsh)"
 
 # jrnl을 TODO처럼 쓰기
 #   todo add 내용   @todo [ ] 항목 추가
@@ -139,22 +145,22 @@ export PATH=/opt/homebrew/share/google-cloud-sdk/bin:"$PATH"
 #   todo unhold N   N번째 보류 항목 → [ ] 미완료
 # 순번 N은 @todo 항목 중 [x]를 뺀 [ ]·[-] 항목을 시간순으로 센 값
 function todo() {
-    local listed='\[[ -]\]'   # 목록에 보이는 상태: [ ] 미완료, [-] 보류
+    local listed='\[[ -]\]' # 목록에 보이는 상태: [ ] 미완료, [-] 보류
     local from to
 
     case $1 in
-        add)
-            shift
-            jrnl "@todo [ ] $*"
-            return
-            ;;
-        "")
-            jrnl @todo --format short 2>/dev/null | grep -v '\[x\]' | cat -n
-            return
-            ;;
-        ls)
-            # 번호는 헤더(날짜로 시작하는 줄)에만 붙여 done/hold 순번과 맞춘다
-            jrnl @todo 2>/dev/null | awk '
+    add)
+        shift
+        jrnl "@todo [ ] $*"
+        return
+        ;;
+    "")
+        jrnl @todo --format short 2>/dev/null | grep -v '\[x\]' | cat -n
+        return
+        ;;
+    ls)
+        # 번호는 헤더(날짜로 시작하는 줄)에만 붙여 done/hold 순번과 맞춘다
+        jrnl @todo 2>/dev/null | awk '
                 { plain = $0; gsub(/\033\[[0-9;]*m/, "", plain) }   # 색 코드 뺀 텍스트로 판별
                 plain ~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] / {
                     skip = (plain ~ /\[x\]/)                         # 완료 항목은 본문까지 건너뜀
@@ -163,12 +169,23 @@ function todo() {
                 }
                 !skip && plain != "" { printf "      \t%s\n", $0 }
             '
-            return
-            ;;
-        done) from=$listed;  to='[x]' ;;
-        hold)   from='\[ \]';  to='[-]' ;;
-        unhold) from='\[-\]';  to='[ ]' ;;
-        *)      echo "usage: todo [add 내용 | ls | done N | hold N | unhold N]" >&2; return 1 ;;
+        return
+        ;;
+    done)
+        from=$listed
+        to='[x]'
+        ;;
+    hold)
+        from='\[ \]'
+        to='[-]'
+        ;;
+    unhold)
+        from='\[-\]'
+        to='[ ]'
+        ;;
+    *)
+        echo "usage: todo [add 내용 | ls | done N | hold N | unhold N]" >&2; return 1
+        ;;
     esac
 
     # @todo 항목을 --edit으로 열고, 에디터 대신 perl이 목록 N번째 항목의 상태만 바꾼다

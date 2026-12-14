@@ -84,7 +84,7 @@ return {
 
         -- racket = { "raco" },
         sh = { "shfmt" },
-        zsh = { "beautysh" },
+        zsh = { "shfmt" },
         -- rust = { "rustfmt" }, @deprecated
         -- c = { "clang_format" },
 

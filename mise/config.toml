@@ -27,7 +27,6 @@ prettier = "latest" # JS/TS/JSON/CSS/HTML/Markdown (biome 설정 없는 프로�
 shfmt = "latest" # sh/bash
 taplo = "latest" # TOML
 yamlfmt = "latest" # YAML
-"pipx:beautysh" = "latest" # zsh
 # nil, nixfmt 는 nix (nix/configuration.nix), clangd 는 Xcode
 
 [settings]
