@@ -70,15 +70,7 @@ return {
     end, { range = true })
 
     require("conform").setup({
-      formatters = {
-        kulala = {
-          command = "kulala-fmt",
-          args = { "format", "$FILENAME" },
-          stdin = false,
-        },
-      },
       formatters_by_ft = {
-        http = { "kulala" },
         lua = { "stylua" },
         javascript = jsTsFormatter,
         typescript = jsTsFormatter,

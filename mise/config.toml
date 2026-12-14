@@ -29,7 +29,6 @@ taplo = "latest" # TOML
 yamlfmt = "latest" # YAML
 "pipx:beautysh" = "latest" # zsh
 # nil, nixfmt 는 nix (nix/configuration.nix), clangd 는 Xcode
-# kulala-fmt 는 npm 다운로드 수가 적어 mise 안전장치에 막힘 (allow_low_downloads 로 허용 가능)
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]

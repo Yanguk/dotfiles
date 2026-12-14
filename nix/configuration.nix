@@ -120,7 +120,6 @@
 
       # office
       "openvpn-connect"
-      "bruno"
       "gcloud-cli"
     ];
     onActivation.cleanup = "zap";
