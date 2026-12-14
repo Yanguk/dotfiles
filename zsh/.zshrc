@@ -87,6 +87,17 @@ alias pandoc='pandoc --defaults ~/.config/pandoc/defaults.yaml'
 alias switchTheme='osascript -e '\''tell application "System Events" to tell appearance preferences to set dark mode to not dark mode'\'''
 alias jrnl=" jrnl"
 
+# resterm: OS 다크모드에 따라 themes/{light,dark}/theme.toml 사용 (Daybreak/Aurora, 둘 다 name="Auto")
+function _is_dark_mode() {
+    [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == Dark ]]
+}
+
+function resterm() {
+    local mode=light
+    _is_dark_mode && mode=dark
+    RESTERM_THEMES_DIR="$XDG_CONFIG_HOME/resterm/themes/$mode" command resterm "$@"
+}
+
 function yz() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
     yazi "$@" --cwd-file="$tmp"

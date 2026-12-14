@@ -1,0 +1,432 @@
+[metadata]
+name = "Auto"
+description = "Catppuccin Latte 기반 (Ghostty 테마와 일치)"
+author = "yanguk"
+version = "2.0.0"
+tags = ["light", "catppuccin"]
+
+[styles.header_title]
+foreground = "#0f5cf4"
+bold = true
+
+[styles.header]
+foreground = "#4c4f69"
+
+[styles.header_value]
+foreground = "#4c4f69"
+
+[styles.header_separator]
+foreground = "#acb0be"
+
+[styles.header_label]
+foreground = "#6a6d82"
+
+[styles.header_icon]
+foreground = "#0f5cf4"
+
+[styles.header_help]
+foreground = "#3654fc"
+bold = true
+
+[styles.header_warn]
+foreground = "#b74301"
+
+[styles.header_brand]
+foreground = "#eff1f5"
+background = "#8534ef"
+bold = true
+
+[styles.browser_border]
+border_color = "#bcc0cc"
+
+[styles.editor_border]
+border_color = "#bcc0cc"
+
+[styles.response_border]
+border_color = "#bcc0cc"
+
+[styles.app_frame]
+border_color = "#bcc0cc"
+
+[styles.navigator_title]
+foreground = "#4c4f69"
+
+[styles.navigator_title_selected]
+foreground = "#4c4f69"
+background = "#ccd0da"
+bold = true
+
+[styles.navigator_subtitle]
+foreground = "#6a6d82"
+
+[styles.navigator_subtitle_selected]
+foreground = "#5c5f77"
+background = "#ccd0da"
+
+[styles.navigator_badge]
+foreground = "#8534ef"
+bold = true
+
+[styles.navigator_tag]
+foreground = "#797c91"
+
+[styles.command_bar]
+foreground = "#4c4f69"
+background = "#e6e9ef"
+
+[styles.command_bar_hint]
+foreground = "#0f5cf4"
+bold = true
+
+[styles.status_bar]
+foreground = "#4c4f69"
+background = "#e6e9ef"
+
+[styles.status_bar_info]
+foreground = "#6a6d82"
+
+[styles.status_bar_key]
+foreground = "#b74301"
+bold = true
+
+[styles.status_bar_value]
+foreground = "#4c4f69"
+
+[styles.tab_active]
+foreground = "#eff1f5"
+background = "#0f5cf4"
+bold = true
+
+[styles.tab_inactive]
+foreground = "#6a6d82"
+
+[styles.command_divider]
+foreground = "#acb0be"
+
+[styles.notification]
+foreground = "#4c4f69"
+background = "#ccd0da"
+
+[styles.error]
+foreground = "#eff1f5"
+background = "#d20f39"
+
+[styles.success]
+foreground = "#eff1f5"
+background = "#307820"
+
+[styles.list_item_title]
+foreground = "#4c4f69"
+
+[styles.list_item_description]
+foreground = "#6a6d82"
+
+[styles.list_item_selected_title]
+foreground = "#4c4f69"
+background = "#ccd0da"
+bold = true
+
+[styles.list_item_selected_description]
+foreground = "#5c5f77"
+background = "#ccd0da"
+
+[styles.list_item_dimmed_title]
+foreground = "#8c8fa1"
+
+[styles.list_item_dimmed_description]
+foreground = "#8c8fa1"
+
+[styles.list_item_filter_match]
+foreground = "#b74301"
+bold = true
+underline = true
+
+[styles.pane_title]
+foreground = "#6a6d82"
+bold = true
+
+[styles.pane_title_file]
+foreground = "#0f5cf4"
+bold = true
+
+[styles.pane_title_requests]
+foreground = "#12747a"
+bold = true
+
+[styles.pane_divider]
+foreground = "#bcc0cc"
+
+[styles.editor_hint_box]
+foreground = "#4c4f69"
+background = "#e6e9ef"
+border_color = "#acb0be"
+
+[styles.editor_hint_item]
+foreground = "#4c4f69"
+
+[styles.editor_hint_selected]
+foreground = "#4c4f69"
+background = "#ccd0da"
+bold = true
+
+[styles.editor_hint_annotation]
+foreground = "#797c91"
+
+[styles.response_content]
+foreground = "#4c4f69"
+
+[styles.response_content_raw]
+foreground = "#5c5f77"
+
+[styles.response_content_headers]
+foreground = "#12747a"
+
+[styles.response_search_highlight]
+foreground = "#4c4f69"
+background = "#ccd0da"
+
+[styles.response_search_highlight_active]
+foreground = "#eff1f5"
+background = "#b74301"
+bold = true
+
+[styles.response_selection]
+background = "#dce0e8"
+
+[styles.response_cursor]
+foreground = "#b1452e"
+bold = true
+
+[styles.explain_label]
+foreground = "#177181"
+bold = true
+
+[styles.explain_value]
+foreground = "#4c4f69"
+
+[styles.explain_muted]
+foreground = "#797c91"
+
+[styles.explain_section_title]
+foreground = "#0f5cf4"
+bold = true
+
+[styles.explain_section_border]
+foreground = "#acb0be"
+
+[styles.explain_badge_ready]
+foreground = "#eff1f5"
+background = "#307820"
+bold = true
+
+[styles.explain_badge_skipped]
+foreground = "#eff1f5"
+background = "#b74301"
+bold = true
+
+[styles.explain_badge_error]
+foreground = "#eff1f5"
+background = "#d20f39"
+bold = true
+
+[styles.explain_stage_ok]
+foreground = "#307820"
+bold = true
+
+[styles.explain_stage_skipped]
+foreground = "#b74301"
+bold = true
+
+[styles.explain_stage_error]
+foreground = "#d20f39"
+bold = true
+
+[styles.explain_change_add]
+foreground = "#307820"
+bold = true
+
+[styles.explain_change_remove]
+foreground = "#d20f39"
+bold = true
+
+[styles.explain_change_update]
+foreground = "#0f5cf4"
+bold = true
+
+[styles.explain_warning]
+foreground = "#b74301"
+bold = true
+
+[styles.stream_content]
+foreground = "#4c4f69"
+
+[styles.stream_timestamp]
+foreground = "#797c91"
+
+[styles.stream_direction_send]
+foreground = "#b74301"
+bold = true
+
+[styles.stream_direction_receive]
+foreground = "#307820"
+bold = true
+
+[styles.stream_direction_info]
+foreground = "#177181"
+bold = true
+
+[styles.stream_event_name]
+foreground = "#8534ef"
+bold = true
+
+[styles.stream_data]
+foreground = "#4c4f69"
+
+[styles.stream_binary]
+foreground = "#cd1c2b"
+
+[styles.stream_summary]
+foreground = "#797c91"
+italic = true
+
+[styles.stream_error]
+foreground = "#d20f39"
+bold = true
+
+[styles.stream_console_title]
+foreground = "#0f5cf4"
+bold = true
+
+[styles.stream_console_mode]
+foreground = "#12747a"
+bold = true
+
+[styles.stream_console_status]
+foreground = "#b74301"
+
+[styles.stream_console_prompt]
+foreground = "#8534ef"
+bold = true
+
+[styles.stream_console_input]
+foreground = "#4c4f69"
+background = "#e6e9ef"
+border_color = "#bcc0cc"
+
+[styles.stream_console_input_focused]
+foreground = "#4c4f69"
+background = "#e6e9ef"
+border_color = "#0f5cf4"
+
+[status_bar]
+base = "#e6e9ef"
+
+[status_bar.info]
+foreground = "#eff1f5"
+background = "#0f5cf4"
+
+[status_bar.warn]
+foreground = "#eff1f5"
+background = "#b74301"
+
+[status_bar.error]
+foreground = "#eff1f5"
+background = "#d20f39"
+
+[status_bar.success]
+foreground = "#eff1f5"
+background = "#307820"
+
+[status_bar.tests_pass]
+foreground = "#eff1f5"
+background = "#12747a"
+
+[status_bar.tests_fail]
+foreground = "#eff1f5"
+background = "#d20f39"
+
+[status_bar.tests_error]
+foreground = "#eff1f5"
+background = "#8534ef"
+
+[status_bar.file]
+foreground = "#4c4f69"
+background = "#ccd0da"
+
+[status_bar.focus]
+foreground = "#4c4f69"
+background = "#bcc0cc"
+
+[status_bar.mode]
+foreground = "#eff1f5"
+background = "#3654fc"
+
+[status_bar.zoom]
+foreground = "#eff1f5"
+background = "#177181"
+
+[status_bar.minimized]
+foreground = "#eff1f5"
+background = "#12747a"
+
+[status_bar.version]
+foreground = "#5c5f77"
+background = "#ccd0da"
+
+[status_bar.user]
+foreground = "#4c4f69"
+background = "#bcc0cc"
+
+[status_bar.host]
+foreground = "#5c5f77"
+background = "#ccd0da"
+
+[colors]
+pane_border_focus_file = "#0f5cf4"
+pane_border_focus_requests = "#12747a"
+pane_active_foreground = "#4c4f69"
+modal_backdrop = "#dce0e8"
+modal_input_background = "#ccd0da"
+modal_option = "#6a6d82"
+method_get = "#307820"
+method_post = "#0f5cf4"
+method_put = "#b74301"
+method_patch = "#12747a"
+method_delete = "#d20f39"
+method_head = "#797c91"
+method_options = "#8534ef"
+method_grpc = "#177181"
+method_ws = "#cd1c2b"
+method_default = "#6a6d82"
+
+[editor_metadata]
+comment_marker = "#8c8fa1"
+directive_default = "#8534ef"
+value = "#12747a"
+setting_key = "#b74301"
+setting_value = "#c33131"
+request_line = "#0f5cf4"
+request_separator = "#acb0be"
+rts_keyword_default = "#3654fc"
+rts_keyword_decl = "#8534ef"
+rts_keyword_control = "#b74301"
+rts_keyword_literal = "#307820"
+rts_keyword_logical = "#d20f39"
+
+[editor_metadata.directive_colors]
+graphql = "#be1d93"
+script = "#8534ef"
+setting = "#b74301"
+timeout = "#b74301"
+workflow = "#12747a"
+custom = "#177181"
+
+[[command_segments]]
+background = "#e6e9ef"
+key = "#0f5cf4"
+text = "#6a6d82"
+
+[[command_segments]]
+background = "#ccd0da"
+key = "#b74301"
+text = "#6a6d82"

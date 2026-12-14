@@ -97,6 +97,8 @@
       "poppler" # pdf read, edit
       "lighter" # docker
       "jrnl"
+
+      "resterm" # http
     ];
     casks = [
       "tinycast"
