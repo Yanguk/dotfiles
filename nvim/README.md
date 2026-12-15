@@ -4,7 +4,22 @@
 
 ## 플러그인 추가
 
-`lua/plugins/<이름>.lua` 를 만들고 `:restart`. 새 플러그인은 확인 프롬프트 후 병렬로 설치된다.
+`plugin/<이름>.lua` 를 만들고 `:restart`. 새 플러그인은 확인 프롬프트 후 설치된다.
+
+`plugin/*.lua` 는 시작할 때 Neovim 이 파일명 순으로 자동 실행한다(`require` 불필요). 먼저 로드할 파일은 `00-`, `01-` 을 붙인다.
+
+로드 시점은 파일 안에서 정한다:
+
+| 시점 | 방법 |
+| --- | --- |
+| 시작할 때 | `vim.pack.add` 후 바로 `setup` |
+| 시작 직후 | `vim.schedule` 안에서 `vim.pack.add` 와 `setup` |
+| 명령을 처음 쓸 때 | `CmdUndefined` autocmd 에서 `packadd` 와 `setup` |
+| 이벤트·파일타입 | `InsertEnter`, `FileType` 등의 autocmd 에서 `packadd` 와 `setup` |
+
+autocmd 로 미룰 때도 `vim.pack.add(..., { load = function() end })` 는 파일 맨 위에서 호출한다. 그러지 않으면 아직 로드되지 않은 플러그인이 비활성으로 잡혀 `:packdel ++all` 에 지워진다.
+
+빌드가 필요하면 `PackChanged` autocmd 로 업데이트를 처리하고, 첫 설치는 결과물이 있는지로 판단한다(`plugin/fff.lua` 참고).
 
 ## 업데이트
 
@@ -36,7 +51,7 @@
 
 ## 플러그인 삭제
 
-1. `lua/plugins/<이름>.lua` 파일 삭제
+1. `plugin/<이름>.lua` 파일 삭제
 2. `:restart`
 3. `:packdel ++all` — 설정에 없는(비활성) 플러그인을 디스크와 lockfile 에서 삭제 (특정 플러그인만: `:packdel <이름>`)
 

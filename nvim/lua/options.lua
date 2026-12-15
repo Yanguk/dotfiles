@@ -24,7 +24,7 @@ o.softtabstop = 2
 
 opt.fillchars = { eob = " ", fold = " " }
 
--- Folding (기본은 indent, treesitter 버퍼는 plugins/tree-sitter.lua 에서 expr 로 전환)
+-- Folding (기본은 indent, treesitter 버퍼는 plugin/tree-sitter.lua 에서 expr 로 전환)
 o.foldmethod = "indent"
 o.foldtext = "" -- 접힌 첫 줄을 구문 강조 그대로 표시
 o.foldcolumn = "1"

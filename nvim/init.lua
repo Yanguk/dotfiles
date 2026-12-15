@@ -13,8 +13,7 @@ vim.g.loaded_nvim_zip_plugin = 1
 -- mapleader 등 옵션은 플러그인보다 먼저 설정
 require("options")
 
--- 플러그인 (vim.pack + lz.n)
-require("pack")
+-- 플러그인은 plugin/*.lua 에 있고, init.lua 가 끝난 뒤 Neovim 이 파일명 순으로 자동 실행한다 (:h load-plugins)
 
 vim.schedule(function()
   require("mappings")
