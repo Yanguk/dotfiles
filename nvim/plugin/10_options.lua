@@ -1,13 +1,16 @@
+-- ┌──────┐
+-- │ 옵션 │
+-- └──────┘
+
 vim.env.ZDOTDIR = vim.fn.expand("$HOME/.config/zsh")
 
 local opt = vim.opt
 local o = vim.o
 local g = vim.g
-local autocmd = vim.api.nvim_create_autocmd
 
 g.mapleader = " "
 g.maplocalleader = "\\"
-------
+
 opt.laststatus = 3
 o.showmode = false
 
@@ -24,7 +27,7 @@ o.softtabstop = 2
 
 opt.fillchars = { eob = " ", fold = " " }
 
--- Folding (기본은 indent, treesitter 버퍼는 plugin/tree-sitter.lua 에서 expr 로 전환)
+-- Folding (기본은 indent, treesitter 버퍼는 50_coding.lua 에서 expr 로 전환)
 o.foldmethod = "indent"
 o.foldtext = "" -- 접힌 첫 줄을 구문 강조 그대로 표시
 o.foldcolumn = "1"
@@ -68,12 +71,9 @@ vim.filetype.add({
   },
 })
 
--- Auto resize panes when resizing nvim window
-autocmd("VimResized", {
-  callback = function()
-    vim.cmd("wincmd =")
-  end,
-})
+Config.new_autocmd("VimResized", "*", function()
+  vim.cmd("wincmd =")
+end, "Resize panes")
 
 -- vim.diagnostic.config({ virtual_text = true })
 

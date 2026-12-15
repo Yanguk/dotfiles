@@ -1,3 +1,6 @@
+-- 파일을 열면 treesitter 를 켠다. 파서가 없으면 설치한 뒤 켠다
+local M = {}
+
 local installing_languages = {}
 
 -- 처음 쓸 때 require (사용 가능한 언어 목록 계산 비용을 뒤로 미룸)
@@ -25,19 +28,17 @@ local function enable_treesitter(bufnr, lang)
     return require("nvim-treesitter").indentexpr()
   end
 
-  -- 폴딩: treesitter (그 외 버퍼는 options.lua 의 indent 폴딩)
+  -- 폴딩: treesitter (그 외 버퍼는 10_options.lua 의 indent 폴딩)
   for _, win in ipairs(vim.fn.win_findbuf(bufnr)) do
     vim.wo[win][0].foldmethod = "expr"
     vim.wo[win][0].foldexpr = vim.treesitter.foldexpr
   end
 end
 
-local function install_parser(bufnr, filetype, opts)
+function M.start(bufnr, filetype)
   if filetype == "" or vim.bo[bufnr].buftype ~= "" then
     return
   end
-
-  opts = opts or {}
 
   local lang = vim.treesitter.language.get_lang(filetype) or filetype
   if not get_available_languages()[lang] then
@@ -54,15 +55,6 @@ local function install_parser(bufnr, filetype, opts)
 
   if installing_languages[lang] then
     return
-  end
-
-  if opts.confirm ~= false then
-    local choice =
-      vim.fn.confirm(string.format("treesitter parser '%s' is not installed. Install it now?", lang), "&Yes\n&No", 1)
-
-    if choice ~= 1 then
-      return
-    end
   end
 
   installing_languages[lang] = true
@@ -87,31 +79,4 @@ local function install_parser(bufnr, filetype, opts)
   end)
 end
 
--- local function maybe_install_parser(bufnr, filetype)
---   install_parser(bufnr, filetype, { confirm = true })
--- end
-
-local function auto_install_parser(bufnr, filetype)
-  install_parser(bufnr, filetype, { confirm = false })
-end
-
--- 플러그인을 업데이트하면 파서도 맞춰 업데이트 (첫 설치 땐 아래 FileType 에서 필요한 파서만 설치)
-vim.api.nvim_create_autocmd("PackChanged", {
-  callback = function(ev)
-    if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
-      vim.cmd("TSUpdate")
-    end
-  end,
-})
-
-vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" } })
-
-local group = vim.api.nvim_create_augroup("user_treesitter_install_prompt", { clear = true })
-
-vim.api.nvim_create_autocmd("FileType", {
-  group = group,
-  callback = function(args)
-    -- maybe_install_parser(args.buf, args.match)
-    auto_install_parser(args.buf, args.match)
-  end,
-})
+return M

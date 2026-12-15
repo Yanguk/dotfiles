@@ -1,5 +1,7 @@
 -- venn.nvim: ASCII 다이어그램 그리기 (:Venn 으로 hydra 그리기 모드 토글)
 
+local M = {}
+
 local HINT = [[
  Arrow^^^^^^   Select region with <C-v>
  ^ ^ _K_ ^ ^   _f_: surround it with box
@@ -66,52 +68,43 @@ local function resume_plugins()
   resumers = {}
 end
 
-vim.pack.add(
-  { "https://github.com/nvimtools/hydra.nvim", "https://github.com/jbyuki/venn.nvim" },
-  { load = function() end }
-)
+function M.setup()
+  local venn = require("hydra")({
+    name = "Draw Diagram",
+    hint = HINT,
+    mode = "n",
+    config = {
+      color = "pink",
+      hint = { float_opts = { border = "rounded" } },
+      -- on_enter에서 vim.o로 바꾼 옵션은 hydra 종료 시 자동 복원됨
+      on_enter = function()
+        vim.o.virtualedit = "all"
+        pause_plugins()
+      end,
+      -- hydra가 on_enter/on_exit의 환경을 setfenv로 바꾸므로 공유 함수를 직접 넘기지 않음
+      on_exit = function()
+        resume_plugins()
+      end,
+    },
+    heads = {
+      { "H", draw("<C-v>h") },
+      { "J", draw("<C-v>j") },
+      { "K", draw("<C-v>k") },
+      { "L", draw("<C-v>l") },
+      -- visual 모드를 빠져나가야 '<, '> 마크가 현재 선택 영역으로 갱신됨
+      { "f", draw(""), { mode = "v" } },
+      { "<Esc>", nil, { exit = true } },
+    },
+  })
 
-vim.api.nvim_create_autocmd("CmdUndefined", {
-  pattern = "Venn",
-  once = true,
-  callback = function()
-    vim.cmd.packadd("hydra.nvim")
-    vim.cmd.packadd("venn.nvim")
-    local venn = require("hydra")({
-      name = "Draw Diagram",
-      hint = HINT,
-      mode = "n",
-      config = {
-        color = "pink",
-        hint = { float_opts = { border = "rounded" } },
-        -- on_enter에서 vim.o로 바꾼 옵션은 hydra 종료 시 자동 복원됨
-        on_enter = function()
-          vim.o.virtualedit = "all"
-          pause_plugins()
-        end,
-        -- hydra가 on_enter/on_exit의 환경을 setfenv로 바꾸므로 공유 함수를 직접 넘기지 않음
-        on_exit = function()
-          resume_plugins()
-        end,
-      },
-      heads = {
-        { "H", draw("<C-v>h") },
-        { "J", draw("<C-v>j") },
-        { "K", draw("<C-v>k") },
-        { "L", draw("<C-v>l") },
-        -- visual 모드를 빠져나가야 '<, '> 마크가 현재 선택 영역으로 갱신됨
-        { "f", draw(""), { mode = "v" } },
-        { "<Esc>", nil, { exit = true } },
-      },
-    })
+  vim.api.nvim_create_user_command("Venn", function()
+    -- pink hydra는 keymap layer로 동작하므로 layer를 종료해야 옵션/키맵이 복원됨
+    if venn.layer.active then
+      venn.layer:exit()
+    else
+      venn:activate()
+    end
+  end, { desc = "Toggle Draw Diagram (venn)" })
+end
 
-    vim.api.nvim_create_user_command("Venn", function()
-      -- pink hydra는 keymap layer로 동작하므로 layer를 종료해야 옵션/키맵이 복원됨
-      if venn.layer.active then
-        venn.layer:exit()
-      else
-        venn:activate()
-      end
-    end, { desc = "Toggle Draw Diagram (venn)" })
-  end,
-})
+return M
