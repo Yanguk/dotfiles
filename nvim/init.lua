@@ -67,17 +67,10 @@ Config.on_packchanged("nvim-treesitter", { "update" }, function()
   vim.cmd("TSUpdate")
 end, "파서 업데이트")
 
--- 로컬 경로에서 설치하는 파서라 TSUpdate 가 변경을 감지하지 못하고, 파서가 없으면 플러그인의 ftplugin 이 에러를 낸다
--- 전체 설치 중에는 nvim-treesitter 가 아직 없을 수 있어 schedule 로 미룬다
-Config.on_packchanged("tree-sitter-ghostty", { "install", "update" }, function()
-  vim.schedule(function()
-    require("nvim-treesitter").install({ "ghostty" }, { force = true })
-  end)
-end, "ghostty 파서 설치")
-
 -- 로드 시점 ===================================================================
 
-vim.pack.add({ { src = "https://github.com/nvim-mini/mini.misc", version = vim.version.range("*") } })
+-- 30_mini.lua 의 모듈도 모두 이 저장소에 있다
+vim.pack.add({ { src = "https://github.com/nvim-mini/mini.nvim", version = vim.version.range("*") } })
 
 -- 각 블록은 에러가 나도 알림만 띄우고 나머지 설정은 계속 실행된다 (:h MiniMisc.safely())
 -- - now:         바로 실행. 첫 화면에 필요한 것

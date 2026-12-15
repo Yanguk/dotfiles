@@ -1,110 +1,80 @@
--- venn.nvim: ASCII 다이어그램 그리기 (:Venn 으로 hydra 그리기 모드 토글)
+-- ASCII 다이어그램 그리기 모드 (venn.nvim). 이 파일을 처음 require 할 때 플러그인도 로드된다
+vim.cmd.packadd("venn.nvim")
 
 local M = {}
 
-local HINT = [[
- Arrow^^^^^^   Select region with <C-v>
- ^ ^ _K_ ^ ^   _f_: surround it with box
- _H_ ^ ^ _L_
- ^ ^ _J_ ^ ^                      _<Esc>_
-]]
+local HINT = " 그리기  HJKL 선(3L 처럼 횟수 가능)  <C-v> 선택 후 f 박스  Esc 종료"
 
--- :VBox<CR>는 매번 cmdline 모드를 거쳐 연속 입력 시 렉이 생기므로 venn API를 직접 호출.
--- keys를 normal!로 실행해 '<, '> 마크를 잡은 뒤 그 영역에 박스(폭/높이 1이면 선)를 그림
+local stop = {} -- 버퍼 → 종료 함수 (그리기 모드일 때만 있음)
+
+-- :VBox 는 매번 cmdline 모드를 거쳐 연속 입력 시 렉이 생기므로 API 를 직접 호출한다
+-- venn 은 '<, '> 영역에 그리므로 Esc 로 visual 모드를 빠져나와 마크를 갱신한 뒤 부른다
 local function draw(keys)
-  return function()
-    vim.cmd.normal({ vim.keycode(keys .. "<Esc>"), bang = true })
-    require("venn").draw_box("s")
-  end
+  vim.cmd.normal({ vim.keycode(keys .. "<Esc>"), bang = true })
+  require("venn").draw_box("s")
 end
 
--- 그리기 중 렉을 줄이기 위해 잠시 끌 플러그인들.
--- 각 함수는 실제로 껐을 때만 복원 함수를 반환한다 (원래 꺼져 있던 건 건드리지 않음)
-local pausers = {
-  -- 커서 애니메이션
-  function()
-    local smear = package.loaded["smear_cursor"]
-    if not (smear and smear.enabled) then
-      return nil
-    end
-    smear.enabled = false
-    return function()
-      smear.enabled = true
-    end
-  end,
+local function start(buf)
+  local win = vim.api.nvim_get_current_win()
+  local wo = vim.wo[win][0]
+  local saved = { virtualedit = wo.virtualedit, winbar = wo.winbar }
+  wo.virtualedit = "all"
+  wo.winbar = HINT
 
-  -- markdown 렌더링 (현재 버퍼만)
-  function()
-    if not package.loaded["render-markdown"] then
-      return nil
-    end
-    local api = require("render-markdown.api")
-    local buf = vim.api.nvim_get_current_buf()
-    if not api.get(buf) then
-      return nil
-    end
-    api.buf_disable()
-    return function()
-      if vim.api.nvim_buf_is_valid(buf) then
-        vim.api.nvim_buf_call(buf, api.buf_enable)
+  -- 그리는 동안 markdown 렌더링을 끈다
+  local markdown = package.loaded["render-markdown"] and require("render-markdown.api")
+  markdown = markdown and markdown.get(buf) and markdown
+  if markdown then
+    markdown.buf_disable()
+  end
+
+  local restore_maps = {}
+  local function map(mode, lhs, rhs)
+    local old = vim.fn.maparg(lhs, mode, false, true)
+    vim.keymap.set(mode, lhs, rhs, { buf = buf, nowait = true, desc = "Venn" })
+
+    table.insert(restore_maps, function()
+      vim.keymap.del(mode, lhs, { buf = buf })
+      if old.buffer == 1 then
+        vim.fn.mapset(mode, false, old)
       end
+    end)
+  end
+
+  for lhs, motion in pairs({ H = "h", J = "j", K = "k", L = "l" }) do
+    map("n", lhs, function()
+      draw("<C-v>" .. vim.v.count1 .. motion)
+    end)
+  end
+  map("x", "f", function()
+    draw("")
+  end)
+  map("n", "<Esc>", M.toggle)
+
+  stop[buf] = function()
+    for _, restore in ipairs(restore_maps) do
+      restore()
     end
-  end,
-}
-
-local resumers = {}
-
-local function pause_plugins()
-  resumers = {}
-  for _, pause in ipairs(pausers) do
-    table.insert(resumers, pause())
+    -- 그리는 사이 창이 닫혔거나 다른 버퍼로 바뀌었으면 되돌릴 게 없다
+    if vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_buf(win) == buf then
+      wo.virtualedit = saved.virtualedit
+      wo.winbar = saved.winbar
+    end
+    if markdown then
+      markdown.buf_enable()
+    end
   end
 end
 
-local function resume_plugins()
-  for _, resume in ipairs(resumers) do
-    resume()
+function M.toggle()
+  local buf = vim.api.nvim_get_current_buf()
+
+  if stop[buf] then
+    stop[buf]()
+    stop[buf] = nil
+  else
+    start(buf)
   end
-  resumers = {}
-end
-
-function M.setup()
-  local venn = require("hydra")({
-    name = "Draw Diagram",
-    hint = HINT,
-    mode = "n",
-    config = {
-      color = "pink",
-      hint = { float_opts = { border = "rounded" } },
-      -- on_enter에서 vim.o로 바꾼 옵션은 hydra 종료 시 자동 복원됨
-      on_enter = function()
-        vim.o.virtualedit = "all"
-        pause_plugins()
-      end,
-      -- hydra가 on_enter/on_exit의 환경을 setfenv로 바꾸므로 공유 함수를 직접 넘기지 않음
-      on_exit = function()
-        resume_plugins()
-      end,
-    },
-    heads = {
-      { "H", draw("<C-v>h") },
-      { "J", draw("<C-v>j") },
-      { "K", draw("<C-v>k") },
-      { "L", draw("<C-v>l") },
-      -- visual 모드를 빠져나가야 '<, '> 마크가 현재 선택 영역으로 갱신됨
-      { "f", draw(""), { mode = "v" } },
-      { "<Esc>", nil, { exit = true } },
-    },
-  })
-
-  vim.api.nvim_create_user_command("Venn", function()
-    -- pink hydra는 keymap layer로 동작하므로 layer를 종료해야 옵션/키맵이 복원됨
-    if venn.layer.active then
-      venn.layer:exit()
-    else
-      venn:activate()
-    end
-  end, { desc = "Toggle Draw Diagram (venn)" })
 end
 
 return M

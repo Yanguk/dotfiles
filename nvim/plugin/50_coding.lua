@@ -12,10 +12,7 @@ local on_event = Config.on_event
 -- Treesitter ==================================================================
 
 now(function()
-  add({
-    { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
-    "https://github.com/bezhermoso/tree-sitter-ghostty",
-  })
+  add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" } })
 
   Config.new_autocmd("FileType", "*", function(ev)
     require("treesitter-auto").start(ev.buf, ev.match)
@@ -26,32 +23,9 @@ end)
 
 -- 서버별 설정은 after/lsp/<이름>.lua
 now_if_args(function()
-  add({
-    "https://github.com/neovim/nvim-lspconfig",
-    "https://github.com/SmiteshP/nvim-navic",
-  })
+  add({ "https://github.com/neovim/nvim-lspconfig" })
 
-  local navic = require("nvim-navic")
-  navic.setup({ highlight = true })
-
-  -- winbar: navic 이 붙은 버퍼를 보여주는 창에만 표시 (다른 플러그인이 정한 winbar 는 건드리지 않음)
-  local navic_winbar = " %{%v:lua.require'nvim-navic'.get_location()%}"
-
-  local function update_winbar(win)
-    local wo = vim.wo[win][0]
-
-    if navic.is_available(vim.api.nvim_win_get_buf(win)) then
-      wo.winbar = navic_winbar
-    elseif wo.winbar == navic_winbar then
-      wo.winbar = ""
-    end
-  end
-
-  Config.new_autocmd("BufWinEnter", "*", function()
-    update_winbar(vim.api.nvim_get_current_win())
-  end, "navic winbar")
-
-  -- 모든 LSP 클라이언트 공통 (rustaceanvim 포함)
+  -- 모든 LSP 클라이언트 공통
   Config.new_autocmd("LspAttach", "*", function(ev)
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
     if not client then
@@ -62,14 +36,6 @@ now_if_args(function()
       vim.keymap.set("n", "<Leader>ih", function()
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }), { bufnr = ev.buf })
       end, { buf = ev.buf, desc = "Toggle inlay hints" })
-    end
-
-    if client:supports_method("textDocument/documentSymbol") then
-      navic.attach(client, ev.buf)
-
-      for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
-        update_winbar(win)
-      end
     end
 
     if client.name == "eslint" then
@@ -101,6 +67,7 @@ now_if_args(function()
     "tsc", -- TypeScript 7 네이티브 LSP (tsc --lsp)
     "yamlls",
     "zls",
+    "rust_analyzer",
   })
 end)
 
@@ -283,54 +250,6 @@ end)
 
 -- Markdown ====================================================================
 
-register({ { src = "https://github.com/obsidian-nvim/obsidian.nvim", version = vim.version.range("*") } })
-
-local load_obsidian = function()
-  if package.loaded["obsidian"] then
-    return
-  end
-
-  vim.cmd.packadd("obsidian.nvim")
-
-  ---@module 'obsidian'
-  ---@type obsidian.config
-  local opts = {
-    legacy_commands = false,
-    ui = { enable = false },
-    workspaces = {
-      {
-        name = "personal",
-        path = "~/3_vaults/yanguk",
-      },
-    },
-    daily_notes = {
-      -- Optional, if you keep daily notes in a separate directory.
-      folder = "calendar",
-      -- date_format = "%Y-%m-%d",
-      -- -- Optional, if you want to change the date format of the default alias of daily notes.
-      -- alias_format = "%B %-d, %Y",
-      -- -- Optional, default tags to add to each new daily note created.
-      -- default_tags = { "daily-notes" },
-      -- -- Optional, if you want to automatically insert a template from your template directory like 'daily.md'
-      -- template = nil,
-    },
-    notes_subdir = "scratch",
-    -- see below for full list of options 👇
-    footer = {
-      enabled = false,
-    },
-  }
-
-  require("obsidian").setup(opts)
-end
-
-on_event("CmdUndefined~Obsidian", load_obsidian)
-on_event("FileType~markdown", function()
-  load_obsidian()
-  -- 지금 처리 중인 FileType 은 방금 등록된 autocmd 에 전달되지 않으므로 첫 버퍼에 다시 실행
-  vim.api.nvim_exec_autocmds("FileType", { group = "obsidian_setup", buf = 0, modeline = false })
-end)
-
 register({ "https://github.com/MeanderingProgrammer/render-markdown.nvim" })
 on_event("FileType~markdown", function()
   -- plugin/ 이 packadd 시점에 g:render_markdown_config 로 setup 하고 현재 버퍼에 바로 attach 하므로,
@@ -350,15 +269,6 @@ end)
 
 -- 언어별 ======================================================================
 
--- ftplugin 으로 스스로 지연 로드한다
-add({ { src = "https://github.com/mrcjkb/rustaceanvim", version = vim.version.range("*") } })
-
-register({ "https://github.com/saecki/crates.nvim" })
-on_event("BufRead~Cargo.toml", function()
-  vim.cmd.packadd("crates.nvim")
-  require("crates").setup()
-end)
-
 register({ "https://github.com/folke/lazydev.nvim" })
 on_event("FileType~lua", function()
   vim.cmd.packadd("lazydev.nvim")
@@ -376,12 +286,6 @@ on_event("FileType~typescript,javascript,javascriptreact,typescriptreact,html,ma
   vim.cmd.packadd("nvim-ts-autotag")
   require("nvim-ts-autotag").setup()
   vim.api.nvim_exec_autocmds("FileType", { group = "nvim_ts_xmltag", buf = 0, modeline = false }) -- 첫 버퍼
-end)
-
-register({ "https://github.com/dmmulroy/ts-error-translator.nvim" })
-on_event("FileType~typescript,typescriptreact", function()
-  vim.cmd.packadd("ts-error-translator.nvim")
-  require("ts-error-translator").setup()
 end)
 
 register({ { src = "https://github.com/chomosuke/typst-preview.nvim", version = vim.version.range("1.*") } })

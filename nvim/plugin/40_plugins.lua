@@ -12,8 +12,7 @@ local on_event = Config.on_event
 -- 라이브러리 ==================================================================
 
 add({
-  "https://github.com/nvim-tree/nvim-web-devicons", -- 파일 아이콘 (statusline, tabline, oil, snacks 등)
-  "https://github.com/nvim-lua/plenary.nvim", -- octo, todo-comments, leetcode
+  "https://github.com/nvim-lua/plenary.nvim", -- leetcode
   "https://github.com/MunifTanjim/nui.nvim", -- hunk, leetcode
 })
 
@@ -32,19 +31,14 @@ now(function()
     -- auto_integrations 는 시작마다 설치된 플러그인을 훑으므로 직접 지정
     auto_integrations = false,
     integrations = {
-      aerial = true,
       blink_cmp = { enabled = true },
       gitsigns = true,
       leap = true,
       grug_far = true,
       lsp_trouble = true,
       mini = { enabled = true },
-      navic = { enabled = true },
-      nvim_surround = true,
-      octo = true,
       render_markdown = true,
       snacks = true,
-      which_key = true,
     },
     custom_highlights = {
       MiniStatuslineRecording = { fg = "#ff9e64" }, -- 30_mini.lua
@@ -198,37 +192,10 @@ now(function()
   })
 end)
 
-later(function()
-  add({ "https://github.com/folke/which-key.nvim" })
-  require("which-key").setup()
-  require("which-key").add(Config.leader_groups)
-end)
-
-later(function()
-  add({ "https://github.com/sphamba/smear-cursor.nvim" })
-  require("smear_cursor").setup({ -- Default  Range
-    -- faster config
-    stiffness = 0.8, -- 0.6      [0, 1]
-    trailing_stiffness = 0.5, -- 0.4      [0, 1]
-    stiffness_insert_mode = 0.7, -- 0.5      [0, 1]
-    trailing_stiffness_insert_mode = 0.7, -- 0.5      [0, 1]
-    damping = 0.8, -- 0.65     [0, 1]
-    damping_insert_mode = 0.8, -- 0.7      [0, 1]
-    distance_stop_animating = 0.5, -- 0.1      > 0
-    -- tiny-cmdline 플로팅 cmdline 과 좌표가 안 맞아 cmdline 진입 시 smear 끔
-    smear_to_cmd = false,
-  })
-end)
-
 -- LspAttach 로 버퍼에 붙으므로 LSP(50_coding.lua)보다 먼저 로드
 now_if_args(function()
   add({ "https://github.com/rachartier/tiny-inline-diagnostic.nvim" })
   require("tiny-inline-diagnostic").setup()
-end)
-
-later(function()
-  add({ "https://github.com/folke/todo-comments.nvim" })
-  require("todo-comments").setup()
 end)
 
 later(function()
@@ -344,31 +311,10 @@ later(function()
   require("trouble").setup({})
 end)
 
-later(function()
-  add({ "https://github.com/stevearc/aerial.nvim" })
-  require("aerial").setup()
-end)
-
--- 오래 안 쓴 버퍼 자동 정리
-later(function()
-  add({ "https://github.com/axkirillov/hbac.nvim" })
-  require("hbac").setup()
-end)
-
 -- 편집 ========================================================================
 
 -- 스스로 지연 로드한다. 키맵은 20_keymaps.lua
 add({ "https://codeberg.org/andyg/leap.nvim" })
-
-later(function()
-  add({ { src = "https://github.com/kylechui/nvim-surround", version = vim.version.range("*") } })
-  require("nvim-surround").setup()
-end)
-
-later(function()
-  add({ "https://github.com/windwp/nvim-autopairs" })
-  require("nvim-autopairs").setup({ disable_filetype = { "markdown" } })
-end)
 
 later(function()
   add({ { src = "https://github.com/andrewferrier/debugprint.nvim", version = vim.version.range("*") } })
@@ -393,13 +339,11 @@ later(function()
   })
 end)
 
--- ASCII 다이어그램 그리기 (:Venn)
-register({ "https://github.com/nvimtools/hydra.nvim", "https://github.com/jbyuki/venn.nvim" })
-on_event("CmdUndefined~Venn", function()
-  vim.cmd.packadd("hydra.nvim")
-  vim.cmd.packadd("venn.nvim")
-  require("diagram").setup()
-end)
+-- ASCII 다이어그램 그리기. 처음 켤 때 로드 (lua/diagram.lua)
+register({ "https://github.com/jbyuki/venn.nvim" })
+vim.api.nvim_create_user_command("Venn", function()
+  require("diagram").toggle()
+end, { desc = "Toggle diagram drawing" })
 
 -- Git·JJ ======================================================================
 
@@ -482,33 +426,7 @@ on_event("CmdUndefined~JJDiffConflicts", function()
   vim.cmd.packadd("jj-diffconflicts")
 end)
 
-register({ "https://github.com/pwntester/octo.nvim" })
-on_event("CmdUndefined~Octo", function()
-  vim.cmd.packadd("octo.nvim")
-  require("octo").setup({ picker = "snacks" })
-end)
-
 -- 도구 ========================================================================
-
-later(function()
-  add({ "https://github.com/folke/sidekick.nvim" })
-  require("sidekick").setup({
-    cli = {
-      mux = {
-        enabled = false,
-        -- enabled = true,
-        -- backend = "zmx",
-      },
-    },
-    nes = { enabled = false },
-  })
-end)
-
-register({ "https://github.com/marcocofano/excalidraw.nvim" })
-on_event("CmdUndefined~Excalidraw", function()
-  vim.cmd.packadd("excalidraw.nvim")
-  require("excalidraw").setup({ storage_dir = "~/3_vaults/yanguk/_excalidraw" })
-end)
 
 register({ "https://github.com/brianhuster/live-preview.nvim" })
 on_event("CmdUndefined~LivePreview", function()

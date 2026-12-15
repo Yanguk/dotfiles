@@ -59,8 +59,8 @@ for i = 1, 9 do
 end
 
 -- 파일 탐색, 심볼
-nmap("-",  "<Cmd>Oil<CR>",           "Open parent directory")
-nmap("gO", "<Cmd>AerialToggle!<CR>", "Symbols (Aerial)")
+nmap("-",  "<Cmd>Oil<CR>",                             "Open parent directory")
+nmap("gO", "<Cmd>lua Snacks.picker.lsp_symbols()<CR>", "Symbols")
 
 -- LSP (Trouble)
 nmap("gd",  "<Cmd>Trouble lsp_definitions toggle focus=true auto_refresh=false<CR>",     "Definitions")
@@ -85,35 +85,21 @@ nmap("g?d", "<Cmd>DeleteDebugPrints<CR>", "Delete debug prints")
 -- 터미널
 map({ "n", "t" }, [[<C-\>]], "<Cmd>lua Snacks.terminal()<CR>", { desc = "Toggle terminal" })
 map("t", "<C-x>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
-map({ "n", "x", "i", "t" }, "<C-.>", "<Cmd>lua require('sidekick.cli').toggle()<CR>", { desc = "Sidekick toggle" })
 
 -- Leader ======================================================================
 
--- which-key 에 표시할 그룹 이름 (40_plugins.lua 에서 사용). 그룹을 새로 만들면 여기에 추가
+-- mini.clue 에 표시할 그룹 이름 (30_mini.lua 에서 사용). 그룹을 새로 만들면 여기에 추가
 Config.leader_groups = {
-  { "<Leader>a", group = "AI",            mode = { "n", "x" } },
-  { "<Leader>c", group = "Color" },
-  { "<Leader>f", group = "Find / Format", mode = { "n", "x" } },
-  { "<Leader>g", group = "Git" },
-  { "<Leader>h", group = "Hunk",          mode = { "n", "x" } },
-  { "<Leader>j", group = "JJ" },
-  { "<Leader>l", group = "List" },
-  { "<Leader>m", group = "Marks" },
-  { "<Leader>s", group = "Search",        mode = { "n", "x" } },
-  { "<Leader>t", group = "Toggle" },
+  { mode = "n"         , keys = "<Leader>c", desc = "+Color" },
+  { mode = { "n", "x" }, keys = "<Leader>f", desc = "+Find / Format" },
+  { mode = "n"         , keys = "<Leader>g", desc = "+Git" },
+  { mode = { "n", "x" }, keys = "<Leader>h", desc = "+Hunk" },
+  { mode = "n"         , keys = "<Leader>j", desc = "+JJ" },
+  { mode = "n"         , keys = "<Leader>l", desc = "+List" },
+  { mode = "n"         , keys = "<Leader>m", desc = "+Marks" },
+  { mode = { "n", "x" }, keys = "<Leader>s", desc = "+Search" },
+  { mode = "n"         , keys = "<Leader>t", desc = "+Toggle" },
 }
-
--- a: AI (Sidekick)
-nmap_leader("aa", "<Cmd>lua require('sidekick.cli').toggle({ name = 'claude', focus = true })<CR>", "Toggle Claude")
-nmap_leader("ac", "<Cmd>lua require('sidekick.cli').focus()<CR>",                                   "Focus")
-nmap_leader("ad", "<Cmd>lua require('sidekick.cli').close()<CR>",                                   "Detach session")
-nmap_leader("af", "<Cmd>lua require('sidekick.cli').send({ msg = '{file}' })<CR>",                  "Send file")
-nmap_leader("ap", "<Cmd>lua require('sidekick.cli').prompt()<CR>",                                  "Select prompt")
-nmap_leader("as", "<Cmd>lua require('sidekick.cli').select()<CR>",                                  "Select CLI")
-nmap_leader("at", "<Cmd>lua require('sidekick.cli').send({ msg = '{this}' })<CR>",                  "Send this")
-xmap_leader("ap", "<Cmd>lua require('sidekick.cli').prompt()<CR>",                                  "Select prompt")
-xmap_leader("at", "<Cmd>lua require('sidekick.cli').send({ msg = '{this}' })<CR>",                  "Send this")
-xmap_leader("av", "<Cmd>lua require('sidekick.cli').send({ msg = '{selection}' })<CR>",             "Send selection")
 
 -- c: Color
 nmap_leader("ch", "<Cmd>lua require('oklch-color-picker').highlight.toggle()<CR>",  "Toggle highlight")
@@ -156,9 +142,10 @@ xmap_leader("sw", "<Cmd>lua require('grug-far').with_visual_selection({ prefills
 
 -- t: Toggle
 nmap_leader("tf", "<Cmd>FormatToggle<CR>", "Autoformat")
+nmap_leader("tv", "<Cmd>Venn<CR>",         "Diagram drawing")
 
 -- 그 외
-nmap_leader("?", "<Cmd>lua require('which-key').show({ global = false })<CR>", "Buffer local keymaps")
+nmap_leader("?", "<Cmd>lua Snacks.picker.keymaps({ global = false })<CR>", "Buffer local keymaps")
 nmap_leader("x", "<Cmd>lua Snacks.bufdelete()<CR>",                            "Delete buffer")
 nmap_leader("X", "<Cmd>lua Snacks.bufdelete.other()<CR>",                      "Delete other buffers")
 nmap_leader("z", "<Cmd>lua Snacks.zen()<CR>",                                  "Zen mode")
