@@ -61,6 +61,8 @@ opt.shortmess:append("sI")
 o.signcolumn = "yes"
 o.splitbelow = true
 o.splitright = true
+o.splitkeep = "screen" -- 창을 나누거나 닫을 때 본문이 밀리지 않게
+o.virtualedit = "block" -- 블록 선택은 줄 끝을 넘어갈 수 있게
 o.timeoutlen = 400
 o.undofile = true
 
@@ -84,6 +86,11 @@ require("bigfile").setup()
 Config.new_autocmd("VimResized", "*", function()
   vim.cmd("wincmd =")
 end, "Resize panes")
+
+-- o/O 로 줄을 추가할 때 주석 기호를 붙이지 않는다 (ftplugin 이 덮어쓰므로 FileType 마다)
+Config.new_autocmd("FileType", "*", function()
+  vim.cmd("setlocal formatoptions-=o")
+end, "No comment leader on o/O")
 
 -- vim.diagnostic.config({ virtual_text = true })
 
