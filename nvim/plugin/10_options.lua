@@ -25,7 +25,15 @@ o.smartindent = true
 o.tabstop = 2
 o.softtabstop = 2
 
-opt.fillchars = { eob = " ", fold = " " }
+opt.fillchars = {
+  eob = " ",
+  fold = " ",
+  -- foldcolumn 에는 접힌 곳만 표시
+  foldopen = " ",
+  foldclose = "",
+  foldsep = " ",
+  foldinner = " ",
+}
 
 -- Folding (기본은 indent, treesitter 버퍼는 50_coding.lua 에서 expr 로 전환)
 o.foldmethod = "indent"
@@ -70,6 +78,8 @@ vim.filetype.add({
     ["%.env%.[%w_.-]+"] = "sh",
   },
 })
+
+require("bigfile").setup()
 
 Config.new_autocmd("VimResized", "*", function()
   vim.cmd("wincmd =")

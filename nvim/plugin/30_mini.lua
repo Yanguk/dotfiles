@@ -57,6 +57,74 @@ now(function()
   require("mini.tabline").setup()
 end)
 
+-- 시작 화면. 맨 앞 글자를 누르면 바로 실행된다 (앞 글자는 대소문자 구분 없이 서로 달라야 함)
+now(function()
+  local starter = require("mini.starter")
+
+  local function pack_clean()
+    -- 지울 게 없으면 :packdel 이 E5809 를 던지므로 알림으로 바꾼다
+    local ok, err = pcall(vim.cmd, "packdel ++all")
+
+    if ok then
+      return
+    end
+    if tostring(err):find("E5809") then
+      vim.notify("정리할 플러그인 없음", vim.log.levels.INFO)
+      return
+    end
+    error(err, 0)
+  end
+
+  local function item(name, action)
+    return { name = name, action = action, section = "Bookmarks" }
+  end
+
+  starter.setup({
+    evaluate_single = true,
+    header = [[
+ ／|_      
+(o o /     
+ |.   ~.   
+ じしf_,)ノ]],
+    footer = "",
+    items = {
+      starter.sections.recent_files(9, true),
+      item("f. Find File", function()
+        require("fff").find_files()
+      end),
+      item("g. Find Text", function()
+        require("fff").live_grep()
+      end),
+      item("n. New File", "enew | startinsert"),
+      item("c. Config", function()
+        require("fff").find_files_in_dir(vim.fn.stdpath("config"))
+      end),
+      item("u. Pack Update", "packupdate"),
+      item("x. Pack Clean", pack_clean),
+      item("q. Quit", "qa"),
+    },
+    content_hooks = {
+      starter.gen_hook.indexing("all", { "Bookmarks" }), -- 최근 파일에 번호
+      starter.gen_hook.aligning("center", "center"),
+    },
+  })
+end)
+
+-- picker, vim.ui.select
+later(function()
+  require("mini.pick").setup()
+  require("mini.extra").setup()
+end)
+
+-- vim.ui.input 을 커서 근처에 띄운다
+later(function()
+  require("mini.input").setup({ scope = "cursor" })
+end)
+
+later(function()
+  require("mini.bufremove").setup()
+end)
+
 later(function()
   require("mini.trailspace").setup()
 end)

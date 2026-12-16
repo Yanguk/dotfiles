@@ -59,8 +59,8 @@ for i = 1, 9 do
 end
 
 -- 파일 탐색, 심볼
-nmap("-",  "<Cmd>Oil<CR>",                             "Open parent directory")
-nmap("gO", "<Cmd>lua Snacks.picker.lsp_symbols()<CR>", "Symbols")
+nmap("-",  "<Cmd>Oil<CR>",                              "Open parent directory")
+nmap("gO", "<Cmd>Pick lsp scope='document_symbol'<CR>", "Symbols")
 
 -- LSP (Trouble)
 nmap("gd",  "<Cmd>Trouble lsp_definitions toggle focus=true auto_refresh=false<CR>",     "Definitions")
@@ -83,7 +83,7 @@ end, { desc = "Leap treesitter select" })
 nmap("g?d", "<Cmd>DeleteDebugPrints<CR>", "Delete debug prints")
 
 -- 터미널
-map({ "n", "t" }, [[<C-\>]], "<Cmd>lua Snacks.terminal()<CR>", { desc = "Toggle terminal" })
+map({ "n", "t" }, [[<C-\>]], "<Cmd>lua require('terminal').toggle()<CR>", { desc = "Toggle terminal" })
 map("t", "<C-x>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 
 -- Leader ======================================================================
@@ -107,7 +107,7 @@ nmap_leader("co", "<Cmd>lua require('oklch-color-picker').open_picker()<CR>",   
 nmap_leader("cv", "<Cmd>lua require('oklch-color-picker').pick_under_cursor()<CR>", "Pick under cursor")
 
 -- f: Find / Format
-nmap_leader("fb", "<Cmd>lua Snacks.picker.buffers()<CR>",                                            "Buffers")
+nmap_leader("fb", "<Cmd>Pick buffers<CR>",                                                           "Buffers")
 nmap_leader("ff", "<Cmd>lua require('fff').find_files()<CR>",                                        "Files")
 nmap_leader("fg", "<Cmd>lua require('fff').live_grep()<CR>",                                         "Grep")
 nmap_leader("fz", "<Cmd>lua require('fff').live_grep({ grep = { modes = { 'fuzzy', 'plain' } } })<CR>", "Fuzzy grep")
@@ -117,8 +117,8 @@ nmap_leader("fm", "<Cmd>Format<CR>",                                            
 xmap_leader("fm", ":Format<CR>",                                                                     "Format selection")
 
 -- g: Git
-nmap_leader("gs", "<Cmd>lua Snacks.picker.git_status()<CR>",   "Status")
-nmap_leader("dv", "<Cmd>lua Snacks.picker.git_log_file()<CR>", "Git log (current file)")
+nmap_leader("gs", "<Cmd>Pick git_hunks<CR>",            "Hunks")
+nmap_leader("dv", "<Cmd>Pick git_commits path='%'<CR>", "Git log (current file)")
 
 -- j: JJ
 nmap_leader("jc", "<Cmd>JJUICurrentFile<CR>",       "JJUI (current file)")
@@ -145,11 +145,20 @@ nmap_leader("tf", "<Cmd>FormatToggle<CR>", "Autoformat")
 nmap_leader("tv", "<Cmd>Venn<CR>",         "Diagram drawing")
 
 -- 그 외
-nmap_leader("?", "<Cmd>lua Snacks.picker.keymaps({ global = false })<CR>", "Buffer local keymaps")
-nmap_leader("x", "<Cmd>lua Snacks.bufdelete()<CR>",                            "Delete buffer")
-nmap_leader("X", "<Cmd>lua Snacks.bufdelete.other()<CR>",                      "Delete other buffers")
-nmap_leader("z", "<Cmd>lua Snacks.zen()<CR>",                                  "Zen mode")
-nmap_leader("Z", "<Cmd>lua Snacks.zen.zoom()<CR>",                             "Zoom")
+nmap_leader("?", "<Cmd>Pick keymaps scope='buf'<CR>",      "Buffer local keymaps")
+nmap_leader("x", "<Cmd>lua MiniBufremove.delete()<CR>",    "Delete buffer")
+nmap_leader("X", function()
+  local current = vim.api.nvim_get_current_buf()
+
+  for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+    if buf.bufnr ~= current then
+      MiniBufremove.delete(buf.bufnr)
+    end
+  end
+  vim.cmd.redrawtabline() -- 안 보이던 버퍼를 지우면 탭라인이 바로 갱신되지 않는다
+end, "Delete other buffers")
+nmap_leader("z", "<Cmd>lua require('mini.misc').zoom()<CR>", "Zoom")
+nmap_leader("Z", "<Cmd>lua require('mini.misc').zoom()<CR>", "Zoom")
 -- stylua: ignore end
 
 -- 명령 ========================================================================
