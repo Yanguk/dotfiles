@@ -90,16 +90,30 @@ map("t", "<C-x>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 
 -- mini.clue 에 표시할 그룹 이름 (30_mini.lua 에서 사용). 그룹을 새로 만들면 여기에 추가
 Config.leader_groups = {
+  { mode = "n"         , keys = "<Leader>b", desc = "+Buffer" },
   { mode = "n"         , keys = "<Leader>c", desc = "+Color" },
   { mode = { "n", "x" }, keys = "<Leader>f", desc = "+Find / Format" },
   { mode = "n"         , keys = "<Leader>g", desc = "+Git" },
   { mode = { "n", "x" }, keys = "<Leader>h", desc = "+Hunk" },
   { mode = "n"         , keys = "<Leader>j", desc = "+JJ" },
-  { mode = "n"         , keys = "<Leader>l", desc = "+List" },
   { mode = "n"         , keys = "<Leader>m", desc = "+Marks" },
   { mode = { "n", "x" }, keys = "<Leader>s", desc = "+Search" },
   { mode = "n"         , keys = "<Leader>t", desc = "+Toggle" },
+  { mode = "n"         , keys = "<Leader>x", desc = "+Diagnostics" },
 }
+
+-- b: Buffer (창 배치는 유지)
+nmap_leader("bd", "<Cmd>lua MiniBufremove.delete()<CR>", "Delete buffer")
+nmap_leader("bo", function()
+  local current = vim.api.nvim_get_current_buf()
+
+  for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+    if buf.bufnr ~= current then
+      MiniBufremove.delete(buf.bufnr)
+    end
+  end
+  vim.cmd.redrawtabline() -- 안 보이던 버퍼를 지우면 탭라인이 바로 갱신되지 않는다
+end, "Delete other buffers")
 
 -- c: Color
 nmap_leader("ch", "<Cmd>lua require('oklch-color-picker').highlight.toggle()<CR>",  "Toggle highlight")
@@ -118,17 +132,13 @@ xmap_leader("fm", ":Format<CR>",                                                
 
 -- g: Git
 nmap_leader("gs", "<Cmd>Pick git_hunks<CR>",            "Hunks")
-nmap_leader("dv", "<Cmd>Pick git_commits path='%'<CR>", "Git log (current file)")
+nmap_leader("gl", "<Cmd>Pick git_commits path='%'<CR>", "Git log (current file)")
 
 -- j: JJ
 nmap_leader("jc", "<Cmd>JJUICurrentFile<CR>",       "JJUI (current file)")
 nmap_leader("jf", "<Cmd>JJUIFilterCurrentFile<CR>", "Log (current file)")
 nmap_leader("jj", "<Cmd>JJUI<CR>",                  "JJUI")
 nmap_leader("jl", "<Cmd>JJUIFilter<CR>",            "Log")
-
--- l: List (Trouble)
-nmap_leader("lx", "<Cmd>Trouble diagnostics toggle filter.buf=0<CR>", "Diagnostics (buffer)")
-nmap_leader("lX", "<Cmd>Trouble diagnostics toggle<CR>",              "Diagnostics")
 
 -- m: Marks
 nmap_leader("md", "<Cmd>delmarks!<CR>",         "Delete marks")
@@ -144,19 +154,12 @@ xmap_leader("sw", "<Cmd>lua require('grug-far').with_visual_selection({ prefills
 nmap_leader("tf", "<Cmd>FormatToggle<CR>", "Autoformat")
 nmap_leader("tv", "<Cmd>Venn<CR>",         "Diagram drawing")
 
+-- x: Diagnostics (Trouble)
+nmap_leader("xx", "<Cmd>Trouble diagnostics toggle<CR>",              "Diagnostics")
+nmap_leader("xX", "<Cmd>Trouble diagnostics toggle filter.buf=0<CR>", "Diagnostics (buffer)")
+
 -- 그 외
 nmap_leader("?", "<Cmd>Pick keymaps scope='buf'<CR>",      "Buffer local keymaps")
-nmap_leader("x", "<Cmd>lua MiniBufremove.delete()<CR>",    "Delete buffer")
-nmap_leader("X", function()
-  local current = vim.api.nvim_get_current_buf()
-
-  for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
-    if buf.bufnr ~= current then
-      MiniBufremove.delete(buf.bufnr)
-    end
-  end
-  vim.cmd.redrawtabline() -- 안 보이던 버퍼를 지우면 탭라인이 바로 갱신되지 않는다
-end, "Delete other buffers")
 nmap_leader("z", "<Cmd>lua require('mini.misc').zoom()<CR>", "Zoom")
 nmap_leader("Z", "<Cmd>lua require('mini.misc').zoom()<CR>", "Zoom")
 -- stylua: ignore end
