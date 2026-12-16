@@ -37,6 +37,7 @@ now(function()
       lsp_trouble = true,
       mini = { enabled = true },
       render_markdown = true,
+      treesitter_context = true,
     },
     custom_highlights = {
       MiniStatuslineRecording = { fg = "#ff9e64" }, -- 30_mini.lua

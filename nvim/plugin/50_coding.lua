@@ -19,6 +19,12 @@ now(function()
   end, "Start treesitter")
 end)
 
+-- 스크롤해도 현재 함수·조건문의 첫 줄을 창 위에 고정
+later(function()
+  add({ "https://github.com/nvim-treesitter/nvim-treesitter-context" })
+  require("treesitter-context").setup()
+end)
+
 -- LSP =========================================================================
 
 -- 서버별 설정은 after/lsp/<이름>.lua
