@@ -89,6 +89,7 @@ now(function()
     footer = "",
     items = {
       starter.sections.recent_files(9, true),
+      item("-. Open Folder", "Oil"),
       item("f. Find File", function()
         require("fff").find_files()
       end),
