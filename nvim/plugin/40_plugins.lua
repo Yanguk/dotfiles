@@ -34,7 +34,6 @@ now(function()
       blink_cmp = { enabled = true },
       gitsigns = true,
       leap = true,
-      grug_far = true,
       lsp_trouble = true,
       mini = { enabled = true },
       render_markdown = true,
@@ -140,25 +139,33 @@ oil_when(function()
         end,
       },
       ["gs"] = {
+        desc = "Grep in directory",
         callback = function()
-          -- get the current directory
-          local prefills = { paths = require("oil").get_current_dir() }
-
-          local grug_far = require("grug-far")
-          -- instance check
-          if not grug_far.has_instance("explorer") then
-            grug_far.open({
-              instanceName = "explorer",
-              prefills = prefills,
-              staticTitle = "Find and Replace from Explorer",
-            })
-          else
-            grug_far.get_instance("explorer"):open()
-            -- updating the prefills without clearing the search and other fields
-            grug_far.get_instance("explorer"):update_input_values(prefills, false)
+          local dir = require("oil").get_current_dir()
+          if not dir then
+            return
           end
+
+          vim.ui.input({ prompt = "Grep: " }, function(input)
+            if not input or input == "" then
+              return
+            end
+
+            -- magic 을 꺼서 검색어의 %, #, | 를 그대로 넘긴다
+            vim.cmd.grep({
+              args = { "-e", vim.fn.shellescape(input), "--", vim.fn.shellescape(dir) },
+              bang = true,
+              magic = { file = false, bar = false },
+              mods = { silent = true },
+            })
+
+            if vim.tbl_isempty(vim.fn.getqflist()) then
+              vim.notify("검색 결과 없음: " .. input)
+            else
+              vim.cmd("botright copen")
+            end
+          end)
         end,
-        desc = "oil: Search in directory",
       },
     },
     view_options = {
@@ -173,9 +180,27 @@ oil_when(function()
   require("oil").setup(opts)
 end)
 
+-- quickfix 를 편집 가능하게. 여러 파일 바꾸기는 :silent grep! 검색어 → <Leader>q → :%s/a/b/ → :w
 later(function()
-  add({ "https://github.com/MagicDuck/grug-far.nvim" })
-  require("grug-far").setup({})
+  add({ "https://github.com/stevearc/quicker.nvim" })
+  require("quicker").setup({
+    keys = {
+      {
+        ">",
+        function()
+          require("quicker").expand({ before = 2, after = 2, add_to_existing = true })
+        end,
+        desc = "Expand quickfix context",
+      },
+      {
+        "<",
+        function()
+          require("quicker").collapse()
+        end,
+        desc = "Collapse quickfix context",
+      },
+    },
+  })
 end)
 
 later(function()

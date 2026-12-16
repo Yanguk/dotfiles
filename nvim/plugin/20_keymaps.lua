@@ -97,7 +97,6 @@ Config.leader_groups = {
   { mode = { "n", "x" }, keys = "<Leader>h", desc = "+Hunk" },
   { mode = "n"         , keys = "<Leader>j", desc = "+JJ" },
   { mode = "n"         , keys = "<Leader>m", desc = "+Marks" },
-  { mode = { "n", "x" }, keys = "<Leader>s", desc = "+Search" },
   { mode = "n"         , keys = "<Leader>t", desc = "+Toggle" },
   { mode = "n"         , keys = "<Leader>x", desc = "+Diagnostics" },
 }
@@ -144,12 +143,6 @@ nmap_leader("jl", "<Cmd>JJUIFilter<CR>",            "Log")
 nmap_leader("md", "<Cmd>delmarks!<CR>",         "Delete marks")
 nmap_leader("mD", "<Cmd>delmarks a-zA-Z0-9<CR>", "Delete all marks")
 
--- s: Search (grug-far)
-nmap_leader("S",  "<Cmd>lua require('grug-far').open({ transient = true })<CR>",                                       "Search and replace")
-nmap_leader("sp", "<Cmd>lua require('grug-far').open({ prefills = { paths = vim.fn.expand('%') } })<CR>",              "Current file")
-nmap_leader("sw", "<Cmd>lua require('grug-far').open({ prefills = { search = vim.fn.expand('<cword>') } })<CR>",       "Current word")
-xmap_leader("sw", "<Cmd>lua require('grug-far').with_visual_selection({ prefills = { paths = vim.fn.expand('%') } })<CR>", "Selection")
-
 -- t: Toggle
 nmap_leader("tf", "<Cmd>FormatToggle<CR>", "Autoformat")
 nmap_leader("tv", "<Cmd>Venn<CR>",         "Diagram drawing")
@@ -159,6 +152,8 @@ nmap_leader("xx", "<Cmd>Trouble diagnostics toggle<CR>",              "Diagnosti
 nmap_leader("xX", "<Cmd>Trouble diagnostics toggle filter.buf=0<CR>", "Diagnostics (buffer)")
 
 -- 그 외
+nmap_leader("q", "<Cmd>lua require('quicker').toggle()<CR>", "Toggle quickfix")
+nmap_leader("l", "<Cmd>lua require('quicker').toggle({ loclist = true })<CR>", "Toggle loclist")
 nmap_leader("?", "<Cmd>Pick keymaps scope='buf'<CR>",      "Buffer local keymaps")
 nmap_leader("z", "<Cmd>lua require('mini.misc').zoom()<CR>", "Zoom")
 nmap_leader("Z", "<Cmd>lua require('mini.misc').zoom()<CR>", "Zoom")

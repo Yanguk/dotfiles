@@ -66,6 +66,9 @@ o.virtualedit = "block" -- 블록 선택은 줄 끝을 넘어갈 수 있게
 o.timeoutlen = 400
 o.undofile = true
 
+-- :grep. 기본값의 -uu 를 빼서 .gitignore 를 따르게 한다
+o.grepprg = "rg --vimgrep --smart-case"
+
 opt.swapfile = false -- don't create backup files
 
 vim.filetype.add({
