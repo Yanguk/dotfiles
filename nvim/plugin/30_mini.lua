@@ -73,9 +73,9 @@ now(function()
   starter.setup({
     evaluate_single = true,
     header = [[
- ／|_      
-(o o /     
- |.   ~.   
+ ／|_
+(o o /
+ |.   ~.
  じしf_,)ノ]],
     footer = "",
     items = {
@@ -186,6 +186,11 @@ now_if_args(function()
     MiniFiles.set_bookmark("p", vim.fn.stdpath("data") .. "/site/pack/core/opt", { desc = "Plugins" })
     MiniFiles.set_bookmark("w", vim.fn.getcwd, { desc = "Working directory" })
   end, "Add bookmarks")
+end)
+
+-- 변경 표시 (:h MiniDiff). jj colocated 레포는 git 인덱스가 @- 라서 git 소스로 @- 대비 diff 가 된다
+later(function()
+  require("mini.diff").setup()
 end)
 
 -- picker, vim.ui.select

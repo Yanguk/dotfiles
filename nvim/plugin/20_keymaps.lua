@@ -2,7 +2,7 @@
 -- │ 키맵 │
 -- └──────┘
 --
--- 버퍼 전용 키맵은 해당 플러그인 설정에 있다 (gitsigns: 40_plugins.lua, LSP: 50_coding.lua)
+-- 버퍼 전용 키맵은 해당 플러그인 설정에 있다 (LSP: 50_coding.lua)
 -- <Cmd>...<CR> 는 누를 때 실행되므로 플러그인이 나중에 로드돼도 된다
 
 -- cSpell:disable
@@ -94,7 +94,6 @@ Config.leader_groups = {
   { mode = "n"         , keys = "<Leader>e", desc = "+Explore" },
   { mode = { "n", "x" }, keys = "<Leader>f", desc = "+Find / Format" },
   { mode = "n"         , keys = "<Leader>g", desc = "+Git" },
-  { mode = { "n", "x" }, keys = "<Leader>h", desc = "+Hunk" },
   { mode = "n"         , keys = "<Leader>j", desc = "+JJ" },
   { mode = "n"         , keys = "<Leader>m", desc = "+Marks" },
   { mode = "n"         , keys = "<Leader>t", desc = "+Toggle" },
@@ -134,8 +133,9 @@ nmap_leader("fm", "<Cmd>Format<CR>",                                            
 xmap_leader("fm", ":Format<CR>",                                                                     "Format selection")
 
 -- g: Git
-nmap_leader("gs", "<Cmd>Pick git_hunks<CR>",            "Hunks")
-nmap_leader("gl", "<Cmd>Pick git_commits path='%'<CR>", "Git log (current file)")
+nmap_leader("gs", "<Cmd>Pick git_hunks<CR>",                 "Hunks")
+nmap_leader("gl", "<Cmd>Pick git_commits path='%'<CR>",      "Git log (current file)")
+nmap_leader("go", "<Cmd>lua MiniDiff.toggle_overlay()<CR>", "Toggle overlay")
 
 -- j: JJ
 nmap_leader("jc", "<Cmd>JJUICurrentFile<CR>",       "JJUI (current file)")
