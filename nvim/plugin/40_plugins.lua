@@ -75,101 +75,6 @@ now(function()
   })
 end)
 
--- `nvim <디렉터리>` 로 열면 바로 로드
-local oil_when = vim.fn.isdirectory(vim.fn.argv(0, -1)) == 1 and now or later
-
-oil_when(function()
-  add({ "https://github.com/stevearc/oil.nvim" })
-
-  local git_status = require("oil-git-status")
-  local detail = false
-
-  -- Clear git status cache on refresh
-  local refresh = require("oil.actions").refresh
-  local orig_refresh = refresh.callback
-  refresh.callback = function(...)
-    git_status.reset()
-    orig_refresh(...)
-  end
-
-  ---@module 'oil'
-  ---@type oil.SetupOpts
-  local opts = {
-    use_default_keymaps = false,
-    keymaps = {
-      ["g?"] = "actions.show_help",
-      ["<CR>"] = "actions.select",
-      -- ["<C-y>"] = "actions.select",
-      -- ["<C-s>"] = { "actions.select", opts = { vertical = true }, desc = "Open the entry in a vertical split" },
-      -- ["<C-h>"] = { "actions.select", opts = { horizontal = true }, desc = "Open the entry in a horizontal split" },
-      -- ["<C-t>"] = { "actions.select", opts = { tab = true }, desc = "Open the entry in new tab" },
-      ["<C-p>"] = "actions.preview",
-      -- ["<C-c>"] = "actions.close",
-      ["<C-[>"] = "actions.close",
-      -- ["<C-l>"] = "actions.refresh",
-      ["<C-r>"] = "actions.refresh",
-      ["-"] = "actions.parent",
-      ["_"] = "actions.open_cwd",
-      ["`"] = "actions.cd",
-      ["~"] = { "actions.cd", opts = { scope = "tab" }, desc = ":tcd to the current oil directory" },
-      -- ["gs"] = "actions.change_sort",
-      -- ["gx"] = "actions.open_external",
-      ["g."] = "actions.toggle_hidden",
-      ["g\\"] = "actions.toggle_trash",
-      ["gd"] = {
-        desc = "Toggle file detail view",
-        callback = function()
-          detail = not detail
-
-          if detail then
-            require("oil").set_columns({ "icon", "permissions", "size", "mtime" })
-          else
-            require("oil").set_columns({ "icon" })
-          end
-        end,
-      },
-      ["gs"] = {
-        desc = "Grep in directory",
-        callback = function()
-          local dir = require("oil").get_current_dir()
-          if not dir then
-            return
-          end
-
-          vim.ui.input({ prompt = "Grep: " }, function(input)
-            if not input or input == "" then
-              return
-            end
-
-            -- magic 을 꺼서 검색어의 %, #, | 를 그대로 넘긴다
-            vim.cmd.grep({
-              args = { "-e", vim.fn.shellescape(input), "--", vim.fn.shellescape(dir) },
-              bang = true,
-              magic = { file = false, bar = false },
-              mods = { silent = true },
-            })
-
-            if vim.tbl_isempty(vim.fn.getqflist()) then
-              vim.notify("검색 결과 없음: " .. input)
-            else
-              vim.cmd("botright copen")
-            end
-          end)
-        end,
-      },
-    },
-    view_options = {
-      is_hidden_file = git_status.is_hidden_file,
-    },
-    -- delete_to_trash = true,
-    lsp_file_methods = {
-      autosave_changes = "unmodified",
-    },
-  }
-
-  require("oil").setup(opts)
-end)
-
 -- quickfix 를 편집 가능하게. 여러 파일 바꾸기는 :silent grep! 검색어 → <Leader>q → :%s/a/b/ → :w
 later(function()
   add({ "https://github.com/stevearc/quicker.nvim" })
@@ -315,9 +220,8 @@ end)
 
 -- 도구 ========================================================================
 
-register({ "https://github.com/brianhuster/live-preview.nvim" })
-on_event("CmdUndefined~LivePreview", function()
-  vim.cmd.packadd("live-preview.nvim")
+later(function()
+  add({ "https://github.com/brianhuster/live-preview.nvim" })
   require("livepreview.config").set({
     browser = "open -a 'Google Chrome'",
   })

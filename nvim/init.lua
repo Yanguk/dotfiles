@@ -19,7 +19,7 @@
 vim.loader.enable()
 
 -- 사용하지 않는 기본 런타임 플러그인 비활성화
-vim.g.loaded_nvim_dir_plugin = 1 -- 0.13 기본 디렉터리 브라우저 (oil.nvim 사용)
+vim.g.loaded_nvim_dir_plugin = 1 -- 0.13 기본 디렉터리 브라우저 (mini.files 사용)
 vim.g.loaded_gzip = 1
 vim.g.loaded_matchit = 1
 vim.g.loaded_netrwPlugin = 1

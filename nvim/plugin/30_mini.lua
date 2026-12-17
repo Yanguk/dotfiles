@@ -2,7 +2,7 @@
 -- │ mini.* │
 -- └────────┘
 
-local now, later = Config.now, Config.later
+local now, later, now_if_args = Config.now, Config.later, Config.now_if_args
 
 now(function()
   require("mini.icons").setup()
@@ -80,7 +80,7 @@ now(function()
     footer = "",
     items = {
       starter.sections.recent_files(9, true),
-      item("-. Open Folder", "Oil"),
+      item("e. Open Folder", "lua MiniFiles.open()"),
       item("f. Find File", function()
         require("fff").find_files()
       end),
@@ -100,6 +100,18 @@ now(function()
       starter.gen_hook.aligning("center", "center"),
     },
   })
+end)
+
+-- 파일 탐색기. 목록을 고친 뒤 = 로 적용하고, g? 로 키와 북마크를 본다
+now_if_args(function()
+  require("mini.files").setup({ windows = { preview = true } })
+
+  -- 탐색기에서 'c 처럼 눌러 이동
+  Config.new_autocmd("User", "MiniFilesExplorerOpen", function()
+    MiniFiles.set_bookmark("c", vim.fn.stdpath("config"), { desc = "Config" })
+    MiniFiles.set_bookmark("p", vim.fn.stdpath("data") .. "/site/pack/core/opt", { desc = "Plugins" })
+    MiniFiles.set_bookmark("w", vim.fn.getcwd, { desc = "Working directory" })
+  end, "Add bookmarks")
 end)
 
 -- picker, vim.ui.select

@@ -58,8 +58,7 @@ for i = 1, 9 do
   end, ("Go to buffer %d"):format(i))
 end
 
--- 파일 탐색, 심볼
-nmap("-",  "<Cmd>Oil<CR>",                              "Open parent directory")
+-- 심볼
 nmap("gO", "<Cmd>Pick lsp scope='document_symbol'<CR>", "Symbols")
 
 -- LSP (Trouble)
@@ -92,6 +91,7 @@ map("t", "<C-x>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 Config.leader_groups = {
   { mode = "n"         , keys = "<Leader>b", desc = "+Buffer" },
   { mode = "n"         , keys = "<Leader>c", desc = "+Color" },
+  { mode = "n"         , keys = "<Leader>e", desc = "+Explore" },
   { mode = { "n", "x" }, keys = "<Leader>f", desc = "+Find / Format" },
   { mode = "n"         , keys = "<Leader>g", desc = "+Git" },
   { mode = { "n", "x" }, keys = "<Leader>h", desc = "+Hunk" },
@@ -118,6 +118,10 @@ end, "Delete other buffers")
 nmap_leader("ch", "<Cmd>lua require('oklch-color-picker').highlight.toggle()<CR>",  "Toggle highlight")
 nmap_leader("co", "<Cmd>lua require('oklch-color-picker').open_picker()<CR>",       "Open picker")
 nmap_leader("cv", "<Cmd>lua require('oklch-color-picker').pick_under_cursor()<CR>", "Pick under cursor")
+
+-- e: Explore
+nmap_leader("ed", "<Cmd>lua MiniFiles.open()<CR>", "Directory")
+nmap_leader("ef", "<Cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>",                 "File directory")
 
 -- f: Find / Format
 nmap_leader("fb", "<Cmd>Pick buffers<CR>",                                                           "Buffers")
