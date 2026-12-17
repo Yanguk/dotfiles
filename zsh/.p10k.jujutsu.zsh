@@ -237,7 +237,7 @@ prompt_my_jj() {
 # of calculating the jj status.
 _my_jj_async() {
   local workspace=$1
-  local display revision bookmark distance
+  local display revision bookmark distance name
 
   revision=$(jj log --repository "$workspace" --ignore-working-copy \
     --no-graph --limit 1 --color always \
@@ -264,7 +264,14 @@ _my_jj_async() {
       END { for (j=1; j<=i; j++) printf "%s%s", parts[j], (j<i ? " " : "") }
     ')
 
+  # default 가 아닌 워크스페이스면 이름을 앞에 붙인다
+  name=$(jj workspace list --repository "$workspace" --ignore-working-copy \
+    -T 'if(target.current_working_copy(), name ++ "\n")' 2>/dev/null)
+
   display=$revision
+  if [[ -n "$name" && "$name" != "default" ]]; then
+    display="%F{magenta}${name}%f $display"
+  fi
 
   if [[ -n "$bookmark" ]]; then
     display+=" $bookmark"
