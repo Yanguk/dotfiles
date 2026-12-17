@@ -61,12 +61,6 @@ end
 -- 심볼
 nmap("gO", "<Cmd>Pick lsp scope='document_symbol'<CR>", "Symbols")
 
--- LSP (Trouble)
-nmap("gd",  "<Cmd>Trouble lsp_definitions toggle focus=true auto_refresh=false<CR>",     "Definitions")
-nmap("grr", "<Cmd>Trouble lsp_references toggle focus=true auto_refresh=false<CR>",      "References")
-nmap("gri", "<Cmd>Trouble lsp_implementations toggle focus=true auto_refresh=false<CR>", "Implementations")
-nmap("grt", "<Cmd>Trouble lsp_type_definition toggle focus=true auto_refresh=false<CR>", "Type definitions")
-
 -- leap
 map({ "n", "x", "o" }, "s", "<Plug>(leap)", { desc = "Leap" })
 nmap("S", "<Plug>(leap-from-window)", "Leap from window")
@@ -168,9 +162,9 @@ nmap_leader("mD", "<Cmd>delmarks a-zA-Z0-9<CR>", "Delete all marks")
 nmap_leader("tf", "<Cmd>FormatToggle<CR>", "Autoformat")
 nmap_leader("tv", "<Cmd>Venn<CR>",         "Diagram drawing")
 
--- x: Diagnostics (Trouble)
-nmap_leader("xx", "<Cmd>Trouble diagnostics toggle<CR>",              "Diagnostics")
-nmap_leader("xX", "<Cmd>Trouble diagnostics toggle filter.buf=0<CR>", "Diagnostics (buffer)")
+-- x: Diagnostics
+nmap_leader("xx", "<Cmd>Pick diagnostic<CR>",                 "Diagnostics")
+nmap_leader("xX", "<Cmd>Pick diagnostic scope='current'<CR>", "Diagnostics (buffer)")
 
 -- 그 외
 nmap_leader("q", "<Cmd>lua require('quicker').toggle()<CR>", "Toggle quickfix")

@@ -33,7 +33,6 @@ now(function()
     integrations = {
       blink_cmp = { enabled = true },
       leap = true,
-      lsp_trouble = true,
       mini = { enabled = true },
       render_markdown = true,
       treesitter_context = true,
@@ -50,12 +49,6 @@ now(function()
   })
 
   vim.cmd.colorscheme("catppuccin-nvim")
-end)
-
--- LspAttach 로 버퍼에 붙으므로 LSP(50_coding.lua)보다 먼저 로드
-now_if_args(function()
-  add({ "https://github.com/rachartier/tiny-inline-diagnostic.nvim" })
-  require("tiny-inline-diagnostic").setup()
 end)
 
 later(function()
@@ -95,11 +88,6 @@ later(function()
       },
     },
   })
-end)
-
-later(function()
-  add({ "https://github.com/folke/trouble.nvim" })
-  require("trouble").setup({})
 end)
 
 -- 편집 ========================================================================
