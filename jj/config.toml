@@ -45,8 +45,7 @@ merge-tool-edits-conflict-markers = true
 'format_short_commit_id(id)' = 'id.shortest(4)'
 prompt = '''
 separate(" ",
-  format_short_change_id_with_hidden_and_divergent_info(self),
-  format_short_commit_id(commit_id),
+  format_short_change_id_with_change_offset(self),
   if(empty, label("empty", "(empty)"), ""),
   if(description == "", label("description placeholder", "(no description)"), ""),
   if(description.contains("megamerge"), label("mega", "(mega)"), ""),
