@@ -94,13 +94,3 @@ end, "Resize panes")
 Config.new_autocmd("FileType", "*", function()
   vim.cmd("setlocal formatoptions-=o")
 end, "No comment leader on o/O")
-
--- vim.diagnostic.config({ virtual_text = true })
-
--- 메시지·cmdline 을 내장 ui2 로 표시 (tiny-cmdline.nvim 이 cmdline 을 플로팅으로 띄움)
-o.cmdheight = 0
-o.showcmdloc = "statusline" -- 대기 중인 키(d3 등)는 statusline 의 %S 로
-require("vim._core.ui2").enable({
-  -- 메시지는 우측 하단 msg 창에 잠깐 띄웠다가 'messagesopt' timeout 뒤 사라지게
-  msg = { targets = "msg" },
-})

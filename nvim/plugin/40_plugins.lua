@@ -39,9 +39,6 @@ now(function()
       render_markdown = true,
       treesitter_context = true,
     },
-    custom_highlights = {
-      MiniStatuslineRecording = { fg = "#ff9e64" }, -- 30_mini.lua
-    },
     lsp_styles = {
       underlines = {
         errors = { "undercurl" },
@@ -54,14 +51,6 @@ now(function()
   })
 
   vim.cmd.colorscheme("catppuccin-nvim")
-end)
-
--- UIEnter 에 스스로 초기화하므로 시작할 때 로드 (ui2·cmdheight 는 10_options.lua)
-now(function()
-  add({ "https://github.com/rachartier/tiny-cmdline.nvim" })
-  require("tiny-cmdline").setup({
-    on_reposition = require("tiny-cmdline").adapters.blink, -- blink.cmp 메뉴를 플로팅 cmdline 에 맞춤
-  })
 end)
 
 -- LspAttach 로 버퍼에 붙으므로 LSP(50_coding.lua)보다 먼저 로드

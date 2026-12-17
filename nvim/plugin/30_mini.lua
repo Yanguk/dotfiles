@@ -10,13 +10,6 @@ now(function()
 end)
 
 now(function()
-  -- cmdheight=0 이라 매크로 녹화 표시가 보이지 않으므로 statusline 에 띄운다
-  local function recording()
-    local reg = vim.fn.reg_recording()
-
-    return reg ~= "" and "recording @" .. reg or ""
-  end
-
   local statusline = require("mini.statusline")
 
   statusline.setup({
@@ -37,8 +30,6 @@ now(function()
           "%<",
           { hl = "MiniStatuslineFilename", strings = { statusline.section_filename({ trunc_width = 140 }) } },
           "%=",
-          { hl = "MiniStatuslineRecording", strings = { recording() } },
-          { hl = "MiniStatuslineFileinfo", strings = { "%S" } }, -- showcmd
           { hl = "MiniStatuslineFileinfo", strings = { statusline.section_fileinfo({ trunc_width = 120 }) } },
           {
             hl = mode_hl,
