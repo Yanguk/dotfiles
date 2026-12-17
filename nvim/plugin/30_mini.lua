@@ -104,7 +104,81 @@ end)
 
 -- 파일 탐색기. 목록을 고친 뒤 = 로 적용하고, g? 로 키와 북마크를 본다
 now_if_args(function()
-  require("mini.files").setup({ windows = { preview = true } })
+  -- dotfile 은 기본으로 숨긴다. 상태를 filter 가 직접 읽어서 탐색기를 다시 열어도 유지된다
+  local show_dotfiles = false
+
+  local function filter(entry)
+    return show_dotfiles or not vim.startswith(entry.name, ".")
+  end
+
+  require("mini.files").setup({
+    content = { filter = filter },
+    options = { permanent_delete = false }, -- 삭제 항목은 아래에서 macOS 휴지통으로 넘긴다
+    windows = { preview = true, width_preview = 60 },
+  })
+
+  -- 커서 아래 파일을 새 분할 창에서 열고 탐색기를 닫는다
+  local function open_split(cmd)
+    local entry = MiniFiles.get_fs_entry()
+
+    if not entry or entry.fs_type ~= "file" then
+      return
+    end
+
+    local target = vim.api.nvim_win_call(MiniFiles.get_explorer_state().target_window, function()
+      vim.cmd(cmd)
+      return vim.api.nvim_get_current_win()
+    end)
+
+    MiniFiles.set_target_window(target)
+    MiniFiles.go_in({ close_on_file = true })
+  end
+
+  local function with_path(callback)
+    return function()
+      local entry = MiniFiles.get_fs_entry()
+
+      if entry then
+        callback(entry.path)
+      end
+    end
+  end
+
+  local copy_path = with_path(function(path)
+    vim.fn.setreg("+", path)
+  end)
+
+  Config.new_autocmd("User", "MiniFilesBufferCreate", function(ev)
+    local function map(lhs, rhs, desc)
+      vim.keymap.set("n", lhs, rhs, { buffer = ev.data.buf_id, desc = desc })
+    end
+
+    map("g.", function()
+      show_dotfiles = not show_dotfiles
+      MiniFiles.refresh({ content = { filter = filter } })
+    end, "Toggle dotfiles")
+
+    -- stylua: ignore start
+    map("<C-s>", function() open_split("belowright split") end,  "Open in horizontal split")
+    map("<C-v>", function() open_split("belowright vsplit") end, "Open in vertical split")
+    -- stylua: ignore end
+
+    map("gy", copy_path, "Copy path")
+    map("gX", with_path(vim.ui.open), "Open with system app")
+  end, "Add mini.files keymaps")
+
+  -- mini.files 휴지통은 자동으로 비워지지 않고 같은 이름을 덮어쓰므로 macOS 휴지통으로 넘긴다
+  Config.new_autocmd("User", "MiniFilesActionDelete", function(ev)
+    local path = ev.data.to
+    local ok, result = pcall(function()
+      return vim.system({ "/usr/bin/trash", path }, { text = true }):wait()
+    end)
+
+    if not ok or result.code ~= 0 then
+      local err = ok and result.stderr or result
+      vim.notify(("휴지통으로 옮기지 못함: %s\n%s"):format(path, err), vim.log.levels.WARN)
+    end
+  end, "Move deleted entry to system trash")
 
   -- 탐색기에서 'c 처럼 눌러 이동
   Config.new_autocmd("User", "MiniFilesExplorerOpen", function()
