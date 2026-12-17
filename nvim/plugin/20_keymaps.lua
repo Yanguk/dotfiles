@@ -88,7 +88,6 @@ Config.leader_groups = {
   { mode = "n"         , keys = "<Leader>e", desc = "+Explore" },
   { mode = { "n", "x" }, keys = "<Leader>f", desc = "+Find / Format" },
   { mode = "n"         , keys = "<Leader>g", desc = "+Git" },
-  { mode = "n"         , keys = "<Leader>j", desc = "+JJ" },
   { mode = "n"         , keys = "<Leader>m", desc = "+Marks" },
   { mode = "n"         , keys = "<Leader>t", desc = "+Toggle" },
   { mode = "n"         , keys = "<Leader>x", desc = "+Diagnostics" },
@@ -147,12 +146,6 @@ nmap_leader("gb", function()
     end)
   )
 end, "Annotate line")
-
--- j: JJ
-nmap_leader("jc", "<Cmd>JJUICurrentFile<CR>",       "JJUI (current file)")
-nmap_leader("jf", "<Cmd>JJUIFilterCurrentFile<CR>", "Log (current file)")
-nmap_leader("jj", "<Cmd>JJUI<CR>",                  "JJUI")
-nmap_leader("jl", "<Cmd>JJUIFilter<CR>",            "Log")
 
 -- m: Marks
 nmap_leader("md", "<Cmd>delmarks!<CR>",         "Delete marks")

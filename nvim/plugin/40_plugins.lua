@@ -124,13 +124,6 @@ vim.api.nvim_create_user_command("Venn", function()
   require("diagram").toggle()
 end, { desc = "Toggle diagram drawing" })
 
--- Git·JJ ======================================================================
-
-later(function()
-  add({ "https://github.com/HotThoughts/jjui.nvim" })
-  require("jjui").setup()
-end)
-
 -- jj 의 diff-editor, merge-editor 가 `nvim -c "명령"` 으로 부르므로 later 로는 늦다 (~/.config/jj/config.toml)
 register({ "https://github.com/julienvincent/hunk.nvim" })
 on_event("CmdUndefined~HunkDiff*", function()
