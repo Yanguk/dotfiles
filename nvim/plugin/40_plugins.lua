@@ -11,7 +11,8 @@ local on_event = Config.on_event
 
 -- 라이브러리 ==================================================================
 
-add({
+-- 쓰는 플러그인을 로드할 때 함께 packadd 한다
+register({
   "https://github.com/nvim-lua/plenary.nvim", -- leetcode
   "https://github.com/MunifTanjim/nui.nvim", -- hunk, leetcode
 })
@@ -127,6 +128,7 @@ end, { desc = "Toggle diagram drawing" })
 -- jj 의 diff-editor, merge-editor 가 `nvim -c "명령"` 으로 부르므로 later 로는 늦다 (~/.config/jj/config.toml)
 register({ "https://github.com/julienvincent/hunk.nvim" })
 on_event("CmdUndefined~HunkDiff*", function()
+  vim.cmd.packadd("nui.nvim")
   vim.cmd.packadd("hunk.nvim")
   require("hunk").setup()
 end)
@@ -149,6 +151,8 @@ end)
 local leet_arg = "leetcode.nvim"
 
 local load_leetcode = function()
+  vim.cmd.packadd("plenary.nvim")
+  vim.cmd.packadd("nui.nvim")
   vim.cmd.packadd("leetcode.nvim")
   require("leetcode").setup({
     arg = leet_arg,
