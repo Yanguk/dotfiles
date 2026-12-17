@@ -7,13 +7,12 @@ zed/*
 !zed/settings.json
 !zed/tasks.json
 
-# nvim
+# hammerspoon
 hammerspoon/Spoons/EmmyLua.spoon/annotations
 
 # zsh
 zsh/.zsh_plugins.zsh
 zsh/.zcompdump
-# zsh/.zprofile
 .copilot/
 .android
 

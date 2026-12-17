@@ -31,18 +31,14 @@
     docker-buildx
     docker-credential-helpers
 
-    imagemagick # for nvim_snack.image
-    pngpaste # for nvim_img-clip, nvim_obsidian
     lazygit
     bottom
     yazi
     antidote
     nixfmt
     nil # nix LSP (nvim)
-    # ktfmt # kotlin 포매터 (nvim conform)
     delta
     bat
-    # direnv
     nix-direnv
     fzf
     awscli2
@@ -56,12 +52,6 @@
     jujutsu
     jjui
     pandoc
-    # stu # aws s3 tui
-
-    # rustup
-    # git
-
-    # terraform
 
     ffmpeg
   ];
@@ -80,7 +70,6 @@
         name = "fieldwork-ai/tap";
         trusted = true;
       }
-      # "hashicorp/tap" # office
     ];
     brews = [
       "direnv"
@@ -108,7 +97,6 @@
 
       "figma"
       "google-chrome"
-      # "duckduckgo"
       "slack"
 
       "obsidian"
@@ -128,10 +116,6 @@
     onActivation.autoUpdate = true;
     onActivation.upgrade = true;
   };
-  # masApps = {
-  #   "kakaotalk" = 869223134;
-  #   "adguard-for-safari" = 1440147259;
-  # };
 
   programs.zsh = {
     enable = true;
@@ -214,16 +198,6 @@
           };
         };
       };
-
-      # dock = {
-      #   autohide = true;
-      #   show-recents = false;
-      #   autohide-delay = 0.03;
-      #   autohide-time-modifier = 0.03;
-      #   # launchanim = true;
-      #   orientation = "bottom";
-      #   # tilesize = 48;
-      # };
     };
   };
 }

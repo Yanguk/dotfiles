@@ -3,5 +3,5 @@
 [opener]
 edit = [
   { run = 'nvim %s', block = true, for = "macos" },
-  { run = 'code %s', block = true, for = "macos" },
+  { run = 'open -a "Google Chrome" %s', block = true, for = "macos", desc = "chrome" },
 ]
