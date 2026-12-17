@@ -136,6 +136,23 @@ xmap_leader("fm", ":Format<CR>",                                                
 nmap_leader("gs", "<Cmd>Pick git_hunks<CR>",                 "Hunks")
 nmap_leader("gl", "<Cmd>Pick git_commits path='%'<CR>",      "Git log (current file)")
 nmap_leader("go", "<Cmd>lua MiniDiff.toggle_overlay()<CR>", "Toggle overlay")
+-- 현재 줄을 만든 change (jj file annotate). 저장 안 한 변경은 반영되지 않는다
+nmap_leader("gb", function()
+  local line = vim.fn.line(".")
+  local template = [[commit.change_id().shortest(8) ++ " " ++ commit.author().name() ++ " · "]]
+    .. [[ ++ commit.author().timestamp().ago() ++ " · " ++ commit.description().first_line() ++ "\n"]]
+
+  vim.system(
+    { "jj", "file", "annotate", "-T", template, vim.fn.expand("%:t") },
+    { cwd = vim.fn.expand("%:p:h"), text = true },
+    vim.schedule_wrap(function(res)
+      if res.code ~= 0 then
+        return vim.notify(vim.trim(res.stderr), vim.log.levels.WARN)
+      end
+      vim.notify(vim.split(res.stdout, "\n")[line] or "", vim.log.levels.INFO)
+    end)
+  )
+end, "Annotate line")
 
 -- j: JJ
 nmap_leader("jc", "<Cmd>JJUICurrentFile<CR>",       "JJUI (current file)")
