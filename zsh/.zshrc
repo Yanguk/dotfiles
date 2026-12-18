@@ -104,6 +104,13 @@ function resterm() {
     RESTERM_THEMES_DIR="$XDG_CONFIG_HOME/resterm/themes/$mode" command resterm "$@"
 }
 
+# leaf Catppuccin 테마를 macOS 외관 설정에 맞춰 선택
+function leaf() {
+    local flavor=latte
+    _is_dark_mode && flavor=mocha
+    LEAF_THEME="$XDG_CONFIG_HOME/leaf/themes/catppuccin-$flavor.toml" command leaf "$@"
+}
+
 function yz() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
     yazi "$@" --cwd-file="$tmp"

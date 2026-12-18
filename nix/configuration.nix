@@ -89,6 +89,7 @@
 
       "resterm" # http
 
+      "leaf-markdown-viewer"
       "tuicr"
     ];
     casks = [
