@@ -6,16 +6,7 @@
 -- now, later, on_event 등의 의미는 init.lua 참고
 
 local add, register = vim.pack.add, Config.register
-local now, later, now_if_args = Config.now, Config.later, Config.now_if_args
-local on_event = Config.on_event
-
--- 라이브러리 ==================================================================
-
--- 쓰는 플러그인을 로드할 때 함께 packadd 한다
-register({
-  "https://github.com/nvim-lua/plenary.nvim", -- leetcode
-  "https://github.com/MunifTanjim/nui.nvim", -- hunk, leetcode
-})
+local now, later = Config.now, Config.later
 
 -- UI ==========================================================================
 
@@ -35,7 +26,6 @@ now(function()
       blink_cmp = { enabled = true },
       leap = true,
       mini = { enabled = true },
-      render_markdown = true,
       treesitter_context = true,
     },
     lsp_styles = {
@@ -125,19 +115,6 @@ vim.api.nvim_create_user_command("Venn", function()
   require("diagram").toggle()
 end, { desc = "Toggle diagram drawing" })
 
--- jj 의 diff-editor, merge-editor 가 `nvim -c "명령"` 으로 부르므로 later 로는 늦다 (~/.config/jj/config.toml)
-register({ "https://github.com/julienvincent/hunk.nvim" })
-on_event("CmdUndefined~HunkDiff*", function()
-  vim.cmd.packadd("nui.nvim")
-  vim.cmd.packadd("hunk.nvim")
-  require("hunk").setup()
-end)
-
-register({ "https://github.com/rafikdraoui/jj-diffconflicts" })
-on_event("CmdUndefined~JJDiffConflicts", function()
-  vim.cmd.packadd("jj-diffconflicts")
-end)
-
 -- 도구 ========================================================================
 
 later(function()
@@ -146,69 +123,3 @@ later(function()
     browser = "open -a 'Google Chrome'",
   })
 end)
-
--- `nvim leetcode.nvim` 으로 실행하면 leetcode 모드로 시작
-local leet_arg = "leetcode.nvim"
-
-local load_leetcode = function()
-  vim.cmd.packadd("plenary.nvim")
-  vim.cmd.packadd("nui.nvim")
-  vim.cmd.packadd("leetcode.nvim")
-  require("leetcode").setup({
-    arg = leet_arg,
-    -- image_support = true, 활성화시 문제 wrap이 비활성화됨.
-    lang = "typescript",
-    -- lang = "javascript",
-    -- lang = "python3",
-    -- lang = "rust",
-    injector = {
-      ---@type table<lc.lang, lc.inject>
-      ["rust"] = {
-        before = { "#![allow(dead_code)]", "fn main(){}", "struct Solution;" },
-      },
-    },
-    hooks = {
-      ---@type fun(question: lc.ui.Question)[]
-      ["question_enter"] = {
-        function(question)
-          if question.lang ~= "rust" then
-            return
-          end
-
-          local problem_dir = vim.fn.stdpath("data") .. "/leetcode/Cargo.toml"
-          local content = [[
-              [package]
-              name = "leetcode"
-              edition = "2024"
-
-              [lib]
-              name = "%s"
-              path = "%s"
-            ]]
-
-          local file = io.open(problem_dir, "w")
-
-          if file then
-            local formatted = (content:gsub(" +", "")):format(question.q.frontend_id, question:path())
-            file:write(formatted)
-            file:close()
-          else
-            print("Failed to open file: " .. problem_dir)
-          end
-        end,
-      },
-    },
-  })
-
-  -- 문제 본문용 파서 (이미 있으면 아무것도 안 함)
-  later(function()
-    require("nvim-treesitter").install({ "html" })
-  end)
-end
-
-register({ "https://github.com/kawre/leetcode.nvim" })
-if vim.fn.argv(0, -1) == leet_arg then
-  now(load_leetcode)
-else
-  on_event("CmdUndefined~Leet", load_leetcode)
-end

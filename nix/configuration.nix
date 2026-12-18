@@ -88,6 +88,8 @@
       "jrnl"
 
       "resterm" # http
+
+      "tuicr"
     ];
     casks = [
       "tinycast"
