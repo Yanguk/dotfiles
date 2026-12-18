@@ -240,9 +240,6 @@ later(function()
       { mode = "n", keys = "<C-w>" },
     },
   })
-
-  -- clue 가 매크로용으로 덮어쓰는 Q 를 내장 멀티커서로 되돌린다
-  vim.keymap.del("n", "Q")
 end)
 
 -- TODO, FIXME 등 강조

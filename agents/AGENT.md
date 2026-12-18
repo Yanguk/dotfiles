@@ -2,7 +2,9 @@
 
 ## TypeScript
 
-- MUST read and follow the `ts-convention` and `ts-fp` skills before creating, modifying, or reviewing any `.ts`/`.tsx` files.
+- This section applies only when creating, modifying, or reviewing `.ts` or `.tsx` files.
+- Before that work, read and follow the `ts-convention` and `ts-fp` skills.
+- Do not read these skills for tasks that do not touch TypeScript files.
 
 ## Version Control
 
