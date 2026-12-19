@@ -117,11 +117,15 @@ nmap_leader("ef", "<Cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>",  
 
 -- f: Find / Format
 nmap_leader("fb", "<Cmd>Pick buffers<CR>",                                                           "Buffers")
-nmap_leader("ff", "<Cmd>lua require('fff').find_files()<CR>",                                        "Files")
-nmap_leader("fg", "<Cmd>lua require('fff').live_grep()<CR>",                                         "Grep")
-nmap_leader("fz", "<Cmd>lua require('fff').live_grep({ grep = { modes = { 'fuzzy', 'plain' } } })<CR>", "Fuzzy grep")
-nmap_leader("fw", "<Cmd>lua require('fff').live_grep_under_cursor()<CR>",                            "Grep current word")
-xmap_leader("fw", "<Cmd>lua require('fff').live_grep_under_cursor()<CR>",                            "Grep selection")
+nmap_leader("ff", "<Cmd>Pick files<CR>",                                                             "Files")
+nmap_leader("fg", "<Cmd>Pick grep_live<CR>",                                                         "Live grep")
+nmap_leader("fw", function()
+  MiniPick.builtin.grep({ pattern = vim.fn.expand("<cword>") })
+end, "Grep current word")
+xmap_leader("fw", function()
+  local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = vim.fn.mode() })
+  MiniPick.builtin.grep({ pattern = table.concat(lines, "\\n") })
+end, "Grep selection")
 nmap_leader("fm", "<Cmd>Format<CR>",                                                                 "Format buffer")
 xmap_leader("fm", ":Format<CR>",                                                                     "Format selection")
 

@@ -6,7 +6,6 @@ local now, later, now_if_args = Config.now, Config.later, Config.now_if_args
 
 now(function()
   require("mini.icons").setup()
-  MiniIcons.mock_nvim_web_devicons() -- nvim-web-devicons 만 지원하는 플러그인용 (leetcode 등)
 end)
 
 now(function()
@@ -81,15 +80,11 @@ now(function()
     items = {
       starter.sections.recent_files(9, true),
       item("e. Open Folder", "lua MiniFiles.open()"),
-      item("f. Find File", function()
-        require("fff").find_files()
-      end),
-      item("g. Find Text", function()
-        require("fff").live_grep()
-      end),
+      item("f. Find File", "Pick files"),
+      item("g. Find Text", "Pick grep_live"),
       item("n. New File", "enew | startinsert"),
       item("c. Config", function()
-        require("fff").find_files_in_dir(vim.fn.stdpath("config"))
+        MiniPick.builtin.files({ source = { cwd = vim.fn.stdpath("config") } })
       end),
       item("u. Pack Update", "packupdate"),
       item("x. Pack Clean", pack_clean),

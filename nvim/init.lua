@@ -59,10 +59,6 @@ Config.on_packchanged = function(name, kinds, callback, desc)
   end, desc)
 end
 
-Config.on_packchanged("fff.nvim", { "install", "update" }, function()
-  require("fff.download").download_or_build_binary()
-end, "바이너리 다운로드")
-
 Config.on_packchanged("nvim-treesitter", { "update" }, function()
   vim.cmd("TSUpdate")
 end, "파서 업데이트")

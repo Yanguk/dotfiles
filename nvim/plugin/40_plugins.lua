@@ -23,7 +23,9 @@ now(function()
     -- auto_integrations 는 시작마다 설치된 플러그인을 훑으므로 직접 지정
     auto_integrations = false,
     integrations = {
-      blink_cmp = { enabled = true },
+      blink_cmp = {
+        style = "bordered",
+      },
       leap = true,
       mini = { enabled = true },
       treesitter_context = true,
@@ -45,17 +47,6 @@ end)
 later(function()
   add({ { src = "https://github.com/eero-lehtinen/oklch-color-picker.nvim", version = vim.version.range("*") } })
   require("oklch-color-picker").setup({ highlight = { enabled = false } })
-end)
-
--- 파일·검색 ===================================================================
-
-now(function()
-  add({ "https://github.com/dmtrKovalenko/fff.nvim" })
-  require("fff").setup({
-    layout = {
-      prompt_position = "top",
-    },
-  })
 end)
 
 -- quickfix 를 편집 가능하게. 여러 파일 바꾸기는 :silent grep! 검색어 → <Leader>q → :%s/a/b/ → :w

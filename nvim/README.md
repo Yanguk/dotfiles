@@ -24,7 +24,7 @@ end)
 
 ```vim
 :packupdate              " 전체 업데이트 확인 (새 탭에 변경 내역 표시)
-:packupdate fff.nvim     " 특정 플러그인만
+:packupdate mini.nvim    " 특정 플러그인만
 :packupdate!             " 확인 없이 바로 적용
 ```
 
