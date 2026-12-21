@@ -91,7 +91,6 @@ alias bss="bun run \$(cat package.json | jq -r '.scripts | keys[]' | fzf)"
 alias pandoc='pandoc --defaults ~/.config/pandoc/defaults.yaml' # md -> pdf 전환시 사용
 alias switchTheme='osascript -e '\''tell application "System Events" to tell appearance preferences to set dark mode to not dark mode'\'''
 alias jrnl=" jrnl"
-alias open="open -a \"Google Chrome\""
 
 # resterm: OS 다크모드에 따라 themes/{light,dark}/theme.toml 사용 (Daybreak/Aurora, 둘 다 name="Auto")
 function _is_dark_mode() {
