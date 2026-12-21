@@ -63,6 +63,14 @@ Config.on_packchanged("nvim-treesitter", { "update" }, function()
   vim.cmd("TSUpdate")
 end, "파서 업데이트")
 
+-- blink.cmp main 브랜치(v2)는 릴리스 태그가 없어 Rust 퍼지 매처를 직접 빌드 (cargo 필요)
+Config.on_packchanged("blink.cmp", { "install", "update" }, function()
+  -- register 로만 등록돼 있으면 active 여도 rtp 에 없으므로 소싱 없이 경로만 추가
+  vim.cmd.packadd({ "blink.lib", bang = true })
+  vim.cmd.packadd({ "blink.cmp", bang = true })
+  require("blink.cmp").build():pwait()
+end, "퍼지 매처 빌드")
+
 -- 로드 시점 ===================================================================
 
 -- 30_mini.lua 의 모듈도 모두 이 저장소에 있다

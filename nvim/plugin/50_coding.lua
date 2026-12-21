@@ -81,14 +81,18 @@ end)
 
 add({ "https://github.com/rafamadriz/friendly-snippets" }) -- blink.cmp 스니펫
 
--- 릴리스 태그를 따라가면 미리 빌드된 바이너리를 자동으로 내려받음
-register({ { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("*") } })
+-- v2 를 쓰려고 main 브랜치를 따라감 (네이티브 빌드는 init.lua 의 PackChanged 훅)
+register({
+  "https://github.com/saghen/blink.lib",
+  { src = "https://github.com/saghen/blink.cmp", version = "main" },
+})
 
 local load_blink = function()
   if package.loaded["blink.cmp"] then
     return
   end
 
+  vim.cmd.packadd("blink.lib")
   vim.cmd.packadd("blink.cmp")
 
   ---@module 'blink.cmp'
