@@ -5,11 +5,11 @@ export type Option<T> = Some<T> | None;
 export const some = <T>(value: T): Option<T> => ({ some: true, value });
 export const none: Option<never> = { some: false };
 
-/** null/undefined면 None, 아니면 Some */
+/** None for null/undefined, otherwise Some. */
 export const fromNullable = <T>(value: T | null | undefined): Option<T> =>
   value === null || value === undefined ? none : some(value);
 
-// 아래는 모두 data-last 커리 함수라서 pipe/flow 안에서 쓴다.
+// Everything below is data-last and curried, for use inside pipe/flow.
 
 export const map =
   <A, B>(f: (a: A) => B) =>
@@ -36,7 +36,7 @@ export const match =
   (o: Option<A>): B =>
     o.some ? m.some(o.value) : m.none();
 
-/** None이면 버그인 곳에서만 쓴다. */
+/** Use only where None means a bug. */
 export const expect =
   (msg: string) =>
   <A>(o: Option<A>): A => {

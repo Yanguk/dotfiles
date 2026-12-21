@@ -1,5 +1,5 @@
 /**
- * 값을 왼쪽에서 오른쪽으로 함수들에 차례로 통과시킨다.
+ * Passes a value through the functions left to right.
  * pipe(x, f, g) === g(f(x))
  */
 export function pipe<A>(a: A): A;
@@ -45,7 +45,7 @@ export function pipe(a: unknown, ...fns: Array<(x: unknown) => unknown>): unknow
 }
 
 /**
- * 함수들을 왼쪽에서 오른쪽으로 합성한 새 함수를 만든다.
+ * Composes the functions left to right into a new function.
  * flow(f, g)(x) === g(f(x))
  */
 export function flow<A extends ReadonlyArray<unknown>, B>(ab: (...a: A) => B): (...a: A) => B;
@@ -79,8 +79,8 @@ export function flow(
 }
 
 /**
- * pipe의 비동기 버전. 각 단계가 Promise를 반환하면 await한 값을 다음 단계에 넘긴다.
- * 동기 함수와 비동기 함수를 섞어 쓸 수 있고, 결과는 항상 Promise다.
+ * Async pipe: awaits each step's Promise before passing the value on.
+ * Sync and async steps can be mixed; the result is always a Promise.
  */
 export function pipeAsync<A, B>(
   a: A,
@@ -147,7 +147,7 @@ export function pipeAsync(a: unknown, ...fns: Array<(x: unknown) => unknown>): P
 }
 
 /**
- * flow의 비동기 버전. 각 단계가 Promise를 반환하면 await한 값을 다음 단계에 넘긴다.
+ * Async flow: awaits each step's Promise before passing the value on.
  */
 export function flowAsync<A extends ReadonlyArray<unknown>, B>(
   ab: (...a: A) => B,

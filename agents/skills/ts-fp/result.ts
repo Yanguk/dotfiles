@@ -7,7 +7,7 @@ export type Result<T, E> = Ok<T> | Err<E>;
 export const ok = <T>(value: T): Result<T, never> => ({ ok: true, value });
 export const err = <E>(error: E): Result<never, E> => ({ ok: false, error });
 
-/** throw할 수 있는 동기 함수를 실행해 Result로 받는다. */
+/** Runs a sync function that may throw and returns a Result. */
 export const tryCatch = <T, E>(f: () => T, onError: (cause: unknown) => E): Result<T, E> => {
   try {
     return ok(f());
@@ -16,7 +16,7 @@ export const tryCatch = <T, E>(f: () => T, onError: (cause: unknown) => E): Resu
   }
 };
 
-/** reject될 수 있는 비동기 함수를 실행해 Promise<Result>로 받는다. */
+/** Runs an async function that may reject and returns a Promise<Result>. */
 export const tryCatchAsync = async <T, E>(
   f: () => Promise<T>,
   onError: (cause: unknown) => E,
@@ -28,7 +28,7 @@ export const tryCatchAsync = async <T, E>(
   }
 };
 
-// 아래는 모두 data-last 커리 함수라서 pipe/flow 안에서 쓴다.
+// Everything below is data-last and curried, for use inside pipe/flow.
 
 export const map =
   <T, U>(f: (t: T) => U) =>
@@ -45,7 +45,7 @@ export const andThen =
   <E>(r: Result<T, E>): Result<U, E | F> =>
     r.ok ? f(r.value) : r;
 
-/** andThen의 비동기 버전. pipeAsync/flowAsync 안에서 쓴다. */
+/** Async andThen, for use inside pipeAsync/flowAsync. */
 export const andThenAsync =
   <T, U, F>(f: (t: T) => Promise<Result<U, F>>) =>
   async <E>(r: Result<T, E>): Promise<Result<U, E | F>> =>
@@ -61,7 +61,7 @@ export const match =
   (r: Result<T, E>): A =>
     r.ok ? m.ok(r.value) : m.err(r.error);
 
-/** Option을 Result로. None이면 onNone()을 에러로 쓴다. */
+/** Option to Result; None becomes onNone() as the error. */
 export const fromOption =
   <E>(onNone: () => E) =>
   <T>(o: Option<T>): Result<T, E> =>

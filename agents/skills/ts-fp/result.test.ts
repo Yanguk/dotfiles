@@ -7,37 +7,37 @@ import * as R from './result.ts';
 const parseAge = (raw: string): R.Result<number, string> => {
   const age = Number(raw);
   if (raw.trim() === '' || !Number.isInteger(age)) {
-    return R.err(`정수가 아님: ${raw}`);
+    return R.err(`not an integer: ${raw}`);
   }
   return R.ok(age);
 };
 
 const checkAdult = (age: number): R.Result<number, string> =>
-  age >= 19 ? R.ok(age) : R.err(`미성년자: ${age}`);
+  age >= 19 ? R.ok(age) : R.err(`minor: ${age}`);
 
-test('andThen/map/match를 pipe로 조합한다', () => {
+test('composes andThen/map/match with pipe', () => {
   const message = (raw: string) =>
     pipe(
       parseAge(raw),
       R.andThen(checkAdult),
-      R.map(age => `${age}세`),
+      R.map(age => `${age} years`),
       R.match({
         ok: text => text,
-        err: error => `에러: ${error}`,
+        err: error => `error: ${error}`,
       }),
     );
-  assert.equal(message('20'), '20세');
-  assert.equal(message('10'), '에러: 미성년자: 10');
-  assert.equal(message(''), '에러: 정수가 아님: ');
+  assert.equal(message('20'), '20 years');
+  assert.equal(message('10'), 'error: minor: 10');
+  assert.equal(message(''), 'error: not an integer: ');
 });
 
-test('flow로 재사용할 파이프라인을 만든다', () => {
+test('flow builds a reusable pipeline', () => {
   const validateAge = flow(parseAge, R.andThen(checkAdult), R.unwrapOr(0));
   assert.equal(validateAge('30'), 30);
   assert.equal(validateAge('abc'), 0);
 });
 
-test('mapErr: 에러 타입을 바꾼다', () => {
+test('mapErr: changes the error type', () => {
   const r = pipe(
     parseAge('x'),
     R.mapErr(msg => ({ code: 400, msg })),
@@ -48,12 +48,12 @@ test('mapErr: 에러 타입을 바꾼다', () => {
   }
 });
 
-test('fromOption: None이면 주어진 에러로 바꾼다', () => {
+test('fromOption: None becomes the given error', () => {
   assert.deepEqual(pipe(O.some('kim'), R.fromOption(() => 'not-found')), R.ok('kim'));
   assert.deepEqual(pipe(O.none, R.fromOption(() => 'not-found')), R.err('not-found'));
 });
 
-test('tryCatch: throw를 Result로 바꾼다', () => {
+test('tryCatch: turns a throw into a Result', () => {
   const parseJson = (raw: string) =>
     R.tryCatch(
       (): unknown => JSON.parse(raw),
@@ -75,13 +75,13 @@ const fetchUser = (id: number): Promise<R.Result<User, string>> =>
       }
       return user;
     },
-    () => `유저 없음: ${id}`,
+    () => `user not found: ${id}`,
   );
 
 const saveName = async (user: User): Promise<R.Result<User, string>> =>
-  user.name === '' ? R.err('이름 없음') : R.ok(user);
+  user.name === '' ? R.err('missing name') : R.ok(user);
 
-test('pipeAsync: 동기/비동기 단계를 섞어 조합한다', async () => {
+test('pipeAsync: mixes sync and async steps', async () => {
   const greet = (id: number) =>
     pipeAsync(
       id,
@@ -94,8 +94,8 @@ test('pipeAsync: 동기/비동기 단계를 섞어 조합한다', async () => {
   assert.equal(await greet(2), 'guest');
 });
 
-test('flowAsync: 비동기 파이프라인 함수를 만든다', async () => {
+test('flowAsync: builds an async pipeline function', async () => {
   const nameOf = flowAsync(fetchUser, R.map(user => user.name));
   assert.deepEqual(await nameOf(1), R.ok('kim'));
-  assert.deepEqual(await nameOf(2), R.err('유저 없음: 2'));
+  assert.deepEqual(await nameOf(2), R.err('user not found: 2'));
 });

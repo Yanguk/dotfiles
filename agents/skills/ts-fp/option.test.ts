@@ -18,36 +18,36 @@ const emailOf = (id: number) =>
     O.getOrElse(() => 'no-email'),
   );
 
-test('map/flatMap/getOrElse를 pipe로 조합한다', () => {
+test('composes map/flatMap/getOrElse with pipe', () => {
   assert.equal(emailOf(1), 'kim@example.com');
   assert.equal(emailOf(2), 'no-email');
   assert.equal(emailOf(3), 'no-email');
 });
 
-test('filter: 조건을 만족하지 않으면 None', () => {
+test('filter: None when the predicate fails', () => {
   assert.deepEqual(pipe(O.some(5), O.filter(n => n > 3)), O.some(5));
   assert.equal(pipe(O.some(1), O.filter(n => n > 3)).some, false);
 });
 
-test('match: 두 경우를 하나의 값으로 접는다', () => {
+test('match: folds both cases into one value', () => {
   const label = (id: number) =>
     pipe(
       findUser(id),
       O.match({
         some: u => u.name,
-        none: () => '게스트',
+        none: () => 'guest',
       }),
     );
   assert.equal(label(1), 'kim');
-  assert.equal(label(3), '게스트');
+  assert.equal(label(3), 'guest');
 });
 
-test('expect: None이면 메시지로 throw한다', () => {
-  assert.equal(pipe(findUser(1), O.expect('유저 없음')).name, 'kim');
-  assert.throws(() => pipe(findUser(3), O.expect('유저 없음')), /유저 없음/);
+test('expect: throws with the message on None', () => {
+  assert.equal(pipe(findUser(1), O.expect('user not found')).name, 'kim');
+  assert.throws(() => pipe(findUser(3), O.expect('user not found')), /user not found/);
 });
 
-test('some 플래그로 타입이 좁혀진다', () => {
+test('narrows on the some flag', () => {
   const user = findUser(1);
   if (user.some) {
     assert.equal(user.value.name, 'kim');
