@@ -16,9 +16,9 @@
   };
 
   nixpkgs = {
-    config = {
-      allowUnfree = true;
-    };
+    # config = {
+    #   allowUnfree = true;
+    # };
     hostPlatform = "aarch64-darwin";
   };
 
@@ -79,16 +79,19 @@
       "neurosnap/tap/zmx"
       "pi-coding-agent"
       "poppler" # pdf read, edit
-      "fieldwork-ai/tap/lighter" # docker
-      "docker-compose"
-      "docker-buildx"
-      "docker-credential-helper"
       "jrnl"
 
       "resterm" # http
 
       "leaf-markdown-viewer"
       "tuicr"
+      "rainfrog"
+
+      # docker
+      "fieldwork-ai/tap/lighter"
+      "docker-compose"
+      "docker-buildx"
+      "docker-credential-helper"
     ];
     casks = [
       "tinycast"

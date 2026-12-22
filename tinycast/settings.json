@@ -15,6 +15,17 @@
     "iconStyle": "system",
     "interfaceSize": "large",
     "compactMode": false,
+    "widgets": {
+      "cards": [],
+      "hidden": false,
+      "hideTitles": false,
+      "zones": [
+        "Europe/London",
+        "Asia/Tokyo",
+        "America/New_York"
+      ]
+    },
+    "widgetFlight": null,
     "compactBarCommands": [
       "command:clipboard-history",
       "command:search-emoji",
@@ -56,11 +67,11 @@
     "panes": {}
   },
   "systemActions": {
-    "enabled": true,
+    "enabled": false,
     "actions": {}
   },
   "commands": {
-    "builtInEnabled": true,
+    "builtInEnabled": false,
     "builtIn": {},
     "enabled": false,
     "showInLauncher": true
@@ -207,6 +218,7 @@
     "commands": {}
   },
   "emoji": {
+    "enabled": false,
     "skinTone": "none",
     "gridColumns": 8,
     "commands": {}
