@@ -105,12 +105,3 @@ register({ "https://github.com/jbyuki/venn.nvim" })
 vim.api.nvim_create_user_command("Venn", function()
   require("diagram").toggle()
 end, { desc = "Toggle diagram drawing" })
-
--- 도구 ========================================================================
-
-later(function()
-  add({ "https://github.com/brianhuster/live-preview.nvim" })
-  require("livepreview.config").set({
-    browser = "open -a 'Google Chrome'",
-  })
-end)

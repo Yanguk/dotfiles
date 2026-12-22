@@ -271,6 +271,26 @@ on_event("FileType~markdown", function()
   vim.cmd.packadd("render-markdown.nvim")
 end)
 
+-- 브라우저 프리뷰 (:MdKite start|stop|toggle|refresh)
+register({
+  "https://github.com/selimacerbas/kitehost.nvim",
+  "https://github.com/selimacerbas/mdkite.nvim",
+})
+on_event("FileType~markdown", function()
+  vim.cmd.packadd("kitehost.nvim")
+  vim.cmd.packadd("mdkite.nvim")
+  local mdkite = require("mdkite")
+  mdkite.setup({ browser = "Google Chrome" })
+
+  -- 테마는 시작 시 index.html 에 박히므로, 시작할 때마다 macOS 외관을 읽어 맞춘다
+  local start = mdkite.start
+  mdkite.start = function()
+    local dark = vim.system({ "defaults", "read", "-g", "AppleInterfaceStyle" }):wait().code == 0
+    mdkite.config.default_theme = dark and "dark" or "light"
+    start()
+  end
+end)
+
 -- 언어별 ======================================================================
 
 register({ "https://github.com/folke/lazydev.nvim" })
