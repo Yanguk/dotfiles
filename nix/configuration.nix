@@ -26,11 +26,6 @@
   environment.pathsToLink = [ "/share/nix-direnv" ];
 
   environment.systemPackages = with pkgs; [
-    docker
-    docker-compose
-    docker-buildx
-    docker-credential-helpers
-
     lazygit
     bottom
     yazi
@@ -84,7 +79,10 @@
       "neurosnap/tap/zmx"
       "pi-coding-agent"
       "poppler" # pdf read, edit
-      "lighter" # docker
+      "fieldwork-ai/tap/lighter" # docker
+      "docker-compose"
+      "docker-buildx"
+      "docker-credential-helper"
       "jrnl"
 
       "resterm" # http
