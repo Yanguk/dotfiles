@@ -59,13 +59,6 @@
 
   homebrew = {
     enable = true;
-    taps = [
-      "ShayanAbbas1/dbdelve"
-      {
-        name = "fieldwork-ai/tap";
-        trusted = true;
-      }
-    ];
     brews = [
       "direnv"
       "zig"
@@ -96,7 +89,6 @@
     casks = [
       "tinycast"
       "hammerspoon"
-      "homerow"
       "ghostty"
 
       "figma"
@@ -110,7 +102,6 @@
       "claude-code"
 
       "openusage"
-      "dbdelve"
 
       # office
       "openvpn-connect"
