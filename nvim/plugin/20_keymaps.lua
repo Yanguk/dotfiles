@@ -87,7 +87,7 @@ Config.leader_groups = {
   { mode = "n"         , keys = "<Leader>c", desc = "+Color" },
   { mode = "n"         , keys = "<Leader>e", desc = "+Explore" },
   { mode = { "n", "x" }, keys = "<Leader>f", desc = "+Find / Format" },
-  { mode = "n"         , keys = "<Leader>g", desc = "+Git" },
+  { mode = { "n", "x" }, keys = "<Leader>g", desc = "+Git" },
   { mode = "n"         , keys = "<Leader>m", desc = "+Marks" },
   { mode = "n"         , keys = "<Leader>t", desc = "+Toggle" },
   { mode = "n"         , keys = "<Leader>x", desc = "+Diagnostics" },
@@ -133,6 +133,10 @@ xmap_leader("fm", ":Format<CR>",                                                
 nmap_leader("gs", "<Cmd>Pick git_hunks<CR>",                 "Hunks")
 nmap_leader("gl", "<Cmd>Pick git_commits path='%'<CR>",      "Git log (current file)")
 nmap_leader("go", "<Cmd>lua MiniDiff.toggle_overlay()<CR>", "Toggle overlay")
+nmap_leader("gh", "<Cmd>DiffviewFileHistory %<CR>",          "File history")
+nmap_leader("gH", "<Cmd>DiffviewFileHistory<CR>",            "Repo history")
+nmap_leader("gd", "<Cmd>DiffviewOpen<CR>",                   "Diff view (changes)")
+xmap_leader("gh", ":DiffviewFileHistory<CR>",                "Line history")
 -- 현재 줄을 만든 change (jj file annotate). 저장 안 한 변경은 반영되지 않는다
 nmap_leader("gb", function()
   local line = vim.fn.line(".")

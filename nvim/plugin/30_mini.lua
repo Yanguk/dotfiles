@@ -6,6 +6,8 @@ local now, later, now_if_args = Config.now, Config.later, Config.now_if_args
 
 now(function()
   require("mini.icons").setup()
+  -- nvim-web-devicons 를 요구하는 플러그인(diffview 등)도 mini.icons 를 쓰게 한다
+  MiniIcons.mock_nvim_web_devicons()
 end)
 
 now(function()

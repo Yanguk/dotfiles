@@ -6,7 +6,7 @@
 -- now, later, on_event 등의 의미는 init.lua 참고
 
 local add, register = vim.pack.add, Config.register
-local now, later = Config.now, Config.later
+local now, later, on_event = Config.now, Config.later, Config.on_event
 
 -- UI ==========================================================================
 
@@ -69,6 +69,17 @@ later(function()
         desc = "Collapse quickfix context",
       },
     },
+  })
+end)
+
+-- 파일/줄 히스토리와 diff 를 좌우로 본다. jj colocated 레포라 git 기록(@- 까지)을 그대로 읽는다. 키맵은 20_keymaps.lua
+-- :Diffview* 명령을 처음 쓸 때 로드된다
+register({ "https://github.com/sindrets/diffview.nvim" })
+on_event("CmdUndefined~Diffview*", function()
+  vim.cmd.packadd("diffview.nvim")
+  local close = { "n", "q", "<Cmd>DiffviewClose<CR>", { desc = "Close diffview" } }
+  require("diffview").setup({
+    keymaps = { view = { close }, file_panel = { close }, file_history_panel = { close } },
   })
 end)
 
