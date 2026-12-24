@@ -28,3 +28,6 @@ agents/office.md
 nvim/nvim-pack-lock.json
 flake.lock
 startup.log
+
+# 회사 주소·이메일이 들어 있다
+cfmd/config.toml
