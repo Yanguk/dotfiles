@@ -89,6 +89,7 @@ Config.leader_groups = {
   { mode = { "n", "x" }, keys = "<Leader>f", desc = "+Find / Format" },
   { mode = { "n", "x" }, keys = "<Leader>g", desc = "+Git" },
   { mode = "n"         , keys = "<Leader>m", desc = "+Marks" },
+  { mode = "n"         , keys = "<Leader>mp", desc = "+Markdown preview" }, -- markdown 버퍼 전용 (after/ftplugin/markdown.lua)
   { mode = "n"         , keys = "<Leader>t", desc = "+Toggle" },
   { mode = "n"         , keys = "<Leader>x", desc = "+Diagnostics" },
 }
@@ -112,8 +113,8 @@ nmap_leader("co", "<Cmd>lua require('oklch-color-picker').open_picker()<CR>",   
 nmap_leader("cv", "<Cmd>lua require('oklch-color-picker').pick_under_cursor()<CR>", "Pick under cursor")
 
 -- e: Explore
-nmap_leader("ed", "<Cmd>lua MiniFiles.open()<CR>", "Directory")
-nmap_leader("ef", "<Cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>",                 "File directory")
+nmap_leader("ed", "<Cmd>lua MiniFiles.open()<CR>",                               "Directory")
+nmap_leader("ef", "<Cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>", "File directory")
 
 -- f: Find / Format
 nmap_leader("fb", "<Cmd>Pick buffers<CR>",                                                           "Buffers")
@@ -159,7 +160,7 @@ end, "Annotate line")
 nmap_leader("md", "<Cmd>delmarks!<CR>",         "Delete marks")
 nmap_leader("mD", "<Cmd>delmarks a-zA-Z0-9<CR>", "Delete all marks")
 
--- t: Toggle
+-- t: Toggle (LSP 버퍼에서는 th: Inlay hints, 50_coding.lua)
 nmap_leader("tf", "<Cmd>FormatToggle<CR>", "Autoformat")
 nmap_leader("tv", "<Cmd>Venn<CR>",         "Diagram drawing")
 
@@ -172,7 +173,6 @@ nmap_leader("q", "<Cmd>lua require('quicker').toggle()<CR>", "Toggle quickfix")
 nmap_leader("l", "<Cmd>lua require('quicker').toggle({ loclist = true })<CR>", "Toggle loclist")
 nmap_leader("?", "<Cmd>Pick keymaps scope='buf'<CR>",      "Buffer local keymaps")
 nmap_leader("z", "<Cmd>lua require('mini.misc').zoom()<CR>", "Zoom")
-nmap_leader("Z", "<Cmd>lua require('mini.misc').zoom()<CR>", "Zoom")
 -- stylua: ignore end
 
 -- 명령 ========================================================================

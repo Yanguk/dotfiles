@@ -39,7 +39,7 @@ now_if_args(function()
     end
 
     if client:supports_method("textDocument/inlayHint") then
-      vim.keymap.set("n", "<Leader>ih", function()
+      vim.keymap.set("n", "<Leader>th", function()
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }), { bufnr = ev.buf })
       end, { buf = ev.buf, desc = "Toggle inlay hints" })
     end
