@@ -76,7 +76,6 @@
 
       "resterm" # http
 
-      "leaf-markdown-viewer"
       "tuicr"
       "rainfrog"
 
