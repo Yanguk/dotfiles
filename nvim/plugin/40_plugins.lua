@@ -83,6 +83,22 @@ on_event("CmdUndefined~Diffview*", function()
   })
 end)
 
+-- jj 의 diff-editor, merge-editor 가 `nvim -c "명령"` 으로 부르므로 later 로는 늦다 (~/.config/jj/config.toml)
+register({
+  "https://github.com/MunifTanjim/nui.nvim", -- hunk
+  "https://github.com/julienvincent/hunk.nvim",
+})
+on_event("CmdUndefined~HunkDiff*", function()
+  vim.cmd.packadd("nui.nvim")
+  vim.cmd.packadd("hunk.nvim")
+  require("hunk").setup()
+end)
+
+register({ "https://github.com/rafikdraoui/jj-diffconflicts" })
+on_event("CmdUndefined~JJDiffConflicts", function()
+  vim.cmd.packadd("jj-diffconflicts")
+end)
+
 -- 편집 ========================================================================
 
 -- 스스로 지연 로드한다. 키맵은 20_keymaps.lua

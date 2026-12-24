@@ -4,9 +4,40 @@ email = "yanguk@duck.com"
 name = "Yanguk"
 
 [ui]
+diff-editor = ["nvim", "-c", "HunkDiffEditor $left $right $output"]
+merge-editor = "diffconflicts"
 diff-formatter = ":git"
 editor = "nvim"
 pager = ["sh", "-c", "~/.config/delta/delta-auto"]
+
+# 읽기 전용 diff 뷰어: jj diff --tool hunk --no-pager
+[merge-tools.hunk]
+program = "sh"
+diff-invocation-mode = "dir"
+diff-do-chdir = false
+conflict-marker-style = "snapshot"
+diff-args = [
+  "-c",
+  'exec nvim -c "HunkDiffView $1 $2" </dev/tty >/dev/tty',
+  "hunk-difftool",
+  "$left",
+  "$right",
+]
+
+# jj resolve --tool diffconflicts
+[merge-tools.diffconflicts]
+program = "nvim"
+merge-args = [
+  "-c",
+  "let g:jj_diffconflicts_marker_length=$marker_length",
+  "-c",
+  "JJDiffConflicts!",
+  "$output",
+  "$base",
+  "$left",
+  "$right",
+]
+merge-tool-edits-conflict-markers = true
 
 # p10k
 # https://zerowidth.com/2025/async-zsh-jujutsu-prompt-with-p10k/
