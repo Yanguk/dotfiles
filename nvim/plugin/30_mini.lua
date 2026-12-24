@@ -12,6 +12,8 @@ end)
 
 now(function()
   local statusline = require("mini.statusline")
+  local jj = require("jj-status")
+  jj.setup()
 
   statusline.setup({
     content = {
@@ -23,6 +25,7 @@ now(function()
           {
             hl = "MiniStatuslineDevinfo",
             strings = {
+              statusline.is_truncated(100) and "" or jj.get(),
               statusline.section_diff({ trunc_width = 75 }),
               statusline.section_diagnostics({ trunc_width = 75 }),
               statusline.section_lsp({ trunc_width = 75 }),
@@ -78,12 +81,14 @@ now(function()
 (o o /
  |.   ~.
  じしf_,)ノ]],
-    footer = "",
+    footer = "", -- jj change 는 statusline 에 있다. 비동기로 붙이면 가운데 정렬이 흔들린다
     items = {
       starter.sections.recent_files(9, true),
       item("e. Open Folder", "lua MiniFiles.open()"),
       item("f. Find File", "Pick files"),
       item("g. Find Text", "Pick grep_live"),
+      item("d. Diff View", "DiffviewOpen"),
+      item("l. LeetCode", "Leet"),
       item("n. New File", "enew | startinsert"),
       item("c. Config", function()
         MiniPick.builtin.files({ source = { cwd = vim.fn.stdpath("config") } })
