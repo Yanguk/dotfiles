@@ -312,6 +312,20 @@ on_event("FileType~typescript,javascript,javascriptreact,typescriptreact,html,ma
   vim.api.nvim_exec_autocmds("FileType", { group = "nvim_ts_xmltag", buf = 0, modeline = false }) -- 첫 버퍼
 end)
 
+-- 난해한 TS 에러 메시지를 읽기 쉬운 설명으로 바꾼다
+register({ "https://github.com/dmmulroy/ts-error-translator.nvim" })
+on_event("FileType~typescript,typescriptreact", function()
+  vim.cmd.packadd("ts-error-translator.nvim")
+  require("ts-error-translator").setup()
+end)
+
+-- Cargo.toml 에서 의존성 버전 확인·업데이트
+register({ "https://github.com/saecki/crates.nvim" })
+on_event("BufRead~Cargo.toml", function()
+  vim.cmd.packadd("crates.nvim")
+  require("crates").setup()
+end)
+
 register({ { src = "https://github.com/chomosuke/typst-preview.nvim", version = vim.version.range("1.*") } })
 on_event("FileType~typst", function()
   vim.cmd.packadd("typst-preview.nvim")
