@@ -11,6 +11,12 @@ local g = vim.g
 g.mapleader = " "
 g.maplocalleader = "\\"
 
+-- 원격 플러그인 provider 는 쓰지 않는다 (시작 시 탐색 생략, :checkhealth 경고 제거)
+g.loaded_node_provider = 0
+g.loaded_perl_provider = 0
+g.loaded_python3_provider = 0
+g.loaded_ruby_provider = 0
+
 opt.laststatus = 3
 o.showmode = false
 
