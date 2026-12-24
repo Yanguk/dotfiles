@@ -23,6 +23,11 @@ mouse-hide-while-typing
 keybind = alt+shift+minus=csi:95;3u
 keybind = alt+shift+plus=csi:43;3u
 
+# 스크롤백을 nvim으로 열기 (셸 프롬프트에서만 사용)
+keybind = alt+e=text:\x20nvim +\x20
+keybind = chain=write_screen_file:paste,plain
+keybind = chain=text:\r
+
 cursor-color=cell-foreground
 cursor-text=cell-background
 
